@@ -1,5 +1,9 @@
 # Dan Player
 
+## ⬇️ [Descarcă Dan Player V1 (APK)](https://github.com/DanFactory/Dan-Player/releases/download/V1/Dan-Player-V1.apk)
+
+Pentru Android TV și TV box-uri, Android 11 sau mai nou.
+
 Player video, audio și de imagini pentru **Android TV și TV box-uri**, făcut să fie folosit din telecomandă.
 Bazat pe [VLC pentru Android](https://code.videolan.org/videolan/vlc-android) 3.7.1, de la VideoLAN.
 

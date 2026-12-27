@@ -1,5 +1,9 @@
 # Dan Player
 
+## ⬇️ [Download Dan Player V1 (APK)](https://github.com/DanFactory/Dan-Player/releases/download/V1/Dan-Player-V1.apk)
+
+For Android TV and TV boxes, Android 11 or newer.
+
 A video, music and picture player for **Android TV and TV boxes**, made to be used from the remote control.
 Based on [VLC for Android](https://code.videolan.org/videolan/vlc-android) 3.7.1 by VideoLAN.
 
