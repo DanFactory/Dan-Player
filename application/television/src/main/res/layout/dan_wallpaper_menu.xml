@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dan_row_background"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- Dan (2026-12-20): wallpaper-urile proprii ale programului (assets/dan_wallpaper/): Cirese (fisierul Suc), Kiwi, Cuburi, Karma (implicit la instalare) -->
+    <TextView
+        android:id="@+id/option_wallpaper_juice"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/dan_wallpaper_juice"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/option_wallpaper_kiwi"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_popup_row_spacing"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/dan_wallpaper_kiwi"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/option_wallpaper_cubes"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_popup_row_spacing"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/dan_wallpaper_cubes"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/option_wallpaper_karma"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_popup_row_spacing"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/dan_wallpaper_karma"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/option_wallpaper_change"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_popup_row_spacing"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/wallpaper"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/option_wallpaper_remove"
+        android:layout_width="@dimen/dan_popup_menu_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_popup_row_spacing"
+        android:background="@drawable/dan_menu_item_selector"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16.3dp"
+        android:paddingBottom="16.3dp"
+        android:text="@string/delete"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+</LinearLayout>

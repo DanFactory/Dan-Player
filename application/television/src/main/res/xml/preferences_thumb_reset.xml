@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-11-24): confirmarea pentru "Refa miniaturile", in banda de setari. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_thumbs_reset_confirm"
+        android:title="@string/dan_thumbs_reset_confirm"
+        android:summary="@string/dan_thumbs_reset_summary" />
+
+</androidx.preference.PreferenceScreen>

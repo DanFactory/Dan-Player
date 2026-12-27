@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M13,15.5A8.5,8.5 0 1,0 13,32.5A8.5,8.5 0 1,0 13,15.5zM13,18A6,6 0 1,1 13,30A6,6 0 1,1 13,18zM35,15.5A8.5,8.5 0 1,0 35,32.5A8.5,8.5 0 1,0 35,15.5zM35,18A6,6 0 1,1 35,30A6,6 0 1,1 35,18z"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"/>
+    <!-- Dan (2026-12-18): puntea = semicerc, aceeasi grosime ca ramele (2.5); capetele intra exact in rame -->
+    <path
+        android:pathData="M20.25,24A3.75,3.75 0 0,1 27.75,24"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF" />
+</vector>

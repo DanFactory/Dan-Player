@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dan (2026-09-27): indicatorul de incarcare al playerului.
+
+    Inlocuieste conul VLC (ic_cone_o), care e emblema VideoLAN. Un arc de cerc neutru,
+    caruia i se aplica rotirea infinita din VideoPlayerActivity.startLoading().
+
+    Arcul porneste din varf si merge in sens trigonometric 270 de grade.
+    Dan (2026-11-21): linie la jumatate (1.2 in loc de 2.4) si fara varf de sageata.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="24dp"
+        android:height="24dp"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+
+    <path
+            android:pathData="M12,5 A7,7 0 1 0 19,12"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.2"
+            android:strokeLineCap="round" />
+
+</vector>

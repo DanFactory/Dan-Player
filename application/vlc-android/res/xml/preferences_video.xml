@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                                      xmlns:app="http://schemas.android.com/apk/res-auto"
+                                      android:key="video_category"
+                                      android:title="@string/video_prefs_category">
+    <!-- Dan (2026-12-13): "Aspect Ratio" mutat aici din lista principala - acelasi meniu, aceeasi cheie (doar locul). -->
+    <Preference
+            android:title="@string/aspect_ratio_alternativ"
+            android:summary="@string/aspect_ratio_alternativ_summary"
+            android:key="ar_alternate_category"/>
+    <!-- Dan (2026-12-13): "Suprafata (Surface)" mutata aici din lista principala, primul rand - aceeasi cheie,
+         implicit ACTIVATA (ca DanSurfaceLayer.isEnabled); cere Android 10+ (PreferencesVideo) -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="dan_surface_layer"
+            android:title="@string/dan_surface_layer_title"/>
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="false"
+            android:key="always_fast_seek"
+            android:summary="@string/always_fast_seek_summary"
+            android:title="@string/always_fast_seek"/>
+
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="false"
+            android:key="restore_background_video"
+            android:summary="@string/restore_background_video_summary"
+            android:title="@string/restore_background_video_title"/>
+
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="video_match_frame_rate"
+        android:summary="@string/video_match_frame_rate_summary"
+        android:title="@string/video_match_frame_rate_title"/>
+
+    <!-- Dan (2026-11-27): HDR psihovizual - doar pe box (ascunsa altfel, din PreferencesVideo) -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_hdr_psihovizual"
+        android:title="@string/dan_hdr_psihovizual_title"/>
+
+    <!-- Dan (2026-11-30): HDR psihovizual dinamic - se exclude cu cea de sus (PreferencesVideo) -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_hdr_psihovizual_dinamic"
+        android:title="@string/dan_hdr_psihovizual_dyn_title"/>
+
+    <!-- Dan (2026-11-28): Compozitor video pe placa grafica - motor de afisare separat (gles2), implicit oprit -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_gpu_compositor"
+        android:title="@string/dan_gpu_compositor_title"/>
+
+    <!-- Dan (2026-12-05): utilizarea OpenGL ES (gles2) mutata aici din Avansat -->
+    <ListPreference
+            android:defaultValue="-1"
+            android:entries="@array/opengl_list"
+            android:entryValues="@array/opengl_values"
+            android:key="opengl"
+            android:summary="@string/opengl_summary"
+            android:title="@string/opengl_title"/>
+
+    <!-- Dan (2026-12-05): GLES 3 in locul GLES 2 - cale separata (cade pe GLES 2 daca driverul refuza). Dan (2026-12-17): implicit PORNITA (pe aparat fara GLES 3.0+ bifa e gri si oprita) -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="true"
+        android:key="dan_gles3"
+        android:title="@string/dan_gles3_title"/>
+
+    <!-- Dan (2026-12-26): "Calitate GLES" - ecran propriu (PreferencesGlesQuality, preferences_gles_quality.xml): PIP si Full Screen.
+         A inlocuit bifa "Incarcare usoara GLES". -->
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_gles_quality_menu"
+        android:title="@string/dan_gles_quality_title"/>
+
+    <ListPreference
+                android:defaultValue="-1"
+                android:entries="@array/preferred_resolution"
+                android:entryValues="@array/preferred_resolution_values"
+                android:key="preferred_resolution"
+                android:summary="@string/preferred_resolution_summary"
+                android:title="@string/preferred_resolution"/>
+
+    <!-- Dan (2026-11-24): Rezolutie carduri / miniaturi, Miniaturi la deschidere si Refa
+         miniaturile s-au mutat in Setari -> "Carduri si miniaturi" (preferences_cards_thumbs). -->
+
+    <PreferenceCategory
+            android:title="@string/interface_secondary_display_category_title"
+            android:key="secondary_display_category">
+        <Preference
+                android:summary="@string/interface_secondary_display_category_summary"
+                android:key="secondary_display_category_summary"/>
+
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="false"
+                android:key="enable_clone_mode"
+                android:summary="@string/enable_clone_mode_summary"
+                android:title="@string/enable_clone_mode"/>
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

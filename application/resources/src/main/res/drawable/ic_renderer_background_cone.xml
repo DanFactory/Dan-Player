@@ -1,0 +1,41 @@
+<!--
+  ~ *************************************************************************
+  ~  ic_renderer_background_cone.xml
+  ~ **************************************************************************
+  ~ Copyright © 2020 VLC authors and VideoLAN
+  ~ Author: Nicolas POMEPUY
+  ~ This program is free software; you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation; either version 2 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program; if not, write to the Free Software
+  ~ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+  ~ ***************************************************************************
+  ~
+  ~
+  -->
+
+<vector android:height="600dp"
+        android:viewportHeight="320"
+        android:viewportWidth="272"
+        android:width="510dp"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dan (2026-12-07): conul VLC scos, restul pictogramei neschimbat -->
+    <path
+            android:fillAlpha="0.85098039"
+            android:fillColor="#ff8800"
+            android:fillType="evenOdd"
+            android:pathData="M116,40C109.352,40,104,45.352,104,52L104,80L116,80L116,52L220,52L220,140L176,140L176,152L220,152C226.648,152,232,146.648,232,140L232,52C232,45.352,226.648,40,220,40ZM128,64L128,84.219C148.45,91.469,164.54,107.553,171.797,128L208,128L208,64ZM104,92L104,104C130.51,104,152,125.49,152,152L164,152C164,118.862,137.137,92,104,92ZM104,116L104,128C117.255,128,128,138.745,128,152L140,152C140,132.118,123.882,116,104,116Z"
+            android:strokeAlpha="1"
+            android:strokeColor="#00000000"
+            android:strokeLineCap="butt"
+            android:strokeLineJoin="round"
+            android:strokeWidth="16.00003433" />
+</vector>

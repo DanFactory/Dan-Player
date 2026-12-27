@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-24): Teme -> Forma rama "TV" - antena STANGA a ramei PIP (ca la iconita "Setari imagine"): linie de 3dp
+     (grosimea ramei), inclinata spre exterior, pornita din marginea de sus a ramei. Culoarea = a ramei (tint la rulare). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="10dp"
+    android:height="14dp"
+    android:viewportWidth="10"
+    android:viewportHeight="14">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M8,14 L2,1.5" />
+</vector>

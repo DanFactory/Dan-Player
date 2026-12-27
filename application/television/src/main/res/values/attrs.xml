@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="FocusableRecyclerView">
+        <attr name="dpadContainment" format="enum">
+            <enum name="none" value="0" />
+            <enum name="block" value="1" />
+            <enum name="passthrough" value="2" />
+        </attr>
+    </declare-styleable>
+</resources>

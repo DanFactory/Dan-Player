@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-12): celula selectabila din "Dispozitive suportate" - cu focus, dreptunghi alb transparent (ca selectia din
+     Setari); pe randul box-ului (deja marcat alb transparent) se suprapune -> putin mai opac. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#33FFFFFF" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

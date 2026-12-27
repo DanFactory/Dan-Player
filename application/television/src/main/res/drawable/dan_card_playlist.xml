@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+ android:width="192dp" android:height="128dp" android:viewportWidth="1536" android:viewportHeight="1024">
+<path android:pathData="M0,0 H1536 V1024 H0 Z"><aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="768" android:centerY="512" android:gradientRadius="1100">
+<item android:offset="0" android:color="#FF9A1A16"/><item android:offset="0.7" android:color="#FF7E1210"/><item android:offset="1" android:color="#FF5E0B0B"/></gradient></aapt:attr></path>
+<path android:fillColor="#771A0000" android:fillType="evenOdd" android:pathData="M665.5,383.5 H878.5 V652.5 H665.5 Z M680.5,398.5 V637.5 H863.5 V398.5 Z M708.5,445.5 H832.5 V465.5 H708.5 Z M708.5,488.5 H832.5 V508.5 H708.5 Z M708.5,532.5 H832.5 V552.5 H708.5 Z M708.5,575.5 H832.5 V595.5 H708.5 Z"/>
+<path android:fillType="evenOdd" android:pathData="M661.5,377.5 H874.5 V646.5 H661.5 Z M676.5,392.5 V631.5 H859.5 V392.5 Z M704.5,439.5 H828.5 V459.5 H704.5 Z M704.5,482.5 H828.5 V502.5 H704.5 Z M704.5,526.5 H828.5 V546.5 H704.5 Z M704.5,569.5 H828.5 V589.5 H704.5 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="661.5" android:startY="377.5" android:endX="874.5" android:endY="646.5">
+<item android:offset="0" android:color="#FFF6DC8C"/><item android:offset="0.35" android:color="#FFD3A443"/><item android:offset="0.6" android:color="#FFF0CD72"/><item android:offset="1" android:color="#FFA9781F"/></gradient></aapt:attr></path>
+</vector>

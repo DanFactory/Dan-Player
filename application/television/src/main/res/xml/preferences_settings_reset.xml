@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-20): confirmarea pentru "Resetare setari", in banda de setari (ca la "Refa miniaturile"). -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_reset_settings_confirm"
+        android:persistent="false"
+        android:title="@string/dan_reset_settings_confirm_title"
+        android:summary="@string/dan_reset_settings_confirm" />
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,1 @@
+libwebp v1.6.0 (chromium.googlesource.com/webm/libwebp, commit 4fa21912338357f89e4fd51cf2368325b59e9bd9, BSD-3). Copiat doar src/dec, src/dsp, src/utils, src/demux, src/webp - decodor + demux pentru motorul WebP al wallpaper-ului (Dan, 20.12.2026).

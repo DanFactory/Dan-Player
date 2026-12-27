@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-09-20, estetizare): fereastra PIP e din DOUA bucati.
+     1) Ecranul video: rama subtire de 3dp pe TOATE laturile (inainte: 20dp jos), in culoarea
+        temei butoanelor (setata la rulare, vezi PopupManager), cu colturile imaginii rotunjite
+        la 8dp, exact ca imaginea cardurilor din History. Suprafata video are marimea unui card,
+        deci pe Home fereastra se suprapune perfect peste primul card.
+     2) Banda de dedesubt, la mica distanta: cat zona de text a cardului, fundal alb opac, cu
+        indiciul "2 X [back]" scris inchis la culoare, ca titlurile cardurilor. -->
+<org.videolan.vlc.gui.view.PopupLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="@dimen/video_pip_width"
+        android:layout_height="@dimen/video_pip_height"
+        android:keepScreenOn="true">
+
+    <!-- Bucata 1: rama (CardView exterior) + imaginea decupata rotund (CardView interior).
+         Rotunjirea imaginii e posibila fiindca suprafata video e un TextureView, desenat in
+         ierarhia normala - pe un SurfaceView nu s-ar fi putut, fiind compus separat de sistem.
+         Raza exterioara = 8dp (imagine) + 3dp (rama) ca sa fie concentrice. -->
+    <androidx.cardview.widget.CardView
+            android:id="@+id/pip_video_frame"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardBackgroundColor="@color/dan_green"
+            app:cardCornerRadius="11dp"
+            app:cardElevation="0dp"
+            app:contentPadding="3dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/popup_double_back_hint">
+
+        <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@android:color/black"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="0dp">
+
+            <!-- Dan (fix transparenta pe focus): TextureView in loc de SurfaceView - continutul
+                 unui SurfaceView e compus separat de sistem si nu raspunde la alpha. -->
+            <TextureView
+                    android:id="@+id/player_surface"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            <!-- Dan (2026-09-20): suprafata ALTERNATIVA, aleasa din Setari (bifa de sub
+                 "Utilizati fereastra pop-up personalizata"). Motivul: pe calea de decodare
+                 SOFTWARE, TextureView-ul nu primeste redesenarea de care are nevoie si imaginea
+                 ramane neagra (masurat: maxLum=0 timp de zeci de secunde, cu redarea activa si
+                 alfa 1.0) - imaginea apare doar la tranzitiile dintre ecrane, cand sistemul
+                 forteaza o recompunere. Un SurfaceView merge direct la compozitorul sistemului,
+                 deci nu depinde de redesenare. Costul lui: nu raspunde la alfa (dispare
+                 estomparea la focus) si nu poate fi decupat rotund de CardView.
+                 Cand bifa e activa, TextureView-ul de mai sus e SCOS din ierarhie la rulare. -->
+            <SurfaceView
+                    android:id="@+id/player_surface_sv"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+            <!-- Dan (2026-09-20): suprafata de SUBTITRARI, ceruta de modulul "android_display".
+                 Masurat pe Sony BRAVIA BF1, la deschiderea ferestrei:
+                     "using opaque" -> "can't get Subtitles Surface"
+                     -> "cannot blend subtitles with an opaque surface, trying next vout"
+                     -> cade pe "gles2"
+                 In fullscreen aceleasi linii apar pana la "using opaque", dar suprafata de
+                 subtitrari EXISTA (o da libVLC prin propriul layout), deci android_display e
+                 acceptat si imaginea merge. Fereastra era singurul loc din aplicatie unde
+                 lipsea, iar pe acest televizor gles2 + cadre opace AV1 4K ingheata.
+                 Marimea 1dp e intentionata: exact ca in vlc_video_layout.xml din libVLC -
+                 VLC o redimensioneaza singur cand chiar are subtitrari de desenat.
+                 Se ataseaza DOAR in modul compatibil (bifa din Setari); altfel e scoasa din
+                 ierarhie, deci comportamentul ramane neschimbat. -->
+            <SurfaceView
+                    android:id="@+id/popup_subtitles_surface"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:visibility="gone" />
+
+            <!-- Dan (2026-12-06): negrul din rama - desenat DEASUPRA suprafetelor (ca poza audio si chenarul). Vizibil
+                 de la crearea ferestrei (pus din start), ascuns la primul cadru afisat (contorul dan-vout-frame), revine la
+                 oprirea imaginii / film nou. Scos inainte de primul desen la trecerea originala si la audio.
+                 Inaintea pozei audio, ca poza sa ramana deasupra. -->
+            <View
+                    android:id="@+id/popup_black_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/black"
+                    android:visibility="visible" />
+
+            <!-- Dan (2026-09-27): poza pentru piesele fara imagine (audio). Coperta piesei daca
+                 are una, altfel ic_song_big - aceeasi pe care o vezi in playlist, History si
+                 file manager.
+                 Sta DUPA suprafete, deci e desenata DEASUPRA lor: o vedere pusa in fereastra
+                 acopera un SurfaceView (chenarul de mai jos o dovedeste). Asa suprafata video
+                 ramane atasata si neatinsa - nu se detaseaza si nu se re-ataseaza nimic.
+                 Marimea i-o da la rulare PopupLayout.applyVideoSurfaceSize(), exact ca
+                 suprafetei, deci poza se incadreaza in cutie la raportul ei, ca un film. -->
+            <ImageView
+                    android:id="@+id/popup_audio_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+            <!-- Dan (2026-09-26): chenarul care acopera fasia transparenta de pe conturul
+                 suprafetei video - vezi dan_popup_surface_seam_cover.xml pentru motiv.
+                 ULTIMUL in card, deci desenat DEASUPRA suprafetei; marimea i-o da la rulare
+                 PopupLayout.applyVideoSurfaceSize(), exact cat suprafata. -->
+            <View
+                    android:id="@+id/popup_surface_seam_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="@drawable/dan_popup_surface_seam_cover" />
+
+            <!-- Dan (2026-12-24): dunga alba pe interiorul ramei, PESTE marginea imaginii (parte din rama), cat tot
+                 cardul interior (NU urmareste suprafata). Doar pe TV - aratata din PopupManager (pe telefon/tableta
+                 cardurile nu au contur de focus, deci nici distanta de copiat). -->
+            <View
+                    android:id="@+id/pip_frame_inner_stripe"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/dan_pip_frame_inner_stripe"
+                    android:visibility="gone" />
+
+        </androidx.cardview.widget.CardView>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Dan (2026-12-24): Teme -> Forma rama "TV" - doua antene mici deasupra ramei (fereastra creste in sus cu inaltimea
+         lor, zona din jurul lor e transparenta; rama si imaginea raman pe loc - PopupLayout.setTopDecorHeight).
+         Ascunse implicit; aratate si colorate din PopupManager. 24.12: distanta dintre ele +1/8, marimea -1/10 (9 x 12.6dp). Ating marginea de sus a ramei (1dp peste ea). -->
+    <ImageView
+            android:id="@+id/pip_antenna_left"
+            android:layout_width="9dp"
+            android:layout_height="12.6dp"
+            android:layout_marginBottom="-1dp"
+            android:src="@drawable/dan_pip_antenna_left"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/pip_video_frame"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame"
+            app:layout_constraintHorizontal_bias="0.21875" />
+
+    <ImageView
+            android:id="@+id/pip_antenna_right"
+            android:layout_width="9dp"
+            android:layout_height="12.6dp"
+            android:layout_marginBottom="-1dp"
+            android:src="@drawable/dan_pip_antenna_right"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/pip_video_frame"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame"
+            app:layout_constraintHorizontal_bias="0.78125" />
+
+    <!-- Bucata 2: banda de sub IMAGINE, la aceeasi distanta ca titlul fata de imaginea cardului
+         (4dp): rama are 3dp sub imagine, deci aici mai raman 1dp. Aceeasi inaltime, acelasi stil
+         de text si acelasi fundal rotunjit ca titlurile cardurilor, dar alb la 70%.
+         Neclickable - nu intercepteaza gesturile de pe imagine.
+         Dan (2026-11-21): cand serviciul "Dan player PIP" nu e activat, textul e mai lung decat
+         banda si se deruleaza orizontal (marquee, pornit din PopupManager.updateDoubleBackHint).
+         2026-11-23: DanMarqueeTextView - derularea nu se mai opreste la inchiderea meniului. -->
+    <org.videolan.vlc.gui.view.DanMarqueeTextView
+            android:id="@+id/popup_double_back_hint"
+            android:layout_width="0dp"
+            android:layout_height="25dp"
+            android:layout_marginTop="1dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:background="@drawable/dan_popup_hint_bg"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:text="@string/dan_pip_double_back_hint"
+            android:textColor="@color/dan_text_dark"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/pip_video_frame"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame" />
+
+    <!-- Dan - Obiectiv PIP nativ VLC, punctul 4 (fix v2, meniu real pe fereastra PIP): randul de
+         butoane afisat DOAR cat timp fereastra fura focusul (dublu-BACK - vezi
+         PopupLayout.setMenuActive()/PopupManager). Distinct de popup_close/popup_expand de mai
+         jos (acelea raman pt. tap tactil, neschimbate).
+         Centrat pe IMAGINE (pip_video_frame), nu pe fereastra intreaga - banda de jos nu intra
+         in calcul. -->
+    <LinearLayout
+            android:id="@+id/popup_menu_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@id/pip_video_frame"
+            app:layout_constraintBottom_toBottomOf="@id/pip_video_frame"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame"
+            tools:visibility="visible">
+
+        <!-- Dan (2026-09-26, buton de Pauza adaugat): NICIUN simbol nu s-a micsorat. Fiecare
+             pictograma isi pastreaza exact marimea de dinainte (Anterior/Urmator 25dp, Extindere
+             40dp, Inchide 45dp); s-au strans doar CUTIILE in jurul lor, la marimea pictogramei sau
+             la 37.5dp - cat cercul de selectie - daca pictograma e mai mica.
+             Aritmetica: 37.5 + 40 + 45 + 37.5 + 37.5 = 197.5dp de cutii, plus marginile de mai
+             jos = 230dp, exact cat ocupa randul de patru butoane de dinainte (imaginea are 234dp).
+             Cu cutiile vechi de 60dp, cinci butoane ar fi cerut 265dp.
+             Cercul de selectie ramane 37.5dp pe toate cinci, prin insetul potrivit fiecarei cutii
+             (_bg fara inset la 37.5dp, _bg_b40, _bg_b45) - exact ca inainte, cand cutiile de
+             42.5dp si 60dp foloseau _i34 si _i48 ca sa ajunga la acelasi cerc.
+
+             MARGINILE (2026-09-26, cerere Dan): NU sunt egale intre ele, tocmai ca DISTANTELE
+             DINTRE DESENE sa fie egale - asta se vede, nu distanta dintre cutii. Fiecare simbol
+             lasa alt gol in cutia lui: Anterior/Urmator/Pauza 12.5-14.6dp de fiecare parte,
+             Extindere 12.5dp, Inchide 15dp. Cu margini egale de 2.5dp, distantele reale intre
+             desene ieseau 30.0 / 32.5 / 38.3 / 35.8dp - Dan a sesizat pe ecran ca spatiul dintre
+             Inchide si Pauza e mai mare, inainte sa il masor.
+             Marginile de mai jos sunt calculate ca toate patru sa iasa 34.17dp:
+                margine = 34.17 - golul din dreapta al vecinului stang - golul din stanga al celui
+                          din dreapta
+             Daca se schimba vreo cutie, vreo umplutura sau vreun desen, marginile astea trebuie
+             RECALCULATE - nu mai sunt valabile. -->
+        <ImageView
+                android:id="@+id/popup_menu_previous"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="2.5dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_popup_menu_button_bg"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_previous" />
+
+        <ImageView
+                android:id="@+id/popup_menu_expand"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="9.17dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_popup_menu_button_bg_b40"
+                android:focusable="true"
+                android:src="@drawable/ic_popup_fullscreen" />
+
+        <ImageView
+                android:id="@+id/popup_menu_close"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="6.67dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_popup_menu_button_bg_b45"
+                android:focusable="true"
+                android:src="@drawable/ic_popup_close_w" />
+
+        <!-- Dan (2026-09-26): Pauza, intre Inchide si Urmator. Simbolul propriu
+             (dan_popup_menu_pause/play), nu ic_popup_pause - acela e un PNG cu un cerc inchis
+             desenat in imagine, pe care Dan nu il vrea. Comuta in triunghi cand redarea e oprita -
+             vezi PopupManager.updatePlayPauseIcon().
+             Cutia e de 37.5dp cu umplutura 6.25dp, adica exact tratamentul Anterior/Urmator: cele
+             25dp de continut care raman sunt continutul la care se randeaza si acelea, deci
+             liniutele si triunghiul de aici ies pixel cu pixel cat bara si triunghiul de acolo
+             (2.08 x 12.5dp, respectiv 8.85 x 12.5dp), fiindca au si aceeasi geometrie in vector.
+             Cerinta lui Dan: acelasi caracter, nu doar aceeasi inaltime.
+             Cutia era 45dp (cu umplutura 10dp): acelasi desen, dar cu 3.75dp de gol in plus de
+             fiecare parte - de acolo venea distanta mai mare dintre Inchide si Pauza. -->
+        <ImageView
+                android:id="@+id/popup_menu_still"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="4.59dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_popup_menu_button_bg"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_pause" />
+
+        <ImageView
+                android:id="@+id/popup_menu_next"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="7.09dp"
+                android:layout_marginEnd="2.5dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_popup_menu_button_bg"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_next" />
+
+    </LinearLayout>
+
+    <!-- Dan (2026-09-20): sub simbolurile meniului PIP - intrare catre ecranul de Accesibilitate
+         al sistemului. Textul vine de la SISTEM, scris cu litere mici. Alb, cu selectie alb
+         transparent. Ascuns daca device-ul nu are acel ecran (vezi PopupManager). -->
+    <TextView
+            android:id="@+id/popup_menu_accessibility"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:background="@drawable/dan_popup_menu_text_bg"
+            android:focusable="true"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/popup_menu_row"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame"
+            tools:text="accesibilitate"
+            tools:visibility="visible" />
+
+    <ImageView
+            android:id="@+id/popup_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:src="@drawable/ic_popup_close_w"
+            tools:visibility="visible" />
+
+    <ImageView
+            android:id="@+id/popup_expand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_popup_fullscreen"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@+id/popup_close"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+    <ImageView
+            android:id="@+id/video_play_pause"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scaleType="center"
+            android:src="@drawable/ic_popup_pause"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/pip_video_frame"
+            app:layout_constraintEnd_toEndOf="@id/pip_video_frame"
+            app:layout_constraintStart_toStartOf="@id/pip_video_frame"
+            app:layout_constraintTop_toTopOf="@id/pip_video_frame"
+            tools:visibility="visible" />
+
+</org.videolan.vlc.gui.view.PopupLayout>

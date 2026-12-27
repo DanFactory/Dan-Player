@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-11-24): ecranul "Rezolutie carduri" / "Rezolutie miniaturi" din banda de setari, pe
+     modelul Aspect Ratio: alegere unica, bife ne-persistente; titlurile (ex. "800 px") si cheia
+     scrisa le pune PreferencesThumbWidth dupa modul cu care e deschis. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <CheckBoxPreference
+        android:key="dan_thumb_width_0"
+        android:persistent="false" />
+
+    <CheckBoxPreference
+        android:key="dan_thumb_width_1"
+        android:persistent="false" />
+
+    <CheckBoxPreference
+        android:key="dan_thumb_width_2"
+        android:persistent="false" />
+
+    <CheckBoxPreference
+        android:key="dan_thumb_width_3"
+        android:persistent="false" />
+
+</androidx.preference.PreferenceScreen>

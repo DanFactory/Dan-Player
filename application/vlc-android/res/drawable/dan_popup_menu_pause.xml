@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-09-26): simbolul de Pauza pentru meniul ferestrei PIP - doua liniute paralele, forma
+     PLINA, culoare ALBA FIXA. Nu se foloseste ic_popup_pause (PNG): acela are un cerc inchis
+     desenat in imagine, iar Dan nu il vrea - evidentierea de focus e deja un cerc, desenat separat
+     de fundal.
+
+     Liniutele sunt EXACT bara verticala din dan_popup_menu_next, copiata ca geometrie: acelasi
+     viewport de 24, aceleasi 2 unitati latime si 12 unitati inaltime (y 6..18), randata la acelasi
+     continut de 25dp -> 2.08dp grosime si 12.5dp inaltime, identic. Distanta dintre ele e de 4
+     unitati, adica exact cat doua liniute, cum a cerut Dan.
+     Latimea totala 8 unitati, centrata pe x=12 (8..16). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="32dp"
+        android:height="32dp"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+    <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M8,6h2v12h-2zM14,6h2v12h-2z" />
+</vector>

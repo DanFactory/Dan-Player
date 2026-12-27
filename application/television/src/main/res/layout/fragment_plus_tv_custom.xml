@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dan_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@+id/main_wallpaper"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Dan (2026-12-10): "Cautare" stanga-sus, simetric cu ceasul (aceleasi margini, font, marime) - deschide
+         cautarea generala (aceeasi ca din Plus). -->
+    <TextView
+        android:id="@+id/dan_search_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_clock_margin_top"
+        android:layout_marginStart="@dimen/dan_clock_margin_end"
+        android:paddingStart="@dimen/dan_clock_padding_horizontal"
+        android:paddingEnd="@dimen/dan_clock_padding_horizontal"
+        android:background="@drawable/dan_text_bg_rounded_focus"
+        android:focusable="true"
+        android:clickable="true"
+        android:text="@string/search"
+        android:textColor="@color/dan_text_dark"
+        android:textSize="@dimen/dan_clock_text_size"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Clock (Same as Home) -->
+    <LinearLayout
+        android:id="@+id/clock_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_clock_margin_top"
+        android:layout_marginEnd="@dimen/dan_clock_margin_end"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/dan_clock_padding_horizontal"
+        android:paddingEnd="@dimen/dan_clock_padding_horizontal"
+        android:background="@drawable/dan_text_bg_rounded"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="@color/dan_text_dark"
+            android:textSize="@dimen/dan_clock_text_size" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" | "
+            android:textColor="@color/dan_text_dark"
+            android:textSize="@dimen/dan_clock_text_size" />
+
+        <!-- Dan (2026-12-13): data dupa limba aplicatiei (DanDateClock), nu ordinea fixa "d MMM yyyy" -->
+        <org.videolan.television.ui.DanDateClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/dan_text_dark"
+            android:textSize="@dimen/dan_clock_text_size" />
+    </LinearLayout>
+
+    <!-- Page Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="32dp"
+        android:text="@string/dan_settings_main"
+        android:textColor="@color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Sub-menu container removed for PopupWindow implementation -->
+
+    <!-- Now Playing Indicator (same widget/data source as DanTvFragment's home screen) -->
+    <LinearLayout
+        android:id="@+id/now_playing_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone"
+        android:focusable="true"
+        android:clickable="true"
+        android:padding="@dimen/dan_now_playing_container_padding"
+        android:background="@drawable/dan_text_bg_rounded"
+        android:layout_marginTop="@dimen/dan_now_playing_bar_margin_top"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <org.videolan.vlc.gui.view.MiniVisualizer
+            android:id="@+id/now_playing_visualizer"
+            android:layout_width="@dimen/dan_now_playing_visualizer_size"
+            android:layout_height="@dimen/dan_now_playing_visualizer_size"
+            app:bar_color="@color/dan_green" />
+
+        <TextView
+            android:id="@+id/now_playing_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dan_now_playing_title_margin_start"
+            android:textColor="@color/dan_text_dark"
+            android:textSize="@dimen/dan_now_playing_title_text_size"
+            android:textStyle="bold"
+            android:ellipsize="marquee"
+            android:singleLine="true"
+            tools:text="Nume piesa care rulează acum" />
+    </LinearLayout>
+
+    <!-- Dan (2026-09-26): randul History, identic cu cel din Home - acelasi cod (vezi
+         DanHistoryTvFragment, din care mostenesc ambele ecrane), aceleasi reguli pentru fereastra
+         PIP, acelasi mod "Sageti". -->
+    <org.videolan.television.ui.FocusableRecyclerView
+        android:id="@+id/history_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dan_home_history_margin_top"
+        android:layout_marginBottom="@dimen/dan_home_row_gap"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="48dp"
+        android:paddingEnd="64dp"
+        app:dpadContainment="block"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/row_1_list"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Dan (2026-09-26): UN SINGUR rand de butoane, in locul celor doua de dinainte - 6 vizibile,
+         restul prin derulare, cu sageti ca in Home. Asezat jos, ca randul de butoane din Home. -->
+    <org.videolan.television.ui.FocusableRecyclerView
+        android:id="@+id/row_1_list"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dan_home_browse_margin_bottom"
+        app:dpadContainment="block"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Sagetile "mai sunt butoane in afara ecranului", identice cu cele din Home (acelasi desen,
+         aceeasi aliniere pe verticala cu discul cardului, nu cu tot cardul). -->
+    <ImageView
+        android:id="@+id/browse_arrow_left"
+        android:layout_width="20dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginTop="@dimen/dan_home_browse_arrow_margin_top"
+        android:scaleX="-1"
+        android:visibility="gone"
+        android:src="@drawable/ic_browse_arrow"
+        android:contentDescription="@null"
+        app:layout_constraintEnd_toStartOf="@id/row_1_list"
+        app:layout_constraintTop_toTopOf="@id/row_1_list" />
+
+    <ImageView
+        android:id="@+id/browse_arrow_right"
+        android:layout_width="20dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="@dimen/dan_home_browse_arrow_margin_top"
+        android:visibility="gone"
+        android:src="@drawable/ic_browse_arrow"
+        android:contentDescription="@null"
+        app:layout_constraintStart_toEndOf="@id/row_1_list"
+        app:layout_constraintTop_toTopOf="@id/row_1_list" />
+
+    <!-- Hidden IDs for stability -->
+    <TextView android:id="@+id/search_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+
+    <!-- Dan (2026-12-11): "Cautare" in centru, in ACELASI loc cu "Acum se reda" (pus la FINAL: nu e primul selectabil la intrare - altfel fura focusul, ca Now Playing in aa4ed3905).
+         Element separat; ascuns cat ruleaza ceva (vezi DanCenterSearch). -->
+    <TextView
+        android:id="@+id/dan_center_search"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/dan_now_playing_visualizer_size"
+        android:gravity="center"
+        android:focusable="true"
+        android:clickable="true"
+        android:padding="@dimen/dan_now_playing_container_padding"
+        android:background="@drawable/dan_text_bg_rounded"
+        android:layout_marginTop="@dimen/dan_now_playing_margin_top"
+        android:text="@string/search"
+        android:textColor="@color/dan_center_search_text"
+        android:textSize="@dimen/dan_now_playing_title_text_size"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Dan (2026-12-18): "Pozitie cautare TV" = Dreapta: casuta cu lupa langa ceas (fundal, inaltime, culoare ca ceasul).
+         Ascunsa in celelalte pozitii (vezi DanCenterSearch). Pusa la FINAL: altfel ia focusul la intrare. -->
+    <ImageView
+        android:id="@+id/dan_search_icon"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_marginEnd="@dimen/dan_clock_padding_horizontal"
+        android:paddingStart="@dimen/dan_clock_padding_horizontal"
+        android:paddingEnd="@dimen/dan_clock_padding_horizontal"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:background="@drawable/dan_text_bg_rounded"
+        android:src="@drawable/ic_search"
+        android:contentDescription="@string/search"
+        android:focusable="true"
+        android:clickable="true"
+        app:tint="@color/dan_text_dark"
+        app:layout_constraintEnd_toStartOf="@id/clock_container"
+        app:layout_constraintTop_toTopOf="@id/clock_container"
+        app:layout_constraintBottom_toBottomOf="@id/clock_container" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-13): "Mod fundal/PIP" devine meniu propriu. Contine, NESCHIMBATE (aceleasi chei, aceleasi valori):
+     - alegerea modului (fosta lista din Setari avansate);
+     - "Utilizati fereastra pop-up personalizata" - de sine statatoare, nu depinde de modul ales;
+     - "PIP View" cu optiunile lui (deschide acelasi meniu PreferencesPipView). -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                                      xmlns:app="http://schemas.android.com/apk/res-auto"
+                                      android:title="@string/video_app_switch_title">
+    <ListPreference
+            android:key="video_action_switch"
+            android:defaultValue="0"
+            android:entries="@array/video_app_switch_action_titles"
+            android:entryValues="@array/video_app_switch_action_values"
+            android:summary="@string/video_app_switch_summary"
+            android:title="@string/video_app_switch_title"/>
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="popup_force_legacy"
+            android:summary="@string/popup_force_legacy_summary"
+            android:title="@string/popup_force_legacy_title"/>
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:dependency="popup_force_legacy"
+            android:key="dan_pip_outside_player"
+            android:title="@string/dan_pip_outside_title"/>
+
+    <!-- Dan (2026-12-26): la HOME, cat e deschis meniul PIP, "Apasa BACK ca sa iesi" si in mijlocul ecranului (PopupManager.danCenterMessage) -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="dan_pip_center_msg"
+            android:title="@string/dan_pip_center_msg_title"/>
+    <!-- Bifa ascunsa (2026-09-26, PIP doar pe SurfaceView) - mutata impreuna cu "popup_force_legacy", de care depinde. -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:dependency="popup_force_legacy"
+            app:isPreferenceVisible="false"
+            android:key="dan_popup_surfaceview"
+            android:summary="@string/dan_popup_surfaceview_summary"
+            android:title="@string/dan_popup_surfaceview_title"/>
+    <Preference
+            app:singleLineTitle="false"
+            android:key="dan_pip_view_menu"
+            android:title="@string/dan_pip_view_title"/>
+</androidx.preference.PreferenceScreen>

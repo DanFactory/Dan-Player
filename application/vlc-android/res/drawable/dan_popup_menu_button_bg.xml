@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan - evidentiere de focus pt. butoanele meniului D-pad al ferestrei PIP proprii (Obiectiv
+     PIP nativ VLC, punctul 4). Sursa proprie in vlc-android (nu television) - video_popup.xml
+     nu poate referi resurse din modulul television. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="#66FFFFFF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+</selector>

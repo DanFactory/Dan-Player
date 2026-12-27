@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-26): Setari avansate / Video -> "Calitate GLES": marimea la care placa video deseneaza filmele prin GLES (Android le mareste
+     la loc). Bifa "Incarcare usoara GLES" = GLES tinut conectat (si la 100%), culoarea neatinsa, si porneste cele doua marimi de mai jos (debifata = amandoua inactive).
+     PIP = glisor 10-100 % din fereastra, doar la filmele peste 1080p, si separat la cele pana la 1080p; Full Screen = glisor 50-100 % din fereastra. Sub fiecare glisor: rezolutia obtinuta. Implicit: bifa pornita, PIP 70% peste 1080p si 90% pana la 1080p, Full Screen 100%. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                                      xmlns:app="http://schemas.android.com/apk/res-auto"
+                                      android:title="@string/dan_gles_quality_title">
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="dan_gles_light"
+            android:title="@string/dan_gles_light_title"/>
+    <SeekBarPreference
+            app:singleLineTitle="false"
+            android:dependency="dan_gles_light"
+            android:defaultValue="70"
+            app:min="10"
+            android:max="100"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:key="dan_gles_pip_pct"
+            android:title="PIP &gt; 1080p (%)"/>
+    <!-- Dan (2026-12-27): glisor separat, filmele de pana la 1080p in PIP -->
+    <SeekBarPreference
+            app:singleLineTitle="false"
+            android:dependency="dan_gles_light"
+            android:defaultValue="90"
+            app:min="10"
+            android:max="100"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:key="dan_gles_pip_low_pct"
+            android:title="PIP ≤ 1080p (%)"/>
+    <SeekBarPreference
+            app:singleLineTitle="false"
+            android:dependency="dan_gles_light"
+            android:defaultValue="100"
+            app:min="50"
+            android:max="100"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:key="dan_gles_full_pct"
+            android:title="Full Screen (%)"/>
+</androidx.preference.PreferenceScreen>

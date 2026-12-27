@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-11-24): Setari -> Audio -> "Iesire audio": alegere unica, bife ne-persistente
+     (starea vine din PreferencesAudioOutput.applyToChecks), ca la Rezolutie miniaturi. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <CheckBoxPreference
+        android:key="dan_audio_output_auto"
+        android:persistent="false"
+        android:title="@string/dan_audio_output_auto" />
+
+    <CheckBoxPreference
+        android:key="dan_audio_output_stereo"
+        android:persistent="false"
+        android:title="@string/dan_audio_output_stereo" />
+
+    <CheckBoxPreference
+        android:key="dan_audio_output_passthrough"
+        android:persistent="false"
+        android:title="@string/dan_audio_output_passthrough" />
+
+</androidx.preference.PreferenceScreen>

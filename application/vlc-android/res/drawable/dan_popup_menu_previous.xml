@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan - Obiectiv PIP nativ VLC, punctul 4: copie a ic_player_previous, dar cu culoare ALBĂ
+     FIXĂ (nu ?attr/player_icon_color) - acel atribut de tema nu se rezolva in contextul
+     Serviciului (LayoutInflater.from(service.applicationContext), fara tema de Activitate),
+     facand iconita invizibila pe fereastra PIP. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="32dp"
+        android:height="32dp"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+    <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M6,6h2v12L6,18zM9.5,12l8.5,6L18,6z" />
+</vector>

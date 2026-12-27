@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-13): ecranul "Numar carduri" din banda de setari (Carduri si miniaturi), pe modelul "Rezolutie carduri":
+     alegere unica prin bife ne-persistente - "50" / "Altul". Aceeasi setare ca butonul Carduri (history_max_items). -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <CheckBoxPreference
+        android:key="dan_cards_count_default"
+        android:persistent="false" />
+
+    <CheckBoxPreference
+        android:key="dan_cards_count_other"
+        android:persistent="false"
+        android:title="@string/other" />
+
+</androidx.preference.PreferenceScreen>

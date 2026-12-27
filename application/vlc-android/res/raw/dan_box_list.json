@@ -1,0 +1,14 @@
+{
+  "_info": "Dan (2026-12-05/06): lista box-urilor recunoscute la PRIMA INSTALARE si afisate in Setari -> Dispozitive suportate. Presetarea unui box se aplica DOAR daca se potrivesc AMBELE, exact: model (Build.MODEL) + nume intern (Build.DEVICE). Altfel = setarile universale. 'presets' = cheie de setare -> valoare, aplicate o singura data. 'hdr' = presetarea HDR afisata in tabel ('' = niciuna). 'verified' = valorile model/device citite de pe un aparat real. 'rec' (optional, Dan 12.12) = recomandarea afisata in tabel cand difera de ce se pune la instalare (ex. Streamer: recomandat fara subtitrari in PIP, instalat cu ele).",
+  "boxes": [
+    { "name": "Google TV Streamer", "model": "Google TV Streamer", "device": "kirkwood", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" }, "rec": { "dan_subs_in_pip": false } },
+    { "name": "NVIDIA Shield TV Pro 2019", "model": "SHIELD Android TV", "device": "mdarcy", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "NVIDIA Shield TV 2019 (tub)", "model": "SHIELD Android TV", "device": "sif", "verified": false, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "NVIDIA Shield TV 2017", "model": "SHIELD Android TV", "device": "darcy", "verified": false, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "NVIDIA Shield TV 2015 / Pro 2015", "model": "SHIELD Android TV", "device": "foster", "verified": false, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "Xiaomi Mi TV Stick", "model": "MiTV-AYFR0", "device": "soul", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "Nokia Streaming Box 8010", "model": "Nokia Streaming Box 8010", "device": "YYJ", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "Xiaomi Mi Box S (gen. 2)", "model": "MiTV-AFKR0", "device": "jaws", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr" } },
+    { "name": "Xiaomi Mi Box S (gen. 3)", "model": "MiTV-AFMU0", "device": "twilight", "verified": true, "hdr": "", "presets": { "dan_pip_view": "pip_sdr", "dan_subs_in_pip": true } }
+  ]
+}

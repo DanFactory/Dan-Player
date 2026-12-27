@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-11-24): Setari -> "Carduri si miniaturi" (dupa Suprafata). Aceleasi 4 setari care
+     erau in Setari -> Video, cu aceleasi chei. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Dan (2026-12-13): "Numar carduri" - cele 2 optiuni ale butonului Carduri (50 / Altul), ecran in banda de setari
+         (PreferencesCardsCount); aceeasi setare history_max_items. Valoarea curenta = sumarul. -->
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_cards_count"
+        android:title="@string/dan_cards_count_title" />
+
+    <!-- latimea pozelor - cardurile din randul History (400/600/800) si miniaturile din restul
+         programului (160/240/352). Fiecare deschide in banda de setari ecranul PreferencesThumbWidth. -->
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_history_thumb_width"
+        android:title="@string/dan_history_thumb_width_title" />
+
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_thumb_width"
+        android:title="@string/dan_thumb_width_title" />
+
+    <!-- miniaturile din file manager / playlist se fac doar la redarea filmului -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="true"
+        android:key="dan_thumbs_on_open"
+        android:title="@string/dan_thumbs_on_open_title" />
+
+    <!-- sterge toate miniaturile; confirmarea se deschide in banda de setari (PreferencesThumbReset) -->
+    <Preference
+        app:singleLineTitle="false"
+        android:key="dan_thumbs_reset"
+        android:title="@string/dan_thumbs_reset_title" />
+
+    <!-- Dan (2026-11-30): cartonasele generice - bifat = vectorul direct, debifat = poza din cache la latimea setata. Implicit debifat (Dan 18.12) -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_vector_thumbs"
+        android:title="@string/dan_vector_thumbs_title" />
+
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_vector_history_cards"
+        android:title="@string/dan_vector_history_cards_title" />
+
+    <!-- Dan (2026-12-06): pentru teste - fara miniaturi in playlist si file manager (loc gol, doar textul) -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:defaultValue="false"
+        android:key="dan_thumbs_disabled"
+        android:title="@string/dan_thumbs_disabled_title" />
+
+</androidx.preference.PreferenceScreen>

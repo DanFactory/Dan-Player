@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:targetApi="jelly_bean">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="org.videolan.medialibrary.media.MediaLibraryItem" />
+
+
+        <variable
+                name="item"
+                type="MediaLibraryItem" />
+
+        <variable
+                name="title"
+                type="String" />
+
+        <variable
+                name="subtitle"
+                type="String" />
+
+        <variable
+                name="totalTime"
+                type="String" />
+
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:context="org.videolan.television.ui.details.MediaListActivity"
+            tools:theme="@style/Theme.VLC.TV">
+
+        <Space
+                android:id="@+id/spacer"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:background="@color/tv_card_content_darker"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"></Space>
+
+        <ImageView
+                android:id="@+id/cover"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="@dimen/tv_overscan_horizontal"
+                android:layout_marginBottom="8dp"
+                app:layout_constraintBottom_toBottomOf="@+id/spacer"
+                app:layout_constraintDimensionRatio="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:media="@{item}"
+                app:tv="@{true}"
+                tools:srcCompat="@tools:sample/avatars" />
+
+        <!-- Dan (2026-09-24): numele listei si timpul total de dedesubt stau in DREAPTA, aliniate
+             cu coloana de stergere - adica cu capatul randului de butoane, care e legat de
+             marginea din dreapta a listei (media_list). Inainte erau lipite de coperta, in
+             stanga. Latimea e limitata de coperta, ca un nume lung sa se taie, nu sa intre
+             peste ea. -->
+        <TextView
+                android:id="@+id/albumTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@{title}"
+                android:textAlignment="viewEnd"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="@+id/media_list"
+                app:layout_constraintHorizontal_bias="1"
+                app:layout_constraintStart_toEndOf="@+id/cover"
+                app:layout_constraintTop_toTopOf="@+id/cover"
+                tools:text="Symphony No. 1" />
+
+        <TextView
+                android:id="@+id/albumSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@{subtitle}"
+                android:textAlignment="viewEnd"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="@+id/media_list"
+                app:layout_constraintHorizontal_bias="1"
+                app:layout_constraintStart_toEndOf="@+id/cover"
+                app:layout_constraintTop_toBottomOf="@+id/albumTitle"
+                tools:text="Ludwig van Beethoven" />
+
+        <TextView
+                android:id="@+id/albumTotalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@{totalTime}"
+                android:textAlignment="viewEnd"
+                app:layout_constraintEnd_toEndOf="@+id/media_list"
+                app:layout_constraintTop_toBottomOf="@+id/albumSubtitle"
+                tools:text="01:38:27" />
+
+        <!-- Dan (2026-12-01): rama NU primeste focusul (doar butoanele din ea). Altfel, la playlistul gol focusul
+             cadea pe rama, iar prima apasare BACK era consumata de ea ca sa mute focusul pe shuffle (comportament
+             Android al ramei de derulare) -> BACK lung nu era recunoscut. Dovedit cu log, Streamer dormitor 01.12. -->
+        <HorizontalScrollView
+                android:id="@+id/horizontalScrollView"
+                android:focusable="false"
+                android:descendantFocusability="afterDescendants"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:layout_constraintBottom_toTopOf="@+id/media_list"
+                app:layout_constraintEnd_toEndOf="@+id/media_list">
+
+            <LinearLayout
+                    style="?android:attr/buttonBarStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:orientation="horizontal">
+
+                <!-- Dan (2026-09-25): shuffle, repeat si play stau acum in ACELASI rand cu
+                     celelalte butoane, nu separat in stanga. Asa distantele dintre ele sunt
+                     uniforme, iar play cade langa coloana de timp: randul de butoane are acelasi
+                     numar de elemente ca zona din dreapta a unei piese, deci coloanele coincid.
+                     Inainte play avea o distanta fixa de 574dp fata de marginea listei - cand
+                     lista s-a latit, alinierea cu coloana de timp s-a pierdut. -->
+                <!-- Dan (2026-09-26, axioma 12 din Tema/CITESTE BUILD.md): toate butoanele stau in
+                     cutii de 40dp, dar asta NU ajunge - conteaza inaltimea SIMBOLULUI DESENAT, si
+                     fiecare pictograma ocupa alt procent din patratul ei. Masurat (script de
+                     masurare a cutiei de cerneala, curbe esantionate, nu puncte de control):
+                       Amesteca 66.7%, Reda 66.7%, Adauga 66.7%, Sterge 66.7% -> 16.0dp la 24dp
+                       Repeta 77.5% -> iesea 18.6dp, cel mai mare din rand
+                       Anterior/Urmator 50.0% -> ieseau 12.0dp, cele mai mici (sesizate de Dan)
+                     Inaltimile finale, alese de Dan pe ecran dupa ce a vazut rândul egalizat la 16:
+                       Repeta 16.0dp  (continut 20.66dp -> umplutura 9.67dp)
+                       Amesteca 14.4dp, Reda 14.4dp  (continut 21.6dp -> umplutura 9.2dp)
+                       Anterior/Urmator 14.0dp  (continut 28dp -> umplutura 6dp)
+                       Adauga 16.0dp, Sterge 16.0dp  (neatinse, umplutura 8dp)
+                     Nu sunt identice la virgula fiindca formele pline "citesc" mai mare decat
+                     contururile la aceeasi inaltime - egalitatea care conteaza e cea perceputa,
+                     judecata pe ecran.
+                     `scaleType="fitCenter"` e obligatoriu acolo unde continutul difera de cei
+                     24dp ai desenului - implicit, ImageButton deseneaza la marime naturala,
+                     centrat, si nu ar scala deloc.
+                     Daca se schimba vreo pictograma, valorile astea trebuie RECALCULATE. -->
+                <!-- Dan (2026-12-10): lupa = cautare DOAR in acest playlist (cautarea existenta, limitata la el) -->
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/dan_search"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/search"
+                        android:nextFocusRight="@id/shuffle"
+                        android:nextFocusDown="@id/item_selector"
+                        android:scaleType="fitCenter"
+                        android:padding="9.2dp"
+                        app:srcCompat="@drawable/ic_tv_list_search" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/shuffle"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/shuffle"
+                        android:nextFocusLeft="@id/dan_search"
+                        android:nextFocusRight="@id/repeat"
+                        android:nextFocusDown="@id/item_selector"
+                        android:scaleType="fitCenter"
+                        android:padding="9.2dp"
+                        android:text="@string/shuffle"
+                        app:srcCompat="@drawable/ic_tv_list_shuffle" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/repeat"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/repeat_none"
+                        android:nextFocusLeft="@id/shuffle"
+                        android:nextFocusRight="@id/now_playing"
+                        android:nextFocusDown="@id/item_selector"
+                        android:scaleType="fitCenter"
+                        android:padding="9.67dp"
+                        android:text="@string/repeat_none"
+                        app:srcCompat="@drawable/ic_tv_list_repeat" />
+
+                <!-- Dan (2026-11-23): "du-ma la piesa care canta" - lista se aseaza pe piesa care
+                     se reda si ii da focusul (ca la intrarea in playlist). Inel, aceeasi cutie si
+                     umplutura ca Play (9.2dp). Textul "Acum se reda" apare sub el cand are focusul. -->
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/now_playing"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/music_now_playing"
+                        android:nextFocusLeft="@id/repeat"
+                        android:nextFocusRight="@id/thumb_width"
+                        android:nextFocusDown="@id/item_selector"
+                        android:scaleType="fitCenter"
+                        android:padding="9.2dp"
+                        app:srcCompat="@drawable/ic_tv_list_now_playing" />
+
+                <!-- Dan (2026-11-24): rezolutia miniaturilor, scrisa pe buton (ex. "240PX"), luata din
+                     Setari la fiecare revenire in ecran. Apasat -> direct ecranul "Rezolutie miniaturi".
+                     Axioma 12: aceeasi inaltime de cutie (40dp) si aceeasi evidentiere ca restul randului
+                     (capsula, fiindca e mai lat); cifrele 17sp (20sp micsorat cu 15%, cerut de Dan), ex. "240p"; grosime
+                     normala, nu bold - linia subtire ca la Amesteca (cerut de Dan). -->
+                <TextView
+                        android:id="@+id/thumb_width"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/dan_pill_white_selector"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:minWidth="40dp"
+                        android:nextFocusLeft="@id/now_playing"
+                        android:nextFocusRight="@id/play"
+                        android:nextFocusDown="@id/item_selector"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textColor="@color/white"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="normal"
+                        tools:text="240p" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/play"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/play"
+                        android:nextFocusLeft="@id/thumb_width"
+                        android:nextFocusDown="@id/item_selector"
+                        android:scaleType="fitCenter"
+                        android:padding="9.2dp"
+                        android:text="@string/play"
+                        app:srcCompat="@drawable/ic_tv_list_play" />
+
+                <!-- Dan (ANALIZA PLAYLIST, Pas 4, 2026-09-22): sagetile anterior/urmator - cerute
+                     separat, aici, in randul de butoane de langa media_list. Motorul e acelasi
+                     (PlaylistManager), independent de player. -->
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/previous_track"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/previous"
+                        android:scaleType="fitCenter"
+                        android:padding="6dp"
+                        android:text="@string/previous"
+                        app:srcCompat="@drawable/ic_tv_list_previous" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/next_track"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/next"
+                        android:scaleType="fitCenter"
+                        android:padding="6dp"
+                        android:text="@string/next"
+                        app:srcCompat="@drawable/ic_tv_list_next" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/add_playlist"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/add_to_playlist"
+                        android:padding="8dp"
+                        android:text="@string/add_to_playlist"
+                        app:srcCompat="@drawable/ic_tv_list_addtoplaylist" />
+
+                <!-- "Piesă inserată" dezactivată din interfață (la cererea utilizatorului, împreună cu "Piesă atașată") - NU reactiva fără aprobare explicită -->
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/insert_next"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/insert_next"
+                        android:padding="8dp"
+                        android:text="@string/insert_next"
+                        android:visibility="gone"
+                        app:srcCompat="@drawable/ic_tv_list_playnext" />
+
+                <!-- "Piesă atașată" dezactivată din interfață (bug neconfirmat, raportat crash la video) - NU reactiva fără aprobare explicită -->
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/append"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/append"
+                        android:padding="8dp"
+                        android:text="@string/append"
+                        android:visibility="gone"
+                        app:srcCompat="@drawable/ic_tv_list_append" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/delete"
+                        android:nextFocusRight="@id/delete"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_circle_white_selector"
+                        android:contentDescription="@string/delete"
+                        android:padding="8dp"
+                        android:text="@string/delete"
+                        app:srcCompat="@drawable/ic_tv_list_delete" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Dan (2026-09-24): fara golul de sus - randul de comenzi de deasupra trebuie sa arate
+             ca un rand al listei, lipit de prima piesa. -->
+        <org.videolan.television.ui.FocusableRecyclerView
+                android:id="@+id/media_list"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:clipToPadding="false"
+                android:paddingTop="0dp"
+                android:paddingBottom="150dp"
+                app:dpadContainment="passthrough"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/spacer" />
+
+        <!-- Dan (2026-11-23): eticheta butonului now_playing - vizibila doar cat butonul are
+             focusul, asezata sub el din cod (MediaListActivity). Deasupra listei. -->
+        <TextView
+                android:id="@+id/now_playing_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:elevation="8dp"
+                android:text="@string/music_now_playing"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:visibility="invisible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/horizontalScrollView" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

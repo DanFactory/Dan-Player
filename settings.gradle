@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+plugins {
+    id("com.android.settings") version '8.13.2'
+}
+
+def vlcMajorVersion = hasProperty('forceVlc4') && getProperty('forceVlc4') ? 4 : 3
+
+android {
+    minSdk = 30 // Dan (2026-12-18): Dan Player doar de la Android 11 in sus (original VLC: 3 ? 17 : 23)
+    targetSdk = 34
+    compileSdk = 34 // Dockers: 3.0=36 / 4.0=36
+    buildToolsVersion = '34.0.0'
+}
+
+include ':libvlcjni:libvlc', ':medialibrary'
+include ':application:tools', ':application:resources', ':application:mediadb', ':application:app', ':application:live-plot-graph', ':application:television', ':application:donations', ':application:remote-access-server'
+include ':application:vlc-android'
+include ':application:moviepedia'
+include ':application:remote-access-client'
+// Stability fix

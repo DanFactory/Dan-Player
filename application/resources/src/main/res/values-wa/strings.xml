@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+        tools:ignore="MissingTranslation">
+
+    <!-- Main VLC Interface -->
+    <string name="ok">OK</string>
+    <string name="cancel">Rinoncî</string>
+    <string name="other">Ôte</string>
+    <string name="sortby">Relére sol</string>
+    <string name="sortby_name">No</string>
+    <string name="sortby_length">Longueu</string>
+    <string name="searchable_hint">Cweri…</string>
+    <string name="history">Istorike</string>
+
+    <plurals name="search_found_results_quantity">
+        <item quantity="one">%d rizultat trové</item>
+        <item quantity="other">%d rizultats trovés</item>
+    </plurals>
+
+    <string name="play">Djouwer</string>
+    <string name="play_as_audio">Djouwer come odio</string>
+    <string name="play_as_video">Djouwer come videyo</string>
+    <string name="play_all">Djouwer tot</string>
+    <string name="append_all">Adjouter tot</string>
+    <string name="delete">Disfacer</string>
+    <string name="info">Informåcion</string>
+    <string name="pause">Djoker</string>
+    <string name="unknown_artist">Årtisse nén knoxhou</string>
+    <string name="unknown_album">Albom nén knoxhou</string>
+    <string name="unknown_genre">Djinre nén knoxhou</string>
+    <string name="artists">Årtisses</string>
+    <plurals name="albums_quantity">
+        <item quantity="one">1 albom</item>
+        <item quantity="other">%d alboms</item>
+    </plurals>
+    <plurals name="subfolders_quantity">
+        <item quantity="one">1 sorridant</item>
+        <item quantity="other">%d sorridants</item>
+    </plurals>
+    <string name="audio">Odio</string>
+    <string name="video">Videyo</string>
+    <string name="bookmarks">Rimarkes</string>
+    <string name="equalizer">Ewalijheu</string>
+    <string name="all_albums">Tos les albums</string>
+    <string name="genres">Djinres</string>
+    <string name="playlists">Djivêyes a djouwer</string>
+    <string name="title">Tite</string>
+    <string name="directories">Ridants</string>
+    <string name="loading">Dji tchedje</string>
+    <string name="please_wait">Tårdjîz ene miete s\' i vs plait…</string>
+    <string name="cover_art">Potchete</string>
+    <string name="previous">Di dvant</string>
+    <string name="stop">Arester</string>
+    <string name="surface_best_fit">Meyeu adjustaedje</string>
+    <string name="surface_fill">Rimpli</string>
+    <string name="surface_original">Mitan</string>
+    <string name="refresh">Rafrister</string>
+    <string name="track_audio">Boket odio</string>
+    <string name="track_video">Boket videyo</string>
+    <string name="track_unknown">Boket nén knoxhou</string>
+    <string name="volume">Volume</string>
+    <string name="brightness">Rilujhance</string>
+    <string name="playback_speed">Raddisté do djouwaedje</string>
+    <string name="revision">Rivizion</string>
+    <string name="about">Åd fwait</string>
+    <string name="add_custom_path">Radjouter on tchimin da vosse</string>
+    <string name="remove_custom_path">Oister li tchimin da vosse</string>
+    <string name="automatic">Otomatike</string>
+    <string name="screen_orientation_portrait">Portrait</string>
+    <string name="screen_orientation_landscape">Payisaedje</string>
+    <string name="enable_headset_detection">Trover l\' casse odio</string>
+    <string name="aout">Rexhowe odio</string>
+    <string name="advanced_prefs_category">Sipepieus</string>
+    <string name="clear_media_db">Netyî l\' båze di dnêyes media</string>
+    <string name="enable_verbose_mode">Badjawe</string>
+    <string name="enable_verbose_mode_summary">Håssî l\' tchafiaedje (logcat)</string>
+    <string name="next">Shuvant</string>
+        <string name="video_range_hdr">HDR</string>
+    <string name="video_range_sdr">SDR</string>
+    <!-- Original/Isolated/Cards/history_max_cards left in English intentionally: no reliable
+         Walloon translation available - see explanation given to Dan. -->
+    <string name="video_range_original">Original</string>
+    <string name="playlist_mode_isolated">Isolated</string>
+    <string name="dan_search_position_title">Plaece del cweraedje TV</string>
+    <string name="dan_search_position_off">Dismetou</string>
+    <string name="dan_search_position_center">Mitan</string>
+    <string name="dan_search_position_right">Droete</string>
+    <string name="cards_title">Cards</string>
+    <string name="history_max_cards">Maximum cards in History</string>
+    <string name="pip_short_title">PIP</string>
+    <!-- left in English intentionally: no reliable Walloon translation available -->
+    <string name="playlist_duration_mode_title">Playlist duration calculation mode</string>
+    <string name="playlist_duration_mode_a">Mode A</string>
+    <string name="playlist_duration_mode_b">Mode B</string>
+    <string name="dan_new_dvd_engine">Novea moteur DVD</string>
+    <string name="dan_reset_settings">Rimete a zero les apontiaedjes</string>
+    <string name="dan_open_as_dvd">Drovi come DVD</string>
+    <string name="dan_reset_settings_confirm_title">Rimete tos les apontiaedjes</string>
+    <string name="dan_reset_settings_confirm">Tos les apontiaedjes do djouweu rivnèt a leus valixhances di prémetowe. L\' istwere, les djivêyes di djouwaedje eyet l\' fond d\' waitroûle sont wårdés. On n\' pout nén disfé çoula.</string>
+    <string name="dan_reset_settings_done">Les apontiaedjes ont stî rimetous a leus valixhances di prémetowe</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingStart="@dimen/dan_history_card_padding_start"
+    android:paddingTop="@dimen/dan_history_card_padding_top"
+    android:paddingEnd="@dimen/dan_history_card_padding_end"
+    android:paddingBottom="@dimen/dan_history_card_padding_bottom">
+
+    <View
+        android:id="@+id/focus_border"
+        android:layout_width="@dimen/dan_history_focus_border_width"
+        android:layout_height="@dimen/dan_history_focus_border_height"
+        android:background="@drawable/dan_card_focus_border"
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_container"
+        android:layout_width="@dimen/dan_history_card_width"
+        android:layout_height="@dimen/dan_history_card_height"
+        android:layout_marginStart="@dimen/dan_history_card_margin_start"
+        android:layout_marginTop="@dimen/dan_history_card_margin_top"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/history_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:background="@color/dan_text_light"
+            android:contentDescription="thumbnail" />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/history_title"
+        android:layout_width="@dimen/dan_history_card_width"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dan_history_card_margin_start"
+        android:layout_marginTop="@dimen/dan_history_card_margin_top"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:scrollHorizontally="true"
+        android:singleLine="true"
+        android:textColor="@color/dan_text_dark"
+        android:textSize="@dimen/dan_history_title_text_size"
+        android:textStyle="bold"
+        android:padding="4dp"
+        android:background="@drawable/dan_text_bg_rounded"
+        app:layout_constraintTop_toBottomOf="@id/card_container"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

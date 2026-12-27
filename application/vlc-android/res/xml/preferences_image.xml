@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/setari_imagine">
+        <CheckBoxPreference
+            android:key="video_filter_adjust"
+            android:title="@string/imagine"
+            android:defaultValue="false"/>
+        <SeekBarPreference
+            android:key="image_adjust_brightness"
+            android:title="@string/luminozitate"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_contrast"
+            android:title="@string/contrast"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_saturation"
+            android:title="@string/saturatie"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_gamma"
+            android:title="@string/gamma"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_hue"
+            android:title="@string/hue"
+            android:defaultValue="0"
+            app:min="0"
+            android:max="360"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+
+        <CheckBoxPreference
+            android:key="video_filter_sharpen"
+            android:title="@string/sharpen"
+            android:defaultValue="false"/>
+        <SeekBarPreference
+            android:key="image_sharpen_sigma"
+            android:title="@string/sharpen_sigma"
+            android:defaultValue="10"
+            app:min="1"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+
+        <CheckBoxPreference
+            android:key="video_filter_gradfun"
+            android:title="@string/denoiser"
+            android:defaultValue="false"/>
+        <CheckBoxPreference
+            android:key="video_filter_postproc"
+            android:title="@string/postprocessing"
+            android:defaultValue="false"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/decoding_settings">
+        <ListPreference
+            android:key="deblocking"
+            android:defaultValue="-1"
+            android:entries="@array/deblocking_list"
+            android:entryValues="@array/deblocking_values"
+            android:title="@string/deblocking"/>
+        <ListPreference
+            android:key="swscale_mode"
+            android:defaultValue="2"
+            android:entries="@array/swscale_modes_list"
+            android:entryValues="@array/swscale_modes_values"
+            android:title="@string/video_scaling"/>
+        <ListPreference
+            android:key="chroma"
+            android:defaultValue=""
+            android:entries="@array/chroma_formats_list"
+            android:entryValues="@array/chroma_formats_values"
+            android:title="@string/chroma_format"/>
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

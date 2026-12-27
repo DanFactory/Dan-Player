@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-23): un rand din "Directoarele bibliotecii media": [nume folder] [bifa]. Doua zone selectabile, ca in
+     "Dispozitive suportate" (dan_table_row): OK pe nume = intra in folder, OK pe bifa = in biblioteca / scos (logica
+     ecranului vechi). Bifa = bifa standard a setarilor, in dreapta, ca la Incognito. Aliniere masurata pe Streamer (23.12):
+     textul la acelasi x cu titlurile, bifa la acelasi x cu bifa Incognito; selectia ocupa tot randul (numele de la marginea
+     stanga, bifa pana la marginea dreapta), ca la celelalte randuri din Setari. Marimile = randurile de setari (leanback). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:focusable="false"
+    android:descendantFocusability="afterDescendants">
+
+    <LinearLayout
+        android:id="@+id/dan_dir_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@drawable/dan_table_cell_bg"
+        android:focusable="true"
+        android:clickable="true"
+        android:paddingStart="@dimen/lb_preference_item_padding_start"
+        android:paddingEnd="6dp"
+        android:paddingTop="@dimen/lb_preference_item_text_space_bottom"
+        android:paddingBottom="@dimen/lb_preference_item_text_space_bottom">
+
+        <TextView
+            android:id="@+id/dan_dir_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/lb_preference_item_primary_text_margin_bottom"
+            android:textColor="@color/lb_preference_item_primary_text_color_default"
+            android:textSize="@dimen/lb_preference_item_primary_text_size" />
+
+        <TextView
+            android:id="@+id/dan_dir_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:textColor="@color/lb_preference_item_secondary_text_color_default"
+            android:textSize="@dimen/lb_preference_item_secondary_text_size" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/dan_dir_check"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:background="@drawable/dan_table_cell_bg"
+        android:focusable="true"
+        android:clickable="true"
+        android:paddingStart="14dp"
+        android:paddingEnd="56dp">
+
+        <CheckBox
+            android:id="@+id/dan_dir_checkbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:background="@null"
+            android:clickable="false"
+            android:focusable="false"
+            android:duplicateParentState="false" />
+    </FrameLayout>
+</LinearLayout>

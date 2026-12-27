@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-10): fundalul scrisului "Cautare" de sus - ca ceasul; cu focus, chenarul verde al cardurilor. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#80F5F5F5" />
+            <corners android:radius="6dp" />
+            <stroke android:width="3dp" android:color="#8BC34A" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/dan_text_bg_rounded" />
+</selector>

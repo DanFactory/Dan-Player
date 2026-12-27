@@ -1,0 +1,38 @@
+<!--
+  ~ *************************************************************************
+  ~  ic_browser_unknown_normal.xml
+  ~ **************************************************************************
+  ~ Copyright © 2020 VLC authors and VideoLAN
+  ~ Author: Nicolas POMEPUY
+  ~ This program is free software; you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation; either version 2 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program; if not, write to the Free Software
+  ~ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+  ~ ***************************************************************************
+  ~
+  ~
+  -->
+
+<vector android:height="36dp"
+        android:viewportHeight="24"
+        android:viewportWidth="24"
+        android:width="36dp"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dan (2026-12-07): conul VLC scos, restul pictogramei neschimbat -->
+    <path
+            android:fillAlpha="1"
+            android:fillColor="?attr/font_default"
+            android:fillType="nonZero"
+            android:pathData="M12,9.3612C13.4756,9.3612,14.6667,10.5523,14.6667,12.0278C14.6667,12.6145,14.4378,13.1456,14.0556,13.5278C14.0556,13.5278,13.7023,13.9089,13.4445,14.1667C13.0178,14.5933,12.7223,15.1834,12.7223,15.5834L11.2779,15.5834C11.2779,14.8456,11.6935,14.2323,12.1112,13.8056L12.9445,12.9723C13.1845,12.7323,13.3334,12.3923,13.3334,12.0278C13.3334,11.29,12.7378,10.6945,12.0001,10.6945C11.2623,10.6945,10.6668,11.29,10.6668,12.0278L9.3335,12.0278C9.3335,10.5523,10.5246,9.3612,12.0002,9.3612ZM11.1667,16.5278L12.8333,16.5278L12.8333,18.2223L11.1667,18.2223L11.1667,16.5278Z"
+            android:strokeColor="#00000000"
+            android:strokeWidth="1" />
+</vector>

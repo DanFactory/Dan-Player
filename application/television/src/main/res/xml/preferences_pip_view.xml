@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-12): meniul PIP View - randurile (modurile + comutatorul) se adauga din PreferencesPipView. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" />

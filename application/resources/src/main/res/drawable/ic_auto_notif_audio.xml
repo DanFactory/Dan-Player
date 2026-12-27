@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Dan (2026-12-07): conul VLC scos, restul pictogramei neschimbat -->
+  <path
+      android:pathData="M18.111,4.889C17.133,4.889,16.334,5.691,16.334,6.668L16.334,14.26C15.81,13.955,15.203,13.78,14.557,13.78C12.604,13.78,11,15.382,11,17.335C11,19.288,12.603,20.89,14.557,20.89C16.51,20.89,18.112,19.288,18.112,17.335L18.111,8.445L19.888,8.445C20.866,8.445,21.667,7.645,21.667,6.668L21.668,4.889ZM14.557,15.557C15.549,15.557,16.334,16.342,16.334,17.334C16.334,18.326,15.549,19.111,14.557,19.111C13.565,19.111,12.778,18.326,12.778,17.334C12.778,16.342,13.565,15.557,14.557,15.557Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1"
+      android:fillColor="#ffffff"
+      android:strokeLineCap="round"/>
+</vector>

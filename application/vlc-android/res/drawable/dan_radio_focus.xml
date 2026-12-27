@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-13): selectia cercurilor "Adancime cautare" - ACEEASI pe cercul bifat si pe cele nebifate
+     (cel bifat avea una transparenta). Culoarea vine din tema (colorControlHighlight = portocaliul VLC),
+     ca sa se schimbe singura la alte teme. Fara masca = cerc centrat pe bifa, nu pe tot randul. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+        android:color="?attr/colorControlHighlight" />

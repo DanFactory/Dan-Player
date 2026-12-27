@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:key="subtitles_category"
+        android:title="@string/subtitles_prefs_category">
+
+    <!-- Dan (2026-11-25): prima optiune - "Subtitrari alternative" (motor nou de afisare pe HW, ca Kodi).
+         Oprita = afisarea veche, neschimbata. -->
+    <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="dan_alternative_subs"
+            android:title="@string/dan_alternative_subs_title"
+            app:singleLineTitle="false" />
+
+    <!-- Dan (2026-11-28): "Subtitrari uniforme" - toate subtitrarile text cu marimea aleasa (fara marimile
+         din fisier). Oprita = ca pana acum. Optiune de instanta VLC (dan-uniform-subs). -->
+    <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="dan_uniform_subs"
+            android:title="@string/dan_uniform_subs_title"
+            app:singleLineTitle="false" />
+
+    <!-- Dan (2026-12-09): "Subtitrari in PIP" - debifata: in PIP pe drumul original stratul gol de peste film nu se mai pune
+         -> fara subtitrari in PIP si fara compunerea pe placa grafica (sacadarea din PIP pe Streamer). Bifata (implicit) =
+         ca pana acum. -->
+    <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="dan_subs_in_pip"
+            android:title="@string/dan_subs_in_pip_title"
+            app:singleLineTitle="false" />
+
+    <!-- Dan (2026-12-23): "Suprafata subtitrari PIP activa permanent" - implicit BIFATA pe toate (Dan 2026-12-27; 26.12 era debifata: pe Mi Box gen. 2 stratul
+         trecea lipirea intregului ecran pe placa grafica la fiecare cadru -> wallpaper / meniuri blocate). Bifata: stratul gol peste film la ORICE
+         video in PIP (ecran intreg -> PIP si deschidere directa) -> filmul nu mai sare la luminozitate cand apare ceva peste
+         PIP (bara de volum); pret: compunerea pe placa grafica. Debifata = stratul doar cu subtitrare aleasa (Nr.96). -->
+    <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="dan_pip_layer_always"
+            android:title="@string/dan_pip_layer_always_title"
+            app:singleLineTitle="false" />
+
+    <ListPreference
+            android:defaultValue="-1"
+            android:entries="@array/subtitles_presets_entries"
+            android:entryValues="@array/subtitles_presets_values"
+            android:key="subtitles_presets"
+            android:persistent="false"
+            android:title="@string/subtitles_presets_title" />
+
+    <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="subtitles_autoload"
+            android:title="@string/subtitles_autoload_title"
+            app:singleLineTitle="false" />
+    <ListPreference
+            android:defaultValue=""
+            android:entries="@array/subtitles_encoding_list"
+            android:entryValues="@array/subtitles_encoding_values"
+            android:key="subtitle_text_encoding"
+            android:persistent="true"
+            android:summary="%s"
+            android:title="@string/subtitle_text_encoding" />
+    <ListPreference
+            android:defaultValue=""
+            android:key="subtitle_preferred_language"
+            android:persistent="true"
+            android:title="@string/subtitle_preferred_language" />
+
+    <PreferenceCategory android:title="@string/subtitles_font_style">
+        <ListPreference
+                android:defaultValue="18"
+                android:entries="@array/subtitles_size_entries"
+                android:entryValues="@array/subtitles_size_values"
+                android:key="subtitles_size"
+                android:summary="%s"
+                android:persistent="true"
+                android:title="@string/subtitles_size_title" />
+        <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="subtitles_bold"
+                android:title="@string/subtitles_bold_title"
+                app:singleLineTitle="false" />
+        <com.jaredrummler.android.colorpicker.ColorPreferenceCompat
+                android:defaultValue="@color/white"
+                android:key="subtitles_color"
+                android:title="@string/subtitles_color" />
+        <SeekBarPreference
+                android:defaultValue="255"
+                android:iconSpaceReserved="false"
+                android:key="subtitles_color_opacity"
+                android:max="255"
+                android:title="@string/subtitles_opacity"
+                app:iconSpaceReserved="false"
+                app:min="0" />
+
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/subtitles_background_title">
+        <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="subtitles_background"
+                android:title="@string/subtitles_background_title"
+                app:singleLineTitle="false" />
+        <com.jaredrummler.android.colorpicker.ColorPreferenceCompat
+                android:defaultValue="@color/black"
+                android:key="subtitles_background_color"
+                android:title="@string/subtitles_color" />
+
+        <SeekBarPreference
+                android:defaultValue="255"
+                android:iconSpaceReserved="false"
+                android:key="subtitles_background_color_opacity"
+                android:max="255"
+                android:title="@string/subtitles_opacity"
+                app:iconSpaceReserved="false"
+                app:min="0" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/subtitles_shadow_title">
+        <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="subtitles_shadow"
+                android:title="@string/subtitles_shadow_title"
+                app:singleLineTitle="false" />
+        <com.jaredrummler.android.colorpicker.ColorPreferenceCompat
+                android:defaultValue="@color/black"
+                android:key="subtitles_shadow_color"
+                app:isPreferenceVisible="false"
+                android:title="@string/subtitles_color" />
+
+        <SeekBarPreference
+                android:defaultValue="128"
+                android:key="subtitles_shadow_color_opacity"
+                app:iconSpaceReserved="false"
+                app:isPreferenceVisible="false"
+                android:max="255"
+                android:title="@string/subtitles_opacity"
+                app:min="0" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/subtitles_outline_title">
+        <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="subtitles_outline"
+                android:title="@string/subtitles_outline_title"
+                app:singleLineTitle="false" />
+        <ListPreference
+                android:defaultValue="4"
+                android:entries="@array/subtitles_outline_size_entries"
+                android:entryValues="@array/subtitles_outline_size_values"
+                android:key="subtitles_outline_size"
+                app:isPreferenceVisible="false"
+                android:summary="%s"
+                android:persistent="true"
+                android:title="@string/subtitles_size" />
+        <com.jaredrummler.android.colorpicker.ColorPreferenceCompat
+                android:defaultValue="@color/black"
+                android:key="subtitles_outline_color"
+                app:isPreferenceVisible="false"
+                android:title="@string/subtitles_color" />
+
+        <SeekBarPreference
+                android:defaultValue="255"
+                android:key="subtitles_outline_color_opacity"
+                app:iconSpaceReserved="false"
+                app:isPreferenceVisible="false"
+                android:max="255"
+                android:title="@string/subtitles_opacity"
+                app:min="0" />
+    </PreferenceCategory>
+
+
+
+</androidx.preference.PreferenceScreen>

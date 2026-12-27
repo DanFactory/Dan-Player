@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-09-26): acelasi cerc de selectie de 37.5dp, in cutii de 45dp - inset
+     (45-37.5)/2 = 3.75dp. Folosit de Inchide si de Pauza, ale caror pictograme au 45dp. Vezi
+     dan_popup_menu_button_bg_b40.xml si _i34.xml. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/dan_popup_menu_button_bg"
+    android:insetLeft="3.75dp"
+    android:insetTop="3.75dp"
+    android:insetRight="3.75dp"
+    android:insetBottom="3.75dp" />

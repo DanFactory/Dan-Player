@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan - Obiectiv PIP nativ VLC: cerc de selectie 37.5dp (30dp x1.25), centrat, in cutii de
+     60dp (Extindere/Inchide, 48dp x1.25) - inset (60-37.5)/2=11.25dp. Vezi
+     dan_popup_menu_button_bg_i34.xml pt. cutiile de 42.5dp - acelasi cerc final pe toate 4. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/dan_popup_menu_button_bg"
+    android:insetLeft="11.25dp"
+    android:insetTop="11.25dp"
+    android:insetRight="11.25dp"
+    android:insetBottom="11.25dp" />

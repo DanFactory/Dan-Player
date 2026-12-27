@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preset chips in the TV equalizer: orange when selected or D-pad-focused, like the slider halo. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/equalizer_focus" android:state_checked="true" />
+    <item android:color="@color/equalizer_focus" android:state_focused="true" />
+    <item android:color="@android:color/transparent" />
+</selector>

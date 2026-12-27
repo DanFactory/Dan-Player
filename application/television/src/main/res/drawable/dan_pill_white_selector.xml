@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dan (2026-11-24): evidentierea de focus a unui buton cu text din randul de comenzi al
+     playlistului - aceeasi culoare ca button_circle_white_selector, dar capsula (cercul s-ar
+     intinde in elipsa pe un buton mai lat). Aceeasi inaltime: 40dp. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="@color/white_more_transparent" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="@color/white_more_transparent" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/empty" />
+</selector>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/aspect_ratio_alternativ">
+
+    <!-- Cele doua optiuni sunt direct in ecranul "Aspect Ratio" (fara pasul intermediar
+         "Mod Aspect Ratio"). Alegere unica; scriu aceeasi cheie ca vechea ListPreference
+         (ar_mode_selection): "4" = Universal, "2" = Rezolutie. Bifele NU sunt persistente
+         ele insele - starea vine din ar_mode_selection (vezi PreferencesAspectRatioAlternativ). -->
+    <CheckBoxPreference
+        android:key="ar_mode_universal"
+        android:persistent="false"
+        android:title="@string/ar_universal" />
+
+    <CheckBoxPreference
+        android:key="ar_mode_total"
+        android:persistent="false"
+        android:title="@string/ar_total" />
+
+</androidx.preference.PreferenceScreen>

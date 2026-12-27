@@ -1,0 +1,41 @@
+<!--
+  ~ *************************************************************************
+  ~  ic_empty_warning.xml
+  ~ **************************************************************************
+  ~ Copyright © 2021 VLC authors and VideoLAN
+  ~ Author: Nicolas POMEPUY
+  ~ This program is free software; you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation; either version 2 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program; if not, write to the Free Software
+  ~ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+  ~ ***************************************************************************
+  ~
+  ~
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="54dp"
+        android:height="54dp"
+        android:viewportWidth="32"
+        android:viewportHeight="32">
+    <!-- Dan (2026-12-07): conul VLC scos, restul pictogramei neschimbat -->
+    <path
+            android:pathData="M16,9.0001A2,2,0,0,1,18,11.0001A2,2,0,0,1,17.9883,11.1759L18,11.1759L16.9961,22.0587A1,1,0,0,1,16.9961,22.0977L16.9883,22.1597A1,1,0,0,1,16,22.9962A1,1,0,0,1,15.0156,22.1642L15.0117,22.1642L15.0039,22.0702L14,11.1759L14.0078,11.1759A2,2,0,0,1,14,11.0001A2,2,0,0,1,16,9.0001ZM16,25.0001A2,2,0,0,1,18,27.0001A2,2,0,0,1,16,29.0001A2,2,0,0,1,14,27.0001A2,2,0,0,1,16,25.0001Z"
+            android:strokeAlpha="1"
+            android:strokeLineJoin="round"
+            android:strokeWidth="0.2"
+            android:fillColor="@color/grey400"
+            android:strokeColor="@color/grey400"
+            android:fillType="nonZero"
+            android:fillAlpha="1"
+            android:strokeLineCap="round" />
+</vector>

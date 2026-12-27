@@ -1,0 +1,13 @@
+[binaries]
+c = 'armv7a-linux-androideabi17-clang'
+cpp = 'armv7a-linux-androideabi17-clang++'
+ar = 'llvm-ar'
+strip = 'llvm-strip'
+pkgconfig = 'pkg-config'
+cmake = '/usr/bin/cmake'
+
+[host_machine]
+system = 'android'
+endian = 'little'
+cpu_family = 'arm'
+cpu = 'arm'

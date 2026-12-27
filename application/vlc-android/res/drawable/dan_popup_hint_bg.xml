@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-09-20): banda de sub imaginea ferestrei PIP - fundal PORTOCALIU FOARTE DESCHIS,
+     colturi rotunjite ca la zona de text a cardurilor din History (6dp).
+     Transparenta 50% (alfa 80) - ceruta de Dan; textul ramane opac. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="6dp" />
+    <solid android:color="#80F6CFA8" />
+</shape>

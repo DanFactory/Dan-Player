@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-23): "Directoarele bibliotecii media" - pagina unui folder: subfolderele lui (adaugate din cod), fiecare
+     cu bifa pe rand. -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:key="dan_dirs_folders" />
+
+</androidx.preference.PreferenceScreen>

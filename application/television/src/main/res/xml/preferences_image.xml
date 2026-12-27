@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Dan - fara android:dependency -> mereu activ. Duce tot meniul la presetul de
+         instalare (ImageSettingsPresets.resetSwImage). Un tap, fara dialog. -->
+    <Preference
+        android:key="image_reset"
+        android:title="@string/reset"/>
+
+    <PreferenceCategory android:title="@string/setari_imagine"
+        android:layout="@layout/dan_pref_category_note"
+        android:summary="@string/dan_needs_cpu">
+        <!-- Dan (2026-12-27): functiile SW si claritatea si la filmele 4K; oprita = maxim 1080p -->
+        <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:key="sw_force_4k"
+            android:title="@string/dan_hw_force_4k"
+            android:defaultValue="false"/>
+        <!-- Dan (2026-12-27): rezolutia maxima, trepte din DAN_MAX_RES (1080p ... 2160p); titlul arata treapta aleasa -->
+        <SeekBarPreference
+            app:singleLineTitle="false"
+            android:key="sw_max_res"
+            android:title="@string/dan_max_res_title"
+            android:defaultValue="6"
+            app:min="0"
+            android:max="6"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="false"
+            android:dependency="sw_force_4k"/>
+        <CheckBoxPreference
+            android:key="video_filter_adjust"
+            android:title="@string/imagine"
+            android:defaultValue="false"/>
+        <SeekBarPreference
+            android:key="image_adjust_brightness"
+            android:title="@string/luminozitate"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_contrast"
+            android:title="@string/contrast"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_saturation"
+            android:title="@string/saturatie"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_gamma"
+            android:title="@string/gamma"
+            android:defaultValue="100"
+            app:min="0"
+            android:max="200"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+        <SeekBarPreference
+            android:key="image_adjust_hue"
+            android:title="@string/hue"
+            android:defaultValue="0"
+            app:min="0"
+            android:max="360"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_adjust"/>
+
+        <CheckBoxPreference
+            android:key="video_filter_gradfun"
+            android:title="@string/denoiser"
+            android:defaultValue="false"/>
+        <CheckBoxPreference
+            android:key="video_filter_postproc"
+            android:title="@string/postprocessing"
+            android:defaultValue="false"/>
+    </PreferenceCategory>
+
+    <!-- Claritate: mutata inline din sub-ecran (era "Preference sharpen_screen"). Accesibila
+         imediat, dupa reglajele de imagine. Continut identic cu fostul preferences_sharpen.xml. -->
+    <PreferenceCategory android:title="@string/sharpness">
+        <CheckBoxPreference
+            android:key="video_filter_sharpen"
+            android:title="@string/sharpen"
+            android:defaultValue="false"/>
+        <ListPreference
+            android:key="sharpen_algo"
+            android:title="@string/sharpen_algo_title"
+            android:entries="@array/sharpen_algo_entries"
+            android:entryValues="@array/sharpen_algo_values"
+            android:defaultValue="sigma"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="MPEG-1/2">
+        <ListPreference
+            android:key="sharpen_mpeg2_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_mpeg2_sigma"
+            android:title="@string/sharpen_sigma"
+            android:defaultValue="5"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="MPEG-4">
+        <ListPreference
+            android:key="sharpen_mpeg4_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_mpeg4_sigma"
+            android:title="@string/sharpen_sigma"
+            android:defaultValue="5"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="H.264">
+        <ListPreference
+            android:key="sharpen_h264_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_h264_sigma"
+            android:title="@string/sharpen_sigma"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="H.265 / HEVC">
+        <ListPreference
+            android:key="sharpen_hevc_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_hevc_sigma"
+            android:title="@string/sharpen_sigma"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="AV1">
+        <ListPreference
+            android:key="sharpen_av1_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_av1_sigma"
+            android:title="@string/sharpen_sigma"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="VP9">
+        <ListPreference
+            android:key="sharpen_vp9_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="sharpen_vp9_sigma"
+            android:title="@string/sharpen_sigma"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <!-- Dan (2026-12-13): fostul slider generic = "Legacy": codecurile fara rand propriu (VC-1/WMV, VP8, Theora, MJPEG...) -->
+    <PreferenceCategory android:title="Legacy">
+        <ListPreference
+            android:key="sharpen_generic_max"
+            android:title="@string/dan_codec_thr_1080"
+            android:entries="@array/dan_sharpen_max_entries"
+            android:entryValues="@array/dan_sharpen_max_values"
+            android:defaultValue="2073600"
+            android:dependency="video_filter_sharpen"/>
+        <SeekBarPreference
+            android:key="image_sharpen_sigma"
+            android:title="@string/sharpen_sigma"
+            android:defaultValue="10"
+            app:min="0"
+            android:max="20"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            android:dependency="video_filter_sharpen"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="decoding_settings"
+        android:title="@string/decoding_settings">
+        <ListPreference
+            android:key="deblocking"
+            android:defaultValue="-1"
+            android:entries="@array/deblocking_list"
+            android:entryValues="@array/deblocking_values"
+            android:title="@string/deblocking"/>
+        <ListPreference
+            android:key="swscale_mode"
+            android:defaultValue="2"
+            android:entries="@array/swscale_modes_list"
+            android:entryValues="@array/swscale_modes_values"
+            android:title="@string/video_scaling"/>
+        <ListPreference
+            android:key="chroma"
+            android:defaultValue=""
+            android:entries="@array/chroma_formats_list"
+            android:entryValues="@array/chroma_formats_values"
+            android:title="@string/chroma_format"/>
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

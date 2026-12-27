@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+                name="filesText"
+                type="String" />
+
+        <variable
+                name="isLoading"
+                type="Boolean" />
+
+        <!-- Dan: separata de isLoading (aia e pentru scanarea unui folder, inainte sa apesi orice
+             buton) - asta e strict pentru butoanele finale (Adauga/Salvare, Confirma inlocuirea),
+             active DOAR cat timp acelea chiar lucreaza. -->
+        <variable
+                name="isSaving"
+                type="Boolean" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/form_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                <TextView
+                        android:id="@+id/textView9"
+                        style="@style/Theme.VLC.BottomSheetTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="0dp"
+                        android:text="@string/create_new_playlist"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Dan (2026-12-13): playlist din folder - nota sub titlu, apoi "Adancime cautare" 1 / 2 / infinit (litere mici,
+                     subtiri, ca nota si contorul); vizibile doar la folder cu subfoldere (SavePlaylistDialog). -->
+                <TextView
+                        android:id="@+id/dan_depth_note"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:fontFamily="sans-serif-light"
+                        android:text="@string/dan_playlist_depth_note"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/textView9" />
+
+                <LinearLayout
+                        android:id="@+id/dan_depth_box"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dan_depth_note">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-light"
+                            android:text="@string/dan_playlist_depth_title"
+                            android:textSize="12sp" />
+
+                    <RadioGroup
+                            android:id="@+id/dan_depth_group"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:orientation="horizontal">
+
+                        <RadioButton
+                                android:id="@+id/dan_depth_one"
+                                android:background="@drawable/dan_radio_focus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-light"
+                                android:text="1"
+                                android:textSize="12sp" />
+
+                        <RadioButton
+                                android:id="@+id/dan_depth_two"
+                                android:background="@drawable/dan_radio_focus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:fontFamily="sans-serif-light"
+                                android:text="2"
+                                android:textSize="12sp" />
+
+                        <RadioButton
+                                android:id="@+id/dan_depth_all"
+                                android:background="@drawable/dan_radio_focus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:fontFamily="sans-serif-light"
+                                android:text="∞"
+                                android:textSize="12sp" />
+                    </RadioGroup>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/dialog_playlist_name"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dan_depth_box">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentTop="true"
+                            android:hint="@string/playlist_name_hint"
+                            android:imeOptions="actionSend"
+                            android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                        android:id="@+id/dialog_playlist_create"
+                        style="@style/Theme.VLC.BottomSheetTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="?attr/video_list_background"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:enabled="@{!isLoading}"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/create"
+                        android:textColor="@color/orange500"
+                        android:textAllCaps="false"
+                        app:layout_constraintTop_toBottomOf="@+id/dialog_playlist_name" />
+
+                <!-- Dan (2026-12-13): sub "Creeaza", la distante egale (16dp): cercul + contorul, apoi (portocaliu, doar cand e ceva
+                     selectat) "N liste selectate", apoi lista de playlisturi. "Adaugati la un playlist existent" si
+                     "Inlocuieste lista de redare" scoase (cerere Dan). -->
+                <ProgressBar
+                        android:id="@+id/progressBar2"
+                        style="?android:attr/progressBarStyle"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:visibility="@{isLoading ? View.VISIBLE : View.GONE}"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dialog_playlist_create" />
+
+                <TextView
+                        android:id="@+id/medias"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="sans-serif-light"
+                        android:text="@{filesText}"
+                        android:textSize="12sp"
+                        android:visibility="@{isLoading ? View.GONE : View.VISIBLE}"
+                        app:layout_constraintStart_toEndOf="@+id/progressBar2"
+                        app:layout_constraintTop_toBottomOf="@+id/dialog_playlist_create"
+                        app:layout_goneMarginStart="8dp"
+                        tools:text="65 medias" />
+
+                <androidx.constraintlayout.widget.Barrier
+                        android:id="@+id/dan_counter_bottom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:barrierDirection="bottom"
+                        app:constraint_referenced_ids="progressBar2,medias" />
+
+                <TextView
+                        android:id="@+id/selected_playlist_count"
+                        style="@style/Theme.VLC.BottomSheetTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:minHeight="0dp"
+                        android:textColor="@color/orange500"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dan_counter_bottom" />
+
+                <!-- Dan (2026-12-13): "Inlocuieste lista de redare" scoasa - ramane ascunsa, nebifata (codul vechi o citeste). -->
+                <CheckBox
+                        android:id="@+id/replaceSwitch"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/selected_playlist_count" />
+
+                <FrameLayout
+                        android:id="@+id/dialog_list_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/replaceSwitch">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                            android:id="@android:id/list"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@android:id/empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:text="@string/noplaylist" />
+                </FrameLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Dan (2026-11-17): confirmarea inlocuirii in stilul partii de creare - intrebarea pe un
+             rand, apoi Renuntare si OK pe randuri separate, egale, pe toata latimea, ca "Creaza" si
+             "Adauga" (inainte: doua butoane-text mici, pe acelasi rand cu intrebarea). -->
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/playlist_replace_container"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+            <TextView
+                    android:id="@+id/replace_playlist_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Theme.VLC.BottomSheetTitle"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:minHeight="0dp"
+                    android:text="@string/confirm_replace_playlist" />
+
+            <TextView
+                    android:id="@+id/replace_playlist_cancel"
+                    style="@style/Theme.VLC.BottomSheetTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_margin="8dp"
+                    android:background="?attr/video_list_background"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false" />
+
+            <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                <TextView
+                        android:id="@+id/replace_playlist_confirm"
+                        style="@style/Theme.VLC.BottomSheetTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_margin="8dp"
+                        android:background="?attr/video_list_background"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:enabled="@{!isSaving}"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:text="@string/ok"
+                        android:textAllCaps="false" />
+
+                <!-- Dan: copie a rotitei de sus, la butonul final "Confirma inlocuirea" - legata de
+                     isSaving (nu isLoading), ca sa nu se aprinda si la scanarea unui folder. Asezata
+                     ca rotita de la "Adauga". -->
+                <ProgressBar
+                        style="?android:attr/progressBarStyle"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="24dp"
+                        android:visibility="@{isSaving ? View.VISIBLE : View.GONE}" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+            <TextView
+                    android:id="@+id/dialog_playlist_save"
+                    style="@style/Theme.VLC.BottomSheetTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_margin="8dp"
+                    android:background="?attr/video_list_background"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:enabled="@{!isLoading &amp;&amp; !isSaving}"
+                    android:focusable="true"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/add"
+                    android:textColor="@color/orange500"
+                    android:textAllCaps="false" />
+
+            <!-- Dan: copie a rotitei de sus (progressBar2), la butonul final Adauga/Salvare -
+                 acela ramane neatins (legat de isLoading, scanarea de folder). Asta e legata de
+                 isSaving - vizibila DOAR cat timp acest buton chiar lucreaza (salvarea efectiva),
+                 nu si la scanarea unui folder. -->
+            <ProgressBar
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="24dp"
+                    android:visibility="@{isSaving ? View.VISIBLE : View.GONE}" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+</layout>

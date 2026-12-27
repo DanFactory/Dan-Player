@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/dan_codec_control_title">
+
+    <!-- Dan (2026-12-07): "Doar software" - fosta optiune "Dezactivat" din "Accelerare hardware" (scoasa din Setari).
+         Bifata = toate filmele pe decodarea software (butonul HW/SW din player poate trece totusi pe HW, ca inainte).
+         Nu se salveaza singura: scrie "hardware_acceleration" = 0 (bifata) / -1 (debifata), vezi PreferencesCodecControl. -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:key="dan_sw_only"
+        android:persistent="false"
+        android:defaultValue="false"
+        android:title="@string/dan_sw_only_title" />
+
+    <!-- Dan (2026-11-25): prima optiune a criteriilor - decodor HW care nu suporta rezolutia filmului -> SW
+         (ce declara decodorul boxului). Debifata = criteriile absolute, ca inainte. -->
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:key="dan_hw_size_check"
+        android:defaultValue="true"
+        android:title="@string/dan_hw_size_check_title" />
+
+    <PreferenceCategory
+        android:title="@string/dan_codec_list1_title"
+        app:initialExpandedChildrenCount="99">
+
+        <ListPreference
+            android:key="codec_threshold_h264"
+            android:title="H.264 / AVC"
+            android:defaultValue="921600"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <ListPreference
+            android:key="codec_threshold_hevc"
+            android:title="H.265 / HEVC"
+            android:defaultValue="921600"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <ListPreference
+            android:key="codec_threshold_av1"
+            android:title="AV1"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <ListPreference
+            android:key="codec_threshold_vp9"
+            android:title="VP9"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <ListPreference
+            android:key="codec_threshold_mpeg4"
+            android:title="MPEG-4 (DivX/Xvid)"
+            android:defaultValue="2073600"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <ListPreference
+            android:key="codec_threshold_mpeg2video"
+            android:title="MPEG-1/2 (DVD / VOB)"
+            android:defaultValue="2147483647"
+            android:entries="@array/codec_threshold_entries"
+            android:entryValues="@array/codec_threshold_values" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="deinterlace_mpeg2"
+            android:title="@string/deinterlace_title"
+            android:defaultValue="true" />
+
+        <ListPreference
+            android:key="deinterlace_mode_mpeg2"
+            android:title="@string/deinterlace_mode_title"
+            android:defaultValue="yadif"
+            android:entries="@array/deinterlace_modes_entries"
+            android:entryValues="@array/deinterlace_modes_values"
+            app:dependency="deinterlace_mpeg2" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/dan_codec_list2_title"
+        app:initialExpandedChildrenCount="99">
+
+        <ListPreference
+            android:key="codec_threshold_vc1"
+            android:title="VC-1 / WMV3"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+        <ListPreference
+            android:key="codec_threshold_prores"
+            android:title="Apple ProRes"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+        <ListPreference
+            android:key="codec_threshold_dnxhd"
+            android:title="DNxHD / DNxHR"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+        <ListPreference
+            android:key="codec_threshold_mjpeg"
+            android:title="MJPEG"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+        <ListPreference
+            android:key="codec_threshold_theora"
+            android:title="Theora"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+        <ListPreference
+            android:key="codec_threshold_jpeg2000"
+            android:title="JPEG 2000"
+            android:defaultValue="-1"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/dan_codec_list3_title">
+
+        <ListPreference
+            android:key="codec_threshold_legacy_all"
+            android:title="@string/dan_codec_legacy_all_title"
+            android:summary="@string/dan_codec_legacy_all_summary"
+            android:defaultValue="2147483647"
+            android:entries="@array/codec_threshold_simple_entries"
+            android:entryValues="@array/codec_threshold_simple_values" />
+
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

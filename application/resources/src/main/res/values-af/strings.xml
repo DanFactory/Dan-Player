@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+        tools:ignore="MissingTranslation">
+
+    <!-- Main VLC Interface -->
+    <string name="ok">Goed</string>
+    <string name="cancel">Kanselleer</string>
+    <string name="other">Ander</string>
+    <string name="sortby">Sorteer volgens…</string>
+    <string name="sortby_name">Naam</string>
+    <string name="sortby_filename">Lêernaam</string>
+    <string name="sortby_artist_name">Kunstenaarnaam</string>
+    <string name="sortby_album_name">Albumnaam</string>
+    <string name="sortby_length">Lengte</string>
+    <string name="sortby_date">Datum</string>
+    <string name="searchable_hint">Soek…</string>
+    <string name="history">Geskiedenis</string>
+
+    <plurals name="search_found_results_quantity">
+        <item quantity="one">%d resultaat gevind</item>
+        <item quantity="other">%d resultate gevind</item>
+    </plurals>
+
+    <string name="play">Speel af</string>
+    <string name="play_all">Speel alles af</string>
+    <string name="pause">Laat wag</string>
+    <string name="audio">Oudio</string>
+    <string name="equalizer">Gelykmaker</string>
+    <string name="cover_art">Dekbladkuns</string>
+    <string name="track_audio">Oudiosnit</string>
+    <string name="track_video">Videosnit</string>
+    <string name="track_unknown">Onbekende snit</string>
+    <string name="track_codec_info">Kodek: %1$s\n</string>
+    <string name="track_language_info">Taal: %1$s\n</string>
+    <string name="volume">Volume</string>
+    <string name="sound_on">Klank Aan</string>
+    <string name="sound_off">Klank Af</string>
+    <string name="brightness">Helderheid</string>
+    <string name="subtitles">Onderskrifte</string>
+    <string name="interface_prefs_screen">Koppelvlak</string>
+        <string name="video_range_hdr">HDR</string>
+    <string name="video_range_sdr">SDR</string>
+    <string name="video_range_original">Oorspronklike</string>
+    <string name="playlist_mode_isolated">Geïsoleer</string>
+    <string name="dan_search_position_title">TV-soekposisie</string>
+    <string name="dan_search_position_off">Af</string>
+    <string name="dan_search_position_center">Middel</string>
+    <string name="dan_search_position_right">Regs</string>
+    <string name="cards_title">Kaarte</string>
+    <string name="history_max_cards">Maksimum kaarte in Geskiedenis</string>
+    <string name="pip_short_title">PIP</string>
+    <string name="playlist_duration_mode_title">Speellys-duurberekeningmodus</string>
+    <string name="playlist_duration_mode_a">Modus A</string>
+    <string name="playlist_duration_mode_b">Modus B</string>
+    <string name="dan_new_dvd_engine">Nuwe DVD-enjin</string>
+    <string name="dan_reset_settings">Stel instellings terug</string>
+    <string name="dan_open_as_dvd">Open as DVD</string>
+    <string name="dan_reset_settings_confirm_title">Stel alle instellings terug</string>
+    <string name="dan_reset_settings_confirm">Alle spelerinstellings keer terug na hul verstekwaardes. Geskiedenis, snitlyste en die muurpapier bly behoue. Dit kan nie ontdoen word nie.</string>
+    <string name="dan_reset_settings_done">Instellings is teruggestel na hul verstekwaardes</string>
+    <string name="dan_wallpaper_karma">Karma</string>
+    <string name="dan_wallpaper_cubes">Kubusse</string>
+    <string name="dan_wallpaper_juice">Kersies</string>
+    <string name="dan_wallpaper_kiwi">Kiwi</string>
+    <string name="dan_theme_frame_shape">Raamvorm</string>
+    <string name="dan_theme_focus_shape">Fokusvorm</string>
+    <string name="dan_theme_bicolor">Tweekleurig</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-07): fost conul VLC - acum sigla Dan player (cerc + triunghi), aceeasi marime -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="54dp"
+    android:height="54dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:scaleX="0.44444" android:scaleY="0.44444" android:translateX="0.0000" android:translateY="0.0000">
+        <path android:pathData="M54,3 A51,51 0 1,0 54,105 A51,51 0 1,0 54,3 Z" android:fillColor="#FF92BF5D"/>
+        <path android:pathData="M37.68,31.73 L37.68,76.27 L76.84,54 Z" android:fillColor="#FFFFFFFF"/>
+    </group>
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Refresh Arrow Only (Cone removed) -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M48,16 C30.33,16 16,30.33 16,48 C16,65.67 30.33,80 48,80 C60.55,80 71.97,72.63 77.14,61.2 C78.23,58.78 77.16,55.94 74.75,54.85 C72.33,53.76 69.49,54.83 68.4,57.24 C64.67,64.91 56.71,70 48,70 C35.85,70 26,60.15 26,48 C26,35.85 35.85,26 48,26 C55.01,26 61.55,29.28 65.76,34.77 L61.27,39.27 C60.26,40.27 60.98,42 62.41,42 L78.41,42 C79.29,42 80.01,41.28 80.01,40.4 L80.01,24.4 C80.01,22.97 78.28,22.25 77.28,23.26 L73.07,27.75 C66.86,20.5 57.87,16 48,16 Z" />
+</vector>

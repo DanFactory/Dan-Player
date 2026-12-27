@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                                      xmlns:app="http://schemas.android.com/apk/res-auto"
+                                      android:title="@string/dan_settings_advanced">
+
+    <!-- Dan (2026-12-06): prima optiune - tabelul box-urilor recunoscute si presetarile lor (doar afisare) -->
+    <Preference
+            android:key="dan_supported_devices"
+            android:title="@string/dan_supported_devices_title"/>
+    <!-- Dan (2026-12-07): versiunea, originea (VLC pentru Android) si licenta -->
+    <Preference
+            android:key="dan_about"
+            android:title="@string/dan_about_title"/>
+    <!-- Dan (2026-12-20): toate setarile programului la implicit (cu confirmare); History, playlisturi, wallpaper - neatinse -->
+    <Preference
+            android:key="dan_reset_settings"
+            android:persistent="false"
+            android:title="@string/dan_reset_settings"/>
+
+    <PreferenceCategory android:title="@string/medialibrary">
+        <PreferenceScreen
+                android:key="directories"
+                android:summary="@string/directories_summary"
+                android:title="@string/medialibrary_directories"/>
+
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="true"
+                android:key="auto_rescan"
+                android:summary="@string/auto_rescan_summary"
+                android:title="@string/auto_rescan"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/video_prefs_category">
+        <!-- Dan (2026-12-13): "Suprafata (Surface)" mutata in Setari avansate -> Video (preferences_video.xml) -->
+        <!-- Dan (2026-12-27): "Protectie blocare interfata" - film care practic nu se poate reda -> filmul pe pauza pana la inchidere (DanBlockProtection) -->
+        <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="false"
+            android:key="dan_block_protection"
+            android:title="@string/dan_block_protection"/>
+        <ListPreference
+            android:key="video_range_dummy"
+            android:title="@string/video_range_hdr"
+            android:defaultValue="hdr"
+            android:summary="%s"
+            android:entries="@array/video_range_entries"
+            android:entryValues="@array/video_range_values"/>
+        <Preference
+            android:title="@string/setari_imagine_hw"
+            android:key="image_category_hw"
+            android:fragment="org.videolan.television.ui.preferences.PreferencesImageHw"/>
+        <Preference
+            android:title="@string/setari_imagine_sw"
+            android:key="image_category"
+            android:fragment="org.videolan.television.ui.preferences.PreferencesImage"/>
+        <!-- Dan (2026-12-13): "Aspect Ratio" mutat in Setari avansate -> Video (preferences_video.xml) -->
+        <!-- Dan (2026-12-13): "Mod fundal/PIP" = meniu propriu (PreferencesBackgroundPip, preferences_background_pip.xml): alegerea
+             modului + "Utilizati fereastra pop-up personalizata" (de sine statatoare) + "PIP View" cu optiunile lui. -->
+        <Preference
+                android:key="dan_background_pip_menu"
+                android:summary="@string/video_app_switch_summary"
+                android:title="@string/video_app_switch_title"/>
+        <Preference
+                android:key="codec_hw_control"
+                android:title="@string/dan_codec_criteria_title"
+                android:summary="@string/dan_codec_criteria_summary"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesCodecControl"/>
+        <!-- Dan (2026-12-18): bifa - opreste animatiile noastre din Home (marirea butoanelor / cardurilor la capatul randului, DanEdgePulse). Debifata = ca inainte. -->
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="false"
+                android:key="dan_disable_home_animations"
+                android:title="@string/dan_disable_home_animations"/>
+        <!-- Dan (2026-12-20): bifa "Motor DVD nou" - locul pentru noul motor de redare DVD (adus separat, mai tarziu).
+             Deocamdata NU face nimic; debifata (implicit) = programul ca acum. -->
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="false"
+                android:key="dan_new_dvd_engine"
+                android:title="@string/dan_new_dvd_engine"/>
+        <ListPreference
+                android:defaultValue="99"
+                android:entries="@array/screen_orientation_list"
+                android:entryValues="@array/screen_orientation_values"
+                android:key="screen_orientation"
+                android:summary="%s"
+                android:title="@string/screen_orientation"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/network">
+        <ListPreference
+                android:defaultValue="0"
+                android:entries="@array/metered_connection_list"
+                android:entryValues="@array/metered_connection_values"
+                android:key="metered_connection"
+                android:summary="%s"
+                android:title="@string/metered_connection"/>
+        <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="direct_network_open"
+                android:title="@string/direct_network_open"/>
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/permissions"
+            android:key="permissions_title">
+        <PreferenceScreen
+                android:key="permissions"
+                android:summary="@string/permissions_summary"
+                android:title="@string/permissions"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/history">
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="true"
+                android:key="playback_history"
+                android:disableDependentsState="true"
+                android:summary="@string/playback_history_summary"
+                android:title="@string/playback_history_title"/>
+
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="true"
+                android:dependency="playback_history"
+                android:key="video_resume_playback"
+                android:summary="@string/video_resume_playback_summary"
+                android:title="@string/video_resume_playback_title"/>
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="true"
+                android:dependency="playback_history"
+                android:key="audio_resume_playback"
+                android:summary="@string/audio_resume_playback_summary"
+                android:title="@string/audio_resume_playback_title"/>
+        <!-- Dan (2026-09-27): debifata, pozele nu mai apar in randul History si nu mai primesc
+             miniatura in file manager - cartonasul generic ramane, iar deschiderea lor nu e
+             atinsa: se deschid exact ca pana acum. -->
+        <CheckBoxPreference
+                app:singleLineTitle="false"
+                android:defaultValue="false"
+                android:key="dan_images_enabled"
+                android:title="@string/dan_history_images_title"/>
+        <!-- Dan (2026-11-29): titlul cardului cu focus din History - Original (textul derulant Android),
+             Alternativ (pe bucati, vezi DanTitleScroller; implicit, Dan 29.11), Oprit (pe loc, taiat cu "..."). -->
+        <ListPreference
+                android:key="dan_history_scroll"
+                android:defaultValue="alt"
+                android:summary="%s"
+                android:entries="@array/dan_history_scroll_entries"
+                android:entryValues="@array/dan_history_scroll_values"
+                android:title="@string/dan_history_scroll_title"/>
+        <!-- Dan (2026-12-13): "Carduri si miniaturi" mutat aici din Video (acelasi meniu, aceeasi cheie). -->
+        <Preference
+            android:title="@string/dan_cards_thumbs_title"
+            android:key="dan_cards_thumbs_category"
+            android:fragment="org.videolan.television.ui.preferences.PreferencesCardsThumbs"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/extra_prefs_category">
+        <Preference
+                android:title="@string/interface_prefs_screen"
+                android:key="ui_category"
+                android:icon="@drawable/ic_ui"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesUi"/>
+        <Preference
+                android:title="@string/video_prefs_category"
+                android:key="video_category"
+                android:icon="@drawable/ic_pref_video"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesVideo"/>
+        <Preference
+                android:title="@string/subtitles_prefs_category"
+                android:key="subtitles_category"
+                android:icon="@drawable/ic_pref_subtitles"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesSubtitles"/>
+        <Preference
+                android:title="@string/audio_prefs_category"
+                android:key="audio_category"
+                android:icon="@drawable/ic_pref_audio"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesAudio"/>
+
+        <Preference
+                android:title="@string/equalizer"
+                android:icon="@drawable/ic_pref_equalizer"
+                android:key="equalizer"/>
+        <Preference
+                android:title="@string/casting_category"
+                android:icon="@drawable/ic_renderer"
+                android:key="casting_category"/>
+
+        <PreferenceScreen
+                android:key="parental_control"
+                android:singleLine="false"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesParentalControl"
+                android:icon="@drawable/ic_pref_parental_control"
+                android:title="@string/parental_control"/>
+        <Preference
+                android:title="@string/remote_access"
+                android:key="remote_access_category"
+                android:icon="@drawable/ic_pref_remote_access"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesRemoteAccess"/>
+        <Preference
+            android:title="@string/android_auto"
+            android:key="android_auto_category"
+                android:icon="@drawable/ic_pref_android_auto"
+            android:fragment="org.videolan.television.ui.preferences.PreferencesAndroidAuto"/>
+        <Preference
+                android:title="@string/advanced_prefs_category"
+                android:key="adv_category"
+                android:icon="@drawable/ic_pref_advanced_settings"
+                android:fragment="org.videolan.television.ui.preferences.PreferencesAdvanced"/>
+
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

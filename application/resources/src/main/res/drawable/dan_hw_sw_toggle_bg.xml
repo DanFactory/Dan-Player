@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Focused state: 50% Opaque Orange Disc (Matching system focus style size) -->
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="#80FF8800" />
+            <size android:width="44dp" android:height="44dp" />
+        </shape>
+    </item>
+    <!-- Pressed state: Slightly more opaque -->
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="#A0FF8800" />
+            <size android:width="44dp" android:height="44dp" />
+        </shape>
+    </item>
+    <!-- Default state: Transparent -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent" />
+            <size android:width="44dp" android:height="44dp" />
+        </shape>
+    </item>
+</selector>

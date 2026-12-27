@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+plugins {
+    id("com.android.settings") version "8.13.2"
+}
+
+android {
+    minSdk = 30 // Dan (2026-12-18): Android 11+ (original: 17)
+    targetSdk = 34
+    compileSdk = 34 // Dockers: 3.0=36 / 4.0=36
+    buildToolsVersion = '34.0.0'
+}
+include ':libvlc'

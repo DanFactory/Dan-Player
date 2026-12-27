@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-13): "Numar carduri" -> "Altul" - in banda de setari (nu fereastra separata): slider din unu in unu,
+     1..100, scrie direct setarea butonului Carduri (history_max_items). -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SeekBarPreference
+        android:key="history_max_items"
+        android:title="@string/dan_cards_count_title"
+        android:defaultValue="50"
+        app:min="1"
+        android:max="100"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+</androidx.preference.PreferenceScreen>

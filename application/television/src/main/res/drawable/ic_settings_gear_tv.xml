@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-18): rotita butonului "Setari avansate" desenata ca LINIE cu grosimea chenarelor HDR / PIP / Imagine
+     (1.4 din 24 = 5.6 din 96). Conturul rotitei = conturul exterior al ic_settings_big, micsorat la mijlocul vechii linii
+     (6/96); cercul din mijloc pe raza de mijloc (12). Aceeasi marime exterioara ca ic_settings_big. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Dan (2026-12-18): rotita mai mica cu 15% (grupul 0.85); grosimea liniei pastrata (latimile impartite la 0.85) -->
+    <group android:pivotX="48" android:pivotY="48" android:scaleX="0.85" android:scaleY="0.85">
+    <group android:pivotX="48" android:pivotY="48" android:scaleX="0.93" android:scaleY="0.93">
+        <path
+            android:strokeColor="@color/white"
+            android:strokeWidth="7.08"
+            android:strokeLineJoin="round"
+            android:pathData="M41,8A3,3 0,0 0,38.041 10.506L36.367,20.547C34.119,21.51 32.011,22.734 30.057,24.205L20.51,20.629A3,3 0,0 0,16.859 21.938L9.859,34.063A3,3 0,0 0,10.551 37.879L18.41,44.35C18.121,46.778 18.125,49.215 18.422,51.643L10.551,58.121A3,3 0,0 0,9.859 61.938L16.859,74.063A3,3 0,0 0,20.51 75.371L30.043,71.801C32.001,73.266 34.114,74.481 36.365,75.438L38.041,85.494A3,3 0,0 0,41 88L55,88A3,3 0,0 0,57.959 85.494L59.633,75.453C61.881,74.49 63.989,73.266 65.943,71.795L75.49,75.371A3,3 0,0 0,79.141 74.063L86.141,61.938A3,3 0,0 0,85.449 58.121L77.59,51.65C77.879,49.222 77.875,46.785 77.578,44.357L85.449,37.879A3,3 0,0 0,86.141 34.063L79.141,21.938A3,3 0,0 0,75.49 20.629L65.957,24.199C63.999,22.734 61.885,21.519 59.635,20.563L57.959,10.506A3,3 0,0 0,55 8L41,8z" />
+    </group>
+    <path
+        android:strokeColor="@color/white"
+        android:strokeWidth="6.59"
+        android:pathData="M48,36A12,12 0 1,1 48,60A12,12 0 1,1 48,36Z" />
+    </group>
+</vector>

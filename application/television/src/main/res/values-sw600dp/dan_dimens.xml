@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Valorile ORIGINALE (TV+tabletă), neschimbate - vezi values/dan_dimens.xml pentru
+         explicația generală și values-television/ pentru varianta specifică TV (necesară separat
+         pentru că un TV real poate avea smallestScreenWidthDp sub 600dp, vezi Tema/PLANURI). -->
+    <dimen name="dan_history_card_padding_start">8dp</dimen>
+    <dimen name="dan_history_card_padding_top">8dp</dimen>
+    <dimen name="dan_history_card_padding_end">12dp</dimen>
+    <dimen name="dan_history_card_padding_bottom">12dp</dimen>
+    <dimen name="dan_history_focus_border_width">262dp</dimen>
+    <dimen name="dan_history_focus_border_height">152dp</dimen>
+    <dimen name="dan_history_card_width">254dp</dimen>
+    <dimen name="dan_history_card_height">144dp</dimen>
+    <dimen name="dan_history_card_margin_start">4dp</dimen>
+    <dimen name="dan_history_card_margin_top">4dp</dimen>
+    <dimen name="dan_history_title_text_size">12sp</dimen>
+
+    <dimen name="dan_browse_card_padding_start">12dp</dimen>
+    <dimen name="dan_browse_card_padding_end">12dp</dimen>
+    <dimen name="dan_browse_card_padding_top">8dp</dimen>
+    <dimen name="dan_browse_card_padding_bottom">24dp</dimen>
+    <dimen name="dan_browse_focus_border_size">108dp</dimen>
+    <dimen name="dan_browse_card_bg_size">100dp</dimen>
+    <dimen name="dan_browse_card_bg_margin_top">4dp</dimen>
+    <dimen name="dan_browse_icon_size">48dp</dimen>
+    <dimen name="dan_browse_title_margin_top">12dp</dimen>
+    <dimen name="dan_browse_title_text_size">12sp</dimen>
+
+    <!-- Dan (2026-09-20): sagetile randului History se centreaza pe inaltimea IMAGINII cardului
+         (fara textul de dedesubt): padding_top + margin_top + jumatate din inaltimea cardului,
+         minus jumatate din inaltimea sagetii (56dp / 2 = 28dp). -->
+    <!-- Dan (2026-09-24): cat coboara randul de comenzi si lista in ecranul de Playlist, ca
+         fereastra PIP sa aiba loc curat sus-stanga. Valoare FIXA, nu citita din pozitia
+         ferestrei - ea se aseaza animat si ar fi citita gresit la prima deschidere. -->
+    <dimen name="dan_playlist_list_top_offset">150dp</dimen>
+    <dimen name="dan_home_history_margin_top">100dp</dimen>
+    <dimen name="dan_home_browse_margin_bottom">20dp</dimen>
+    <dimen name="dan_home_browse_arrow_margin_top">42dp</dimen>
+
+    <dimen name="dan_clock_margin_top">24dp</dimen>
+    <dimen name="dan_clock_margin_end">24dp</dimen>
+    <dimen name="dan_clock_padding_horizontal">8dp</dimen>
+    <dimen name="dan_clock_text_size">16sp</dimen>
+
+    <dimen name="dan_now_playing_container_padding">5dp</dimen>   <!-- Dan (2026-12-19): marginea 5dp de jur imprejur (era 7) -->
+    <dimen name="dan_now_playing_visualizer_size">29dp</dimen>
+    <dimen name="dan_now_playing_title_margin_start">12dp</dimen>
+    <dimen name="dan_now_playing_title_text_size">18sp</dimen>
+    <dimen name="dan_now_playing_margin_bottom">16dp</dimen>
+    <dimen name="dan_now_playing_margin_top">46dp</dimen>
+    <!-- Dan (2026-12-18): bara "Acum se reda" coborata cu 2 grosimi de selectie (2 x 3dp) fata de "Cautare" -->
+    <dimen name="dan_now_playing_bar_margin_top">52dp</dimen>
+</resources>

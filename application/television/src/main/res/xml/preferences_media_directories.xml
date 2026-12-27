@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-23): "Directoarele bibliotecii media" pe banda de setari - prima pagina. Randurile fixe aici (ca in
+     preferences_incognito.xml); stocarile si retelele se adauga din cod in cele doua grupuri (PreferencesMediaDirectories). -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <CheckBoxPreference
+        app:singleLineTitle="false"
+        android:key="dan_dirs_incognito"
+        android:persistent="false"
+        android:title="@string/incognito_mode" />
+
+    <EditTextPreference
+        app:singleLineTitle="false"
+        android:key="dan_dirs_custom_path"
+        android:persistent="false"
+        android:dialogMessage="@string/add_custom_path_description"
+        android:title="@string/add_custom_path" />
+
+    <PreferenceCategory
+        android:key="dan_dirs_storages"
+        android:title="@string/browser_storages" />
+
+    <PreferenceCategory
+        android:key="dan_dirs_network"
+        android:title="@string/network_browsing" />
+
+</androidx.preference.PreferenceScreen>
