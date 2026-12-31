@@ -561,11 +561,6 @@
     <string name="dan_block_protection_msg">செயலிழப்பு பாதுகாப்பு ஊடகத்தை நிறுத்தியது</string>
     <string name="dan_pip_center_msg_title">Google Launcher இல் PIP செய்தி</string>
     <string name="dan_pip_outside_title">பிளேயருக்கு வெளியே PIP</string>
-    <string name="dan_pip_double_back_hint_enable">பின் பொத்தானை இருமுறை அழுத்தவும் – %2$s இல் %1$s ஐ இயக்கு</string>
-    <string name="dan_pip_enable_hint">%2$s இல் %1$s ஐ இயக்கு</string>
-    <string name="dan_pip_accessibility_fallback">அணுகல்தன்மை</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">கணினி இடைமுகத்திலோ அல்லது வேறொரு பயன்பாட்டிலோ இருந்தாலும், விரைவான இருமுறை பின் அழுத்தம் PIP சாளர மெனுவைத் திறக்கும்</string>
     <string name="persistent_incognito_mode">நிலையான மறைநிலைப் பயன்முறை</string>
     <string name="persistent_incognito_mode_summary">பயன்பாடு மீண்டும் தொடங்கினாலும் மறைநிலைப் பயன்முறையை இயக்கத்திலேயே வை</string>
     <string name="dump_db_succes">தரவுத்தளம் உள் சேமிப்பகத்தின் மூல அடைவுக்கு ஏற்றுமதி செய்யப்பட்டது</string>
@@ -1162,4 +1157,24 @@
     <string name="dan_color_honey_yellow">தேன் மஞ்சள்</string>
     <string name="dan_color_cafe_au_lait_beige">பால் காபி பழுப்பு வெள்ளை</string>
     <string name="dan_color_cappuccino_brown">கப்புச்சினோ பழுப்பு</string>
+    <string name="dan_subs_ignore_year">ஆண்டைப் புறக்கணி</string>
+    <string name="dan_pip_control_title">வெளிப்புற PIP கட்டுப்பாடு</string>
+    <string name="dan_pip_one_key_hint">%1$s ஐ அழுத்தவும்</string>
+    <string name="dan_pip_fast_hint">%1$s ஐ வேகமாக அழுத்தவும்</string>
+    <string name="dan_pip_to_background">பின்னணி</string>
+    <string name="dan_pip_exit_background_title">பிளேயருக்கு வெளியே பின்னணிக்குச் செல்</string>
+    <string name="dan_pip_background_bar_title">பின்னணிப் பட்டை</string>
+    <string name="dan_pip_ask_title">பயன்பாட்டிற்கு வெளியே Picture in Picture</string>
+    <string name="dan_pip_ask_off">வெளிப்புற PIP முடக்கப்பட்டது</string>
+    <string name="dan_pip_ext_title">வெளிப்புற PIP</string>
+    <string name="dan_pip_ext_full">முழு</string>
+    <string name="dan_pip_ext_control">கட்டுப்பாடு</string>
+    <string name="dan_pip_system_card">கணினி அட்டை</string>
+    <string name="dan_pip_system_card_hint">கணினி அட்டையிலிருந்து திறக்கவும்</string>
+    <string name="dan_pip_ask_background">வெளிப்புற PIP பின்னணியில்</string>
+    <string name="dan_pip_ask_command">வெளிப்புற Picture in Picture கட்டுப்பாடு:</string>
+    <string name="dan_pip_ask_store">இருமுறை BACK - Google Store பதிப்பு (அணுகல்தன்மை மூலம்)</string>
+    <string name="dan_pip_ask_volume_note">(TV அல்லது ரிமோட் TVக்கு அமைக்கப்படாத பெட்டிகளுக்குப் பரிந்துரைக்கப்படுகிறது)</string>
+    <string name="dan_playlist_save_failure">பிளேலிஸ்ட்டைச் சேமிக்கும்போது ஏதோ தவறு ஏற்பட்டது</string>
+    <string name="dan_announce_playback">பிளேபேக்கை கணினிக்கு அறிவி</string>
 </resources>

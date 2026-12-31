@@ -30,6 +30,8 @@ import org.videolan.television.R
 import org.videolan.television.ui.browser.TVActivity
 import org.videolan.television.ui.preferences.PreferencesActivity
 import org.videolan.tools.AppScope
+import org.videolan.tools.KEY_DAN_PIP_EXIT_BACKGROUND
+import org.videolan.tools.KEY_DAN_PIP_OUTSIDE
 import org.videolan.tools.KEY_HISTORY_MAX_ITEMS
 import org.videolan.tools.KEY_PLAYLIST_MODE_DUMMY
 import org.videolan.tools.KEY_VIDEO_APP_SWITCH
@@ -65,6 +67,33 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
         fun reloadWallpaper()
         /** Dan (2026-12-25): o tema gata facuta s-a aplicat - ecranul isi reaplica tema (culori, forme, rama). */
         fun onThemeChanged() {}
+    }
+
+    /** Dan (2026-12-30): DOAR Android TV - ecranul [intent] sta peste Home / Plus, care isi ascunde tot in afara de wallpaper si ceas
+     *  (DanScreenBehind). Transparenta, nu vizibilitate: focusul si asezarea raman neatinse. false = nu se poate, ca inainte. */
+    private fun danOverHome(intent: Intent): Boolean {
+        val root = fragment.view as? android.view.ViewGroup ?: return false
+        if (!Settings.device.isTv) return false
+        val hidden = HashMap<View, Float>()
+        val content = { hide: Boolean ->
+            if (hide) for (i in 0 until root.childCount) root.getChildAt(i).let { v ->
+                if (v.id != R.id.main_wallpaper && v.id != R.id.clock_container && v !in hidden) { hidden[v] = v.alpha; v.alpha = 0f }
+            } else { hidden.forEach { (v, a) -> v.alpha = a }; hidden.clear() }
+        }
+        // rezerva: ecranul din fata inchis de sistem, fara finish(). Observatorul e chemat o data si la adaugare (Home e activ)
+        // -> [content] se pune dupa el
+        var armed = false
+        fragment.viewLifecycleOwner.lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onResume(owner: androidx.lifecycle.LifecycleOwner) {
+                if (!armed) return
+                if (org.videolan.vlc.util.DanScreenBehind.content === content) org.videolan.vlc.util.DanScreenBehind.show()
+                owner.lifecycle.removeObserver(this)
+            }
+        })
+        armed = true
+        org.videolan.vlc.util.DanScreenBehind.content = content
+        intent.putExtra(org.videolan.vlc.util.DanScreenBehind.EXTRA, true)
+        return true
     }
 
     data class Item(val id: Int, val titleRes: Int, val iconRes: Int, val titleStr: String? = null)
@@ -136,6 +165,7 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
             Item(MENU_INCOGNITO, -1, R.drawable.ic_incognito_dan, incognitoTitle),
             Item(MENU_CARDS, org.videolan.resources.R.string.cards_title, R.drawable.ic_history),
             Item(MENU_HDR, org.videolan.resources.R.string.video_range_hdr, R.drawable.ic_hdr),
+            Item(MENU_PIP_EXTERNAL, org.videolan.resources.R.string.dan_pip_ext_title, R.drawable.ic_pip_external),   // Dan (2026-12-31): inainte de PIP
             Item(MENU_PIP, org.videolan.resources.R.string.pip_short_title, R.drawable.ic_pip),
             Item(MENU_SETTINGS, org.videolan.resources.R.string.dan_settings_advanced, R.drawable.ic_settings_gear_tv),   // Dan (2026-12-13): "Setari avansate"; 18.12: rotita ca linie
             // Ascunse - vezi HIDDEN_MENU_ITEMS. Raman aici ca sa se poata readuce stergand id-ul.
@@ -143,7 +173,8 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
             Item(MENU_PLAYLIST_MODE, org.videolan.vlc.R.string.playlists, R.drawable.ic_playlist_big)
         )
         // Dan (2026-12-18): pe Android TV "Cautare" nu mai e in rand (e lupa de langa ceas / din centru); pe telefon/tableta ramane
-        return items.filterNot { it.id in HIDDEN_MENU_ITEMS || (it.id == MENU_SEARCH && Settings.device.isTv) }
+        return items.filterNot { it.id in HIDDEN_MENU_ITEMS || (it.id == MENU_SEARCH && Settings.device.isTv)
+                || (it.id == MENU_PIP_EXTERNAL && !AndroidDevices.isTv) }
     }
 
     /** Iconita gri la Incognito cand e pornit - acelasi override ca in BrowseAdapter din Plus. */
@@ -183,7 +214,9 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
         menuView.findViewById<View>(R.id.option_wallpaper_change).setOnClickListener {
             val intent = Intent(requireContext(), FilePickerActivity::class.java)
             intent.putExtra(KEY_PICKER_TYPE, PickerType.WALLPAPER.ordinal)
+            danOverHome(intent)
             host.launchWallpaperPicker(intent)
+            if (Settings.device.isTv) fragment.activity?.overridePendingTransition(0, 0)   // Dan (2026-12-30): fara efectul de aparitie, ca la "Fluxuri"
             popup.dismiss()
         }
 
@@ -321,16 +354,18 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
                 // Inainte (18.12) se inchidea - fereastra PIP e mereu deasupra oricarui ecran.
                 // Dan (2026-12-21): ascuns abia dupa ce ecranul nou s-a desenat (TVActivity.onResume)
                 val intent = Intent(activity, TVActivity::class.java)
+                if (danOverHome(intent)) intent.setClass(activity, org.videolan.television.ui.browser.DanStreamsOverHomeActivity::class.java)
                 intent.putExtra(TVActivity.EXTRA_HIDE_PIP, true)
                 intent.putExtra(MainTvActivity.BROWSER_TYPE, org.videolan.resources.HEADER_STREAM)
                 activity.startActivity(intent)
+                activity.overridePendingTransition(0, 0)   // Dan (2026-12-29): apare dintr-o data, ca PIP-ul sa se ascunda in acelasi timp
             }
             MENU_ADD_SERVER -> {
                 // Dan (2026-12-21): fundalul din Home in "Adaugare server" - legatura data si aici, sigur inainte de deschidere
                 DialogActivity.homeBackground = { a, root -> danAttachHomeBackground(a, root) }
                 // Dan (2026-12-20): ca la Fluxuri; 21.12: ascuns abia dupa ce fereastra s-a desenat (DialogActivity)
                 activity.startActivity(Intent(activity, DialogActivity::class.java)
-                    .setAction(DialogActivity.KEY_SERVER).putExtra(DialogActivity.EXTRA_HIDE_PIP, true))
+                    .setAction(DialogActivity.KEY_SERVER).putExtra(DialogActivity.EXTRA_HIDE_PIP, true).also { danOverHome(it) })
             }
             MENU_REFRESH -> {
                 if (!Medialibrary.getInstance().isWorking) {
@@ -377,7 +412,7 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
                 // Dan (2026-12-25): deasupra lui Custom, temele gata facute: Karma, Kiwi, Cirese
                 if (anchor != null) showOptionsMenu(anchor, listOf(
                     // Dan (2026-12-27): ca butonul "Implicit" din Personalizat - forme, culori, efect ca la instalare; wallpaper-ul ramane
-                    OptionMenuItem(getString(org.videolan.resources.R.string.list_title_ellipsize_default), false) { DanButtonTheme.resetToDefault(requireContext().applicationContext); host.onThemeChanged() },
+                    OptionMenuItem(getString(org.videolan.resources.R.string.list_title_ellipsize_default), false) { DanButtonTheme.applyInstallTheme(requireContext().applicationContext); host.onThemeChanged() },
                     OptionMenuItem(getString(org.videolan.resources.R.string.dan_wallpaper_karma), false) { danApplyPreset(PRESET_KARMA) },
                     OptionMenuItem(getString(org.videolan.resources.R.string.dan_wallpaper_cubes), false) { danApplyPreset(PRESET_CUBES) },
                     OptionMenuItem(getString(org.videolan.resources.R.string.dan_wallpaper_kiwi), false) { danApplyPreset(PRESET_KIWI) },
@@ -440,6 +475,28 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
                     showOptionsMenu(anchor, presets + custom)
                 }
             }
+            MENU_PIP_EXTERNAL -> {
+                // Dan (2026-12-31): PIP in afara programului, aceleasi chei ca in "Control PIP extern": Fundal = bifa "Iesire extern in
+                // fundal", Complet = fereastra PIP intreaga; oricare porneste PIP-ul extern. Control = direct pagina de setari
+                val anchor = host.anchorFor(id)
+                if (anchor != null) {
+                    val settings = Settings.getInstance(activity)
+                    val outside = settings.getBoolean(KEY_DAN_PIP_OUTSIDE, true)
+                    // Dan (2026-12-31): butonul PIP pe "Fundal" castiga - si aici e Fundal, iar "Complet" nu se mai arata
+                    val pipBackground = settings.getString(KEY_VIDEO_APP_SWITCH, "0") == "1"
+                    if (pipBackground) settings.edit().putBoolean(KEY_DAN_PIP_EXIT_BACKGROUND, true).apply()
+                    val background = settings.getBoolean(KEY_DAN_PIP_EXIT_BACKGROUND, false)
+                    fun choose(inBackground: Boolean) = settings.edit().putBoolean(KEY_DAN_PIP_OUTSIDE, true)
+                            .putBoolean(KEY_DAN_PIP_EXIT_BACKGROUND, inBackground).apply()
+                    showOptionsMenu(anchor, listOfNotNull(
+                        OptionMenuItem(getString(org.videolan.resources.R.string.widget_background), outside && background) { choose(true) },
+                        if (pipBackground) null else OptionMenuItem(getString(org.videolan.resources.R.string.dan_pip_ext_full), outside && !background) { choose(false) },
+                        OptionMenuItem(getString(org.videolan.resources.R.string.dan_pip_ext_control), false) {
+                            activity.startActivity(Intent(activity, PreferencesActivity::class.java).putExtra("extra_pref_end_point", "dan_pip_control_menu"))
+                        }
+                    ))
+                }
+            }
             MENU_PIP -> {
                 val anchor = host.anchorFor(id)
                 if (anchor != null) {
@@ -461,7 +518,9 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
                     }
                     val options = mutableListOf(
                         OptionMenuItem(getString(org.videolan.vlc.R.string.stop), current == "0") { settings.putSingle(KEY_VIDEO_APP_SWITCH, "0") },
-                        OptionMenuItem(getString(org.videolan.resources.R.string.widget_background), current == "1") { settings.putSingle(KEY_VIDEO_APP_SWITCH, "1") }
+                        OptionMenuItem(getString(org.videolan.resources.R.string.widget_background), current == "1") {
+                            settings.edit().putString(KEY_VIDEO_APP_SWITCH, "1").putBoolean(KEY_DAN_PIP_EXIT_BACKGROUND, true).apply()   // Dan (2026-12-31): si PIP extern trece pe Fundal
+                        }
                     )
                     if (pipUsable) {
                         // Dan (2026-12-21): "Total" ("6") - orice deschidere direct in PIP; chiar deasupra lui "PIP"
@@ -509,6 +568,7 @@ class PlusMenuController(private val fragment: Fragment, private val host: Host)
         private const val MENU_CARDS = 12
         private const val MENU_PIP = 13
         private const val MENU_PLAYLIST_MODE = 14
+        private const val MENU_PIP_EXTERNAL = 15
 
         // Butoane PLUS ascunse din interfata (cerere utilizator), dar pastrate in cod ca sa
         // poata fi readuse: "Reimprospatare" (MENU_REFRESH) si "Liste de redare"

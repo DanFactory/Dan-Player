@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">paina takaisin kahdesti – ota %1$s käyttöön kohdassa %2$s</string>
+    <string name="dan_pip_enable_hint">ota %1$s käyttöön kohdassa %2$s</string>
+    <string name="dan_pip_accessibility_fallback">saavutettavuus</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Nopea kaksoispainallus TAKAISIN avaa PIP-ikkunan valikon, vaikka olet järjestelmän käyttöliittymässä tai toisessa sovelluksessa</string>
+</resources>

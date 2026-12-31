@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">πατήστε δύο φορές πίσω – ενεργοποιήστε το %1$s στο %2$s</string>
+    <string name="dan_pip_enable_hint">ενεργοποιήστε το %1$s στο %2$s</string>
+    <string name="dan_pip_accessibility_fallback">προσβασιμότητα</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Το γρήγορο διπλό πάτημα του ΠΙΣΩ ανοίγει το μενού του παραθύρου PIP ακόμη και όταν βρίσκεστε στο περιβάλλον του συστήματος ή σε άλλη εφαρμογή</string>
+</resources>

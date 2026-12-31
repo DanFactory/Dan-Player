@@ -848,11 +848,6 @@
     <string name="dan_block_protection_msg">Omvalbeskerming het die media gestop</string>
     <string name="dan_pip_center_msg_title">PIP-boodskap in Google Launcher</string>
     <string name="dan_pip_outside_title">PIP buite die speler</string>
-    <string name="dan_pip_double_back_hint_enable">dubbeldruk terug – aktiveer %1$s in %2$s</string>
-    <string name="dan_pip_enable_hint">aktiveer %1$s in %2$s</string>
-    <string name="dan_pip_accessibility_fallback">toeganklikheid</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Vinnige dubbele TERUG maak die PIP-vensterkieslys oop, selfs wanneer jy in die stelselkoppelvlak of in \'n ander app is</string>
     <string name="persistent_incognito_mode">Blywende inkognitomodus</string>
     <string name="persistent_incognito_mode_summary">Hou die inkognitomodus aan, selfs as die app herbegin word</string>
     <string name="display_in_list">Wys in lys</string>
@@ -1478,4 +1473,24 @@
     <string name="dan_color_honey_yellow">Heuninggeel</string>
     <string name="dan_color_cafe_au_lait_beige">Koffie-met-melk beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccino-bruin</string>
+    <string name="dan_subs_ignore_year">Ignoreer jaar</string>
+    <string name="dan_pip_control_title">Eksterne PIP-beheer</string>
+    <string name="dan_pip_one_key_hint">Druk %1$s</string>
+    <string name="dan_pip_fast_hint">Druk vinnig %1$s</string>
+    <string name="dan_pip_to_background">agtergrond</string>
+    <string name="dan_pip_exit_background_title">Gaan buite die speler na agtergrond</string>
+    <string name="dan_pip_background_bar_title">Agtergrondbalk</string>
+    <string name="dan_pip_ask_title">Picture in Picture buite die toep</string>
+    <string name="dan_pip_ask_off">Eksterne PIP gedeaktiveer</string>
+    <string name="dan_pip_ext_title">Eksterne PIP</string>
+    <string name="dan_pip_ext_full">Volledig</string>
+    <string name="dan_pip_ext_control">Beheer</string>
+    <string name="dan_pip_system_card">Stelselkaart</string>
+    <string name="dan_pip_system_card_hint">Maak oop met die stelselkaart</string>
+    <string name="dan_pip_ask_background">Eksterne PIP in agtergrond</string>
+    <string name="dan_pip_ask_command">Beheer eksterne Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Dubbel BACK - Google Store-weergawe (deur toeganklikheid)</string>
+    <string name="dan_pip_ask_volume_note">(aanbeveel vir TV of bokse waarvan die afstandbeheer nie vir die TV gestel is nie)</string>
+    <string name="dan_playlist_save_failure">Iets het verkeerd geloop met die stoor van die snitlys</string>
+    <string name="dan_announce_playback">Kondig afspeel aan die stelsel aan</string>
 </resources>

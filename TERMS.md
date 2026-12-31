@@ -1,6 +1,6 @@
 # Terms and conditions
 
-*[Română](TERMENI.md)* · Dan Player V1 · Last updated: 26 December 2026
+*[Română](TERMENI.md)* · Dan Player V1.60 · Last updated: 31 December 2026
 
 This page explains, in plain words, how Dan Player may be used. **It does not add restrictions to the license.** If anything
 here conflicts with the GNU GPL or LGPL, the license applies.
@@ -48,7 +48,6 @@ responsible for having the right to use it. DRM-protected content is not support
 | Start with the device | inherited from VLC, for TV recommendations |
 | Microphone | inherited from VLC, for voice search on TV |
 | Bluetooth | sound on headphones and speakers |
-| Accessibility service "Dan player PIP" | optional, off by default: opens the PIP menu from the remote |
 
 ## 7. No warranty
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">Zurück zweimal drücken – %1$s in %2$s aktivieren</string>
+    <string name="dan_pip_enable_hint">%1$s in %2$s aktivieren</string>
+    <string name="dan_pip_accessibility_fallback">Bedienungshilfen</string>
+    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
+    <string name="dan_pip_accessibility_description">Zweimaliges schnelles Zurück öffnet das Menü des PIP-Fensters auch dann, wenn Sie in der Systemoberfläche oder in einer anderen App sind</string>
+</resources>

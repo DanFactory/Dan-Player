@@ -46,7 +46,7 @@ object DanCenterSearch {
             if (!label.hasFocus()) setBackgroundKeepPadding(label, null)
             refreshHome(root)
         }
-        setupIcon(root)
+        setupIcon(root, home)
         applyPosition(root)
         // ca la "Acum se reda": stanga/dreapta nu muta focusul in alta zona
         label.setOnKeyListener { _, keyCode, event ->
@@ -141,12 +141,16 @@ object DanCenterSearch {
     }
 
     /** Lupa de langa ceas: neselectata = culoarea ceasului; selectata = ridicata, lupa in culoarea de accent (ca "Cautare"). */
-    private fun setupIcon(root: View) {
+    private fun setupIcon(root: View, home: Boolean) {
         val icon = root.findViewById<android.widget.ImageView>(R.id.dan_search_icon) ?: return
         val ctx = root.context
         icon.setOnClickListener { ctx.startActivity(searchIntent(ctx)) }
         // colt fix dreapta-sus pentru marire: pus la FIECARE asezare pe ecran (la selectie latimea poate fi inca 0 -> centru)
         icon.addOnLayoutChangeListener { v, l, _, r, _, _, _, _, _ -> v.pivotX = (r - l).toFloat(); v.pivotY = 0f }
+        if (home && !org.videolan.tools.Settings.device.isTv) {   // Dan (2026-12-29): telefon/tableta - mereu la marimea de pe TV cand e selectata
+            icon.scaleX = 1.5f
+            icon.scaleY = 1.5f
+        }
         icon.setupDpadClickable(onFocus = { hasFocus ->
             icon.z = if (hasFocus) 15f else 0f
             // Dan (2026-12-18): selectata = marita animat cu 50% pe fiecare latura (casuta + lupa), coltul dreapta-sus fix

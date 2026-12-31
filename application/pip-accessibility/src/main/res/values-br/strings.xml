@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">pouez daou wech war distreiñ - gweredekaet %1$s en %2$s</string>
+    <string name="dan_pip_enable_hint">gweredekaet %1$s en %2$s</string>
+    <string name="dan_pip_accessibility_fallback">hegerzhder</string>
+    <string name="dan_pip_accessibility_label">PIP Dan player</string>
+    <string name="dan_pip_accessibility_description">Digeriñ ar voutoned PIP dre bouezañ daou wech war distreiñ, hyd e vez en ur rummad sistem pe en un arload all</string>
+</resources>

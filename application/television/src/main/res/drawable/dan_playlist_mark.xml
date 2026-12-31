@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-30): semnul de lista de pe dan_card_playlist, mic, alb 30% transparent, pentru coltul cardurilor de playlist cu poza. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+ android:width="22dp" android:height="28dp" android:viewportWidth="217" android:viewportHeight="276">
+<group android:translateX="-661.5" android:translateY="-377">
+<path android:fillColor="#B3FFFFFF" android:fillType="evenOdd" android:pathData="M661.5,377.5 H874.5 V646.5 H661.5 Z M676.5,392.5 V631.5 H859.5 V392.5 Z M704.5,439.5 H828.5 V459.5 H704.5 Z M704.5,482.5 H828.5 V502.5 H704.5 Z M704.5,526.5 H828.5 V546.5 H704.5 Z M704.5,569.5 H828.5 V589.5 H704.5 Z"/>
+</group>
+</vector>

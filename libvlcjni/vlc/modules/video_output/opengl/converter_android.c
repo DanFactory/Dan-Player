@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * converter_android.c: OpenGL Android opaque converter
  *****************************************************************************
  * Copyright (C) 2016 VLC authors and VideoLAN
@@ -287,8 +299,10 @@ Open(vlc_object_t *obj)
         "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a);"
         "}";
     /* Dan (2026-12-06): + optiunea HDR "709" cu film HDR (decizia din opengl/display.c, var "dan-709-hdr") - aceeasi formula */
-    const bool b_dan_pip = AWindowHandler_danPipSep(priv->awh)
-                        || dan_var_get_int(VLC_OBJECT(tc->gl->obj.libvlc), "dan-709-hdr", 0) == 1;
+    /* Dan (2026-12-30): formula e DOAR pentru HDR. Filmul SDR primeste shaderul original, pe orice drum ar fi ajuns aici. */
+    const bool b_dan_pip = !dan_film_is_sdr(VLC_OBJECT(tc->gl->obj.libvlc))
+                        && (AWindowHandler_danPipSep(priv->awh)
+                         || dan_var_get_int(VLC_OBJECT(tc->gl->obj.libvlc), "dan-709-hdr", 0) == 1);
     if (b_dan_pip)
         msg_Dbg(tc->gl, "dan pip sdr: gamma " DAN_PIPSDR_STR(DAN_PIPSDR_GAMMA) " + contrast x" DAN_PIPSDR_STR(DAN_PIPSDR_CONTRAST) " + saturatie x" DAN_PIPSDR_STR(DAN_PIPSDR_SATURATION));
 

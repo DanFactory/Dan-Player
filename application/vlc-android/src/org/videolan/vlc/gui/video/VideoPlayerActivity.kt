@@ -332,6 +332,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
      */
     private var switchingView: Boolean = false
     private var switchToPopup: Boolean = false
+    private var danToBackground = false   // Dan (2026-12-31): "Iesire extern in fundal"
 
     /* Dan (2026-11-30): filmul curent a fost deschis DIN AFARA (DNO / alta aplicatie). Retinut la Playing, fiindca la
      * sfarsitul filmului lista e deja golita cand vine EXIT_PLAYER. */
@@ -786,6 +787,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                     } else if (!danFromOutside && service?.isPlaying == true && switchAction == "1" && !PlaybackService.hasRenderer()) {
                         // Dan (2026-12-11): Fundal - BACK inchide playerul, filmul continua cu sunetul in fundal si ramane in
                         // "Acum se reda" (de acolo revine in playerul video, cu imaginea). Fara PIP.
+                        danToBackground = service?.danFundalWithKeys() == true   // Dan (2026-12-31): bara de fundal, in afara
                         switchToAudioMode(false)
                     } else {
                         danReturnToCaller()
@@ -1000,6 +1002,10 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         if (!danFromOutside && service?.danNoPipOutside() != true && !super.isInPictureInPictureMode() && displayManager.isPrimary && !isShowingDialog &&
                 // Dan (2026-12-11): Fundal ("1") nu mai intra in PIP la HOME - continua doar sunetul (onStop)
                 (switchAction == "2" || switchAction == "4" || switchAction == "6" || autoSessionActive) && isInteractive && service?.isPlaying == true && service?.hasRenderer() == false) {
+            if (service?.danExitToBackground() == true) {   // Dan (2026-12-31)
+                danLeaveInBackground()
+                return
+            }
             // Dan (2026-12-26): iesire din program din ecranul intreg - fereastra apare direct in colt, nu in locul ultimei pagini
             PlaybackService.rememberPopupAnchor(org.videolan.vlc.gui.view.PopupLayout.ANCHOR_BOTTOM_RIGHT, 0)
             switchToPopup()
@@ -1027,9 +1033,23 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         outState.putBoolean(KEY_LIST, overlayDelegate.hasPlaylist)
     }
 
+    /** Dan (2026-12-31): "Iesire extern in fundal" - playerul se inchide, continua doar sunetul (PlaybackService.danFullToBackground). */
+    private fun danLeaveInBackground() {
+        optionsDelegate?.hide()
+        switchingView = true
+        danToBackground = true
+        if (enteredWithAppInBackground) moveTaskToBack(true)
+        exitOK()
+    }
+
     @TargetApi(Build.VERSION_CODES.O)
     fun switchToPopup() {
         if (isBenchmark) return
+        // Dan (2026-12-31): playerul deschis din afara programului -> iesirea duce tot in afara
+        if (enteredWithAppInBackground && service?.isPlaying == true && isStarted() && service?.danExitToBackground() == true) {
+            danLeaveInBackground()
+            return
+        }
         optionsDelegate?.hide()
         //look for dialogs and close them
         supportFragmentManager.fragments.forEach { (it as? DialogFragment)?.dismiss() }
@@ -1196,6 +1216,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                 // Dan (2026-12-11): + Fundal ("1") - la HOME filmul continua cu sunetul, ca modul Audio ("3")
                 && settings.getString(KEY_VIDEO_APP_SWITCH, "0").let { it == "3" || it == "1" } && !PlaybackService.hasRenderer()
                 && (!isSystemPip || !isInteractive)) {
+            danToBackground = settings.getString(KEY_VIDEO_APP_SWITCH, "0") == "1" && service?.danFundalWithKeys() == true   // Dan (2026-12-31)
             switchToAudioMode(false)
         }
         cleanUI()
@@ -1357,6 +1378,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                 if (BuildConfig.DEBUG) Log.d(TAG, "mLocation = \"$videoUri\"")
                 if (switchToPopup)
                     switchToPopup(currentMediaPosition)
+                else if (danToBackground) danFullToBackground(danExitToBackground() && settings.getString(KEY_VIDEO_APP_SWITCH, "0") != "1")   // Dan (2026-12-31)
                 else {
                     mediaplayer.detachViews()
                     currentMediaWrapper?.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
@@ -2979,7 +3001,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                         // Dan (2026-12-12): PIP SDR cu "Fara tranzitie" -> salt la cadrul-cheie si la revenire (imaginea vine
                         // repede); fara bifa pe PIP SDR -> fara salt (sunetul continuu). Celelalte moduri - ca inainte.
                         val danJump = PopupManager.danPipSdrJump(this@VideoPlayerActivity)
-                        if (displayManager.isPrimary && danJump == null && !layerContinuePlayback) service.flush()
+                        if (displayManager.isPrimary && danJump == null && !layerContinuePlayback && !service.danFundalKept) service.flush()
                         val viaLayer = layerContinuePlayback
                         layerContinuePlayback = false
                         onPlaying()
@@ -3249,6 +3271,13 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
     open fun onServiceChanged(service: PlaybackService?) {
         if (service != null) {
+            // Dan (2026-12-30): TV, "Deschide" din panou cu adresa ramasa de la un film, dar acum merge o melodie -> playerul audio.
+            // INAINTE de legarea serviciului: playerul video se inchide fara sa atinga redarea sau fereastra PIP
+            if (intent.getBooleanExtra(FROM_EXTERNAL, false) && !intent.hasExtra(PLAY_EXTRA_ITEM_LOCATION) && intent.data == null
+                    && this.service == null && service.danTvSong() && service.danOpenFullScreen(enteredWithAppInBackground)) {
+                finish()
+                return
+            }
             this.service = service
             // Dan: stabilizare Bug 1 / Obiectiv 41 - service.isInPiPMode (LiveData custom) poate
             // ramane agatat pe true daca Activity-ul anterior a fost distrus fara sa apuce sa-l
@@ -3263,6 +3292,9 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                     && DanSurfaceLayer.isEnabled(this) && DanSurfaceLayer.voutOnLayer)
                 DanSurfaceLayer.beginHandoff(service.videoTracksCount > 0)
             if (!super.isInPictureInPictureMode()) service.isInPiPMode.value = false
+            // Dan (2026-12-30): TV, filmul din "fundal" (meniul PIP) a ajuns pe ecran intreg, oricum ar fi fost deschis (panoul
+            // sistemului porneste direct playerul) -> "doar sunet" se termina; altfel la reluare pornea fara imagine (rama goala)
+            if (AndroidDevices.isTv && service.playlistManager.danPipMinimized) service.playlistManager.danEndMinimized()
             if (savedMediaList != null && service.currentMediaWrapper == null) {
                 service.append(savedMediaList!!, savedMediaIndex)
                 savedMediaList = null
@@ -3679,6 +3711,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
         private fun start(context: Context, uri: Uri, title: String?, fromStart: Boolean, openedPosition: Int) {
             val intent = getIntent(context, uri, title, fromStart, openedPosition)
+            PlaybackService.danOwnLaunchAt = android.os.SystemClock.uptimeMillis()   // Dan (2026-12-29): nu e iesire din program
             context.startActivity(intent, Util.getFullScreenBundle())
         }
 

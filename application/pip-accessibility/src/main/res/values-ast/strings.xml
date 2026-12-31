@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">calca Atrás dos vegaes – activa %1$s en %2$s</string>
+    <string name="dan_pip_enable_hint">activa %1$s en %2$s</string>
+    <string name="dan_pip_accessibility_fallback">accesibilidá</string>
+    <string name="dan_pip_accessibility_label">PIP de Dan player</string>
+    <string name="dan_pip_accessibility_description">Dos pulsaciones rápides de Atrás abren el menú de la ventana PIP mesmo cuando tas na interfaz del sistema o n\'otra aplicación</string>
+</resources>

@@ -266,6 +266,12 @@ open class BaseBrowserAdapter(val browserContainer: BrowserContainer<MediaLibrar
             }
             if (this@BaseBrowserAdapter is FilePickerAdapter) {
                 bindingContainer.itemIcon.isFocusable = false
+                // Dan (2026-12-29): file manager-ul mic - selectia cu albul transparent din playlist (era portocalie, din tema)
+                if (AndroidUtil.isMarshMallowOrLater) bindingContainer.container.foreground = android.graphics.drawable.StateListDrawable().apply {
+                    val white = androidx.core.content.ContextCompat.getColor(itemView.context, org.videolan.resources.R.color.white_more_transparent)
+                    addState(intArrayOf(android.R.attr.state_focused), android.graphics.drawable.ColorDrawable(white))
+                    addState(intArrayOf(android.R.attr.state_pressed), android.graphics.drawable.ColorDrawable(white))
+                }
             }
 
 

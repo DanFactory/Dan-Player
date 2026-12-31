@@ -235,11 +235,6 @@
     <string name="dan_block_protection_msg">Hrunvörnin stöðvaði miðilinn</string>
     <string name="dan_pip_center_msg_title">PIP-skilaboð í Google Launcher</string>
     <string name="dan_pip_outside_title">PIP utan spilarans</string>
-    <string name="dan_pip_double_back_hint_enable">ýttu tvisvar á bak – virkjaðu %1$s í %2$s</string>
-    <string name="dan_pip_enable_hint">virkjaðu %1$s í %2$s</string>
-    <string name="dan_pip_accessibility_fallback">aðgengi</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Tvöföld stutt ýting á BAK opnar valmynd PIP gluggans jafnvel þegar þú ert í kerfisviðmótinu eða í öðru forriti</string>
     <string name="persistent_incognito_mode">Varanlegur Incognito-háttur</string>
     <string name="persistent_incognito_mode_summary">Halda Incognito-ham virkum jafnvel þótt forritið sé endurræst</string>
     <string name="include_logs">Hafa annála þína með</string>
@@ -580,4 +575,24 @@
     <string name="dan_color_honey_yellow">Hunangsgulur</string>
     <string name="dan_color_cafe_au_lait_beige">Kaffi latte drapplitaður</string>
     <string name="dan_color_cappuccino_brown">Cappuccino brúnn</string>
+    <string name="dan_subs_ignore_year">Hunsa ártal</string>
+    <string name="dan_pip_control_title">Ytri PIP-stýring</string>
+    <string name="dan_pip_one_key_hint">Ýttu á %1$s</string>
+    <string name="dan_pip_fast_hint">Ýttu hratt á %1$s</string>
+    <string name="dan_pip_to_background">bakgrunnur</string>
+    <string name="dan_pip_exit_background_title">Fara í bakgrunn utan spilarans</string>
+    <string name="dan_pip_background_bar_title">Bakgrunnsstika</string>
+    <string name="dan_pip_ask_title">Picture in Picture utan forritsins</string>
+    <string name="dan_pip_ask_off">Ytra PIP óvirkt</string>
+    <string name="dan_pip_ext_title">Ytra PIP</string>
+    <string name="dan_pip_ext_full">Fullt</string>
+    <string name="dan_pip_ext_control">Stjórnun</string>
+    <string name="dan_pip_system_card">Kerfisspjald</string>
+    <string name="dan_pip_system_card_hint">Opna úr kerfisspjaldinu</string>
+    <string name="dan_pip_ask_background">Ytra PIP í bakgrunni</string>
+    <string name="dan_pip_ask_command">Stjórna ytra Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Tvöfalt BACK - Google Store-útgáfa (gegnum aðgengi)</string>
+    <string name="dan_pip_ask_volume_note">(mælt með fyrir sjónvarp eða box þar sem fjarstýringin er ekki stillt á sjónvarpið)</string>
+    <string name="dan_playlist_save_failure">Eitthvað fór úrskeiðis við að vista spilunarlistann</string>
+    <string name="dan_announce_playback">Tilkynna kerfinu um spilun</string>
 </resources>

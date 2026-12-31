@@ -639,10 +639,10 @@ object VLCOptions {
         return ok
     }
 
-    /** Dan (2026-12-26): "Calitate GLES" / PIP = glisor 10-100 %, implicit 70 % (Dan 2026-12-27); pana la prima miscare preia alegerea din lista veche */
+    /** Dan (2026-12-26): "Calitate GLES" / PIP = glisor 10-100 %, implicit 99 % (Dan 2026-12-29; din 27.12 era 70); pana la prima miscare preia alegerea din lista veche */
     fun danGlesPipPercent(pref: android.content.SharedPreferences): Int =
-            if (pref.contains("dan_gles_pip_pct")) pref.getInt("dan_gles_pip_pct", 70)
-            else pref.getString("dan_gles_pip", "70")?.toIntOrNull() ?: 70
+            if (pref.contains("dan_gles_pip_pct")) pref.getInt("dan_gles_pip_pct", 99)
+            else pref.getString("dan_gles_pip", "99")?.toIntOrNull() ?: 99
 
     /** "Calitate GLES" / Full Screen = glisor 50-100 %; pana la prima miscare preia limita din lista veche (720p pe 1080 = 67 %) */
     fun danGlesFullPercent(context: Context, pref: android.content.SharedPreferences): Int {

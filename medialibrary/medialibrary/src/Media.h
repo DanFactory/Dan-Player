@@ -378,6 +378,9 @@ class Media : public IMedia,
 
         static bool clearHistory( MediaLibraryPtr ml, HistoryType );
         static bool removeOldMedia( MediaLibraryPtr ml, std::chrono::seconds maxLifeTime );
+        /* Dan (2026-12-28): the history keeps the last 100 played media (any type). The media
+         * which are pushed out of it lose their playback data at once. */
+        static bool trimHistory( MediaLibraryPtr ml );
 
         /**
          * @brief resetSubTypes Reset all parsed media subtypes

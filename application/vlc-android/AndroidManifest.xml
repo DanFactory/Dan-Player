@@ -61,10 +61,10 @@
             <action android:name="android.intent.action.SENDTO" />
             <data android:scheme="mailto" />
         </intent>
-        <!-- Dan (2026-11-22): aflarea aplicatiei de TV a sistemului (canale / HDMI) - DanPipAccessibilityService -->
+        <!-- Dan (2026-12-30): lansatoarele - "Deschide" din panoul TV se deosebeste de iconita (StartActivity.danFromMediaPanel) -->
         <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:mimeType="vnd.android.cursor.item/channel" />
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
         </intent>
     </queries>
 
@@ -1178,22 +1178,6 @@
             <property
                     android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                     android:value="Collecting logs for debugging purposes" />
-        </service>
-
-        <!-- Dan (2026-09-20): dublu-BACK deschide meniul ferestrei PIP si in afara aplicatiei.
-             Apare in Setari -> Accesibilitate cu numele de mai jos; utilizatorul il activeaza
-             manual (scurtatura exista in meniul ferestrei PIP). Vezi DanPipAccessibilityService. -->
-        <service
-                android:name=".DanPipAccessibilityService"
-                android:exported="true"
-                android:label="@string/dan_pip_accessibility_label"
-                android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                    android:name="android.accessibilityservice"
-                    android:resource="@xml/dan_pip_accessibility_service" />
         </service>
     </application>
 

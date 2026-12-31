@@ -42,6 +42,12 @@
             android:exported="true"
             android:theme="@style/Theme.VLC.Black"
             tools:ignore="LockedOrientationActivity" />
+        <!-- Dan (2026-12-30): "Fluxuri" pe Android TV, peste Home (fereastra transparenta) -->
+        <activity
+            android:name="org.videolan.television.ui.browser.DanStreamsOverHomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.VLC.Black.DanOverHome"
+            tools:ignore="LockedOrientationActivity" />
         <activity
                 android:name="org.videolan.television.ui.MediaScrapingTvActivity"
             android:exported="true"

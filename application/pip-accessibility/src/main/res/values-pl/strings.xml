@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">dwukrotnie naciśnij Wstecz – włącz %1$s w %2$s</string>
+    <string name="dan_pip_enable_hint">włącz %1$s w %2$s</string>
+    <string name="dan_pip_accessibility_fallback">dostępność</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Szybkie dwukrotne naciśnięcie Wstecz otwiera menu okna PIP, nawet gdy jesteś w interfejsie systemowym lub w innej aplikacji</string>
+</resources>

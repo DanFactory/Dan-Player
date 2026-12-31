@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">मागे दोनदा दाबा – %2$s मध्ये %1$s सक्षम करा</string>
+    <string name="dan_pip_enable_hint">%2$s मध्ये %1$s सक्षम करा</string>
+    <string name="dan_pip_accessibility_fallback">अॅक्सेसिबिलिटी</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">सिस्टम इंटरफेसमध्ये किंवा दुसऱ्या अॅपमध्ये असतानाही BACK लवकर दोनदा दाबल्यास PIP विंडो मेनू उघडतो</string>
+</resources>

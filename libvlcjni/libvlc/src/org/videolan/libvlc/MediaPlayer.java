@@ -451,6 +451,10 @@ public class MediaPlayer extends VLCObject<MediaPlayer.Event> {
     // Video tools
     private VideoHelper mVideoHelper = null;
 
+    /** Dan (2026-12-30): TV, revenirea din "fundal" - fara saltul pe loc de mai jos (sunetul nu se taie; imaginea vine din
+     *  blocurile pastrate de motor). Pe pauza saltul ramane. */
+    public volatile boolean danNoJumpOnReturn = false;
+
     private final AWindow mWindow = new AWindow(new AWindow.SurfaceCallback() {
         @Override
         public void onSurfacesCreated(AWindow vout) {
@@ -476,7 +480,7 @@ public class MediaPlayer extends VLCObject<MediaPlayer.Event> {
                 // urmatorul cadru cheie din film (Sony: 7-16 s fara imagine).
                 final boolean danWasOff = !isReleased() && hasMedia() && getVideoTrack() == -1;
                 setVideoTrackEnabled(true);
-                if (danWasOff && mPlaying && isSeekable()) {
+                if (danWasOff && mPlaying && !(danNoJumpOnReturn && isPlaying()) && isSeekable()) {
                     final long time = getTime();
                     if (time > 0) setTime(time);
                 }

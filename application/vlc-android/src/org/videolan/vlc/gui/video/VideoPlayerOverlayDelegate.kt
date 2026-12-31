@@ -825,6 +825,7 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
         if (::hudRightBinding.isInitialized) hudRightBinding.videoRenderer.visibility = if (player.isLocked || RendererDelegate.renderers.value.isNullOrEmpty()) View.GONE else View.VISIBLE
     }
 
+    private val danTouch by lazy { org.videolan.vlc.gui.touch.DanTouchPlayer.create(player.resources) }   // Dan (2026-12-29): DOAR telefon/tableta; pe TV null
     private val titleConstraintSetLandscape = ConstraintSet()
     private val titleConstraintSetPortrait = ConstraintSet()
     private fun manageTitleConstraints() {
@@ -840,10 +841,12 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
             Configuration.ORIENTATION_PORTRAIT -> titleConstraintSetPortrait
             else -> titleConstraintSetLandscape
         }.applyTo(hudRightBinding.hudRightOverlay)
+        if (::hudRightBinding.isInitialized) danTouch?.titleText(hudRightBinding)
     }
 
 
     fun updateHudMargins() {
+        if (::hudBinding.isInitialized) danTouch?.restoreButtons(hudBinding)
         //here, we override the default Android overscan
         val overscanHorizontal = if (player.isTv) 32.dp else 8.dp
         val overscanVertical = if (player.isTv) player.resources.getDimension(R.dimen.tv_overscan_vertical).toInt() else 8.dp
@@ -889,6 +892,7 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
                 applyMargin(hudBinding.playerResize, smallMargin.toInt(), true)
             }
         }
+        if (::hudBinding.isInitialized) danTouch?.arrangeButtons(hudBinding)
         if (::hudRightBinding.isInitialized) {
             applyVerticalMargin(hudRightBinding.playerOverlayTitle, overscanVertical)
         }

@@ -735,11 +735,6 @@
     <string name="dan_block_protection_msg">ການປ້ອງກັນການຂັດຂ້ອງໄດ້ຢຸດສື່ແລ້ວ</string>
     <string name="dan_pip_center_msg_title">ຂໍ້ຄວາມ PIP ໃນ Google Launcher</string>
     <string name="dan_pip_outside_title">PIP ນອກໂປຣແກຣມຫຼິ້ນ</string>
-    <string name="dan_pip_double_back_hint_enable">ກົດ back ສອງຄັ້ງ – ເປີດໃຊ້ %1$s ໃນ %2$s</string>
-    <string name="dan_pip_enable_hint">ເປີດໃຊ້ %1$s ໃນ %2$s</string>
-    <string name="dan_pip_accessibility_fallback">ການເຂົ້າເຖິງ</string>
-    <string name="dan_pip_accessibility_label">PIP ຂອງ Dan player</string>
-    <string name="dan_pip_accessibility_description">ກົດ BACK ສອງຄັ້ງຢ່າງວ່ອງໄວເພື່ອເປີດເມນູໜ້າຕ່າງ PIP ເຖິງແມ່ນທ່ານຢູ່ໃນອິນເຕີເຟດລະບົບ ຫຼື ໃນແອັບອື່ນ</string>
     <string name="persistent_incognito_mode">ໂໝດ Incognito ຖາວອນ</string>
     <string name="persistent_incognito_mode_summary">ເກັບໂໝດ Incognito ໄວ້ເປີດ ເຖິງແມ່ນແອັບຖືກເລີ່ມໃໝ່</string>
     <string name="display_in_list">ສະແດງເປັນລາຍການ</string>
@@ -1364,4 +1359,24 @@
     <string name="dan_color_honey_yellow">ສີເຫຼືອງນ້ຳເຜິ້ງ</string>
     <string name="dan_color_cafe_au_lait_beige">ສີເບດກາເຟນົມ</string>
     <string name="dan_color_cappuccino_brown">ສີນ້ຳຕານຄາປູຊິໂນ</string>
+    <string name="dan_subs_ignore_year">ບໍ່ສົນໃຈປີ</string>
+    <string name="dan_pip_control_title">ການຄວບຄຸມ PIP ພາຍນອກ</string>
+    <string name="dan_pip_one_key_hint">ກົດ %1$s</string>
+    <string name="dan_pip_fast_hint">ກົດ %1$s ໄວໆ</string>
+    <string name="dan_pip_to_background">ພື້ນຫຼັງ</string>
+    <string name="dan_pip_exit_background_title">ອອກໄປພື້ນຫຼັງເມື່ອຢູ່ນອກໂປຣແກຣມຫຼິ້ນ</string>
+    <string name="dan_pip_background_bar_title">ແຖບພື້ນຫຼັງ</string>
+    <string name="dan_pip_ask_title">Picture in Picture ນອກແອັບ</string>
+    <string name="dan_pip_ask_off">ປິດ PIP ພາຍນອກແລ້ວ</string>
+    <string name="dan_pip_ext_title">PIP ພາຍນອກ</string>
+    <string name="dan_pip_ext_full">ເຕັມ</string>
+    <string name="dan_pip_ext_control">ຄວບຄຸມ</string>
+    <string name="dan_pip_system_card">ບັດລະບົບ</string>
+    <string name="dan_pip_system_card_hint">ເປີດຈາກບັດລະບົບ</string>
+    <string name="dan_pip_ask_background">PIP ພາຍນອກໃນພື້ນຫຼັງ</string>
+    <string name="dan_pip_ask_command">ຄວບຄຸມ Picture in Picture ພາຍນອກ:</string>
+    <string name="dan_pip_ask_store">BACK ສອງຄັ້ງ - ເວີຊັນ Google Store (ຜ່ານການຊ່ວຍເຂົ້າເຖິງ)</string>
+    <string name="dan_pip_ask_volume_note">(ແນະນຳສຳລັບໂທລະທັດ ຫຼື ກ່ອງທີ່ຣີໂໝດບໍ່ໄດ້ຕັ້ງຄ່າໃຫ້ໂທລະທັດ)</string>
+    <string name="dan_playlist_save_failure">ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກລາຍການຫຼິ້ນ</string>
+    <string name="dan_announce_playback">ແຈ້ງການຫຼິ້ນໃຫ້ລະບົບຮູ້</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">double press back – enable %1$s in %2$s</string>
+    <string name="dan_pip_enable_hint">enable %1$s in %2$s</string>
+    <string name="dan_pip_accessibility_fallback">accessibility</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Quick double BACK opens the PIP window menu even when you are in the system interface or in another app</string>
+</resources>

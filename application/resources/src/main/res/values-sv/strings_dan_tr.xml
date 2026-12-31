@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">Kraschskyddet stoppade mediet</string>
     <string name="dan_pip_center_msg_title">PIP-meddelande i Google Launcher</string>
     <string name="dan_pip_outside_title">PIP utanför spelaren</string>
-    <string name="dan_pip_double_back_hint_enable">tryck bakåt två gånger – aktivera %1$s i %2$s</string>
-    <string name="dan_pip_enable_hint">aktivera %1$s i %2$s</string>
-    <string name="dan_pip_accessibility_fallback">tillgänglighet</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Snabbt dubbeltryck på bakåt öppnar PIP-fönstrets meny även när du är i systemgränssnittet eller i en annan app</string>
     <string name="direct_network_open">Direkt nätverksöppning</string>
     <string name="direct_network_open_warning">När en filhanterare öppnar en video via en lokal proxy, försök identifiera den verkliga nätverksplatsen (från dina befintliga nätverkskällor) och spela upp den direkt i stället. Experimentellt.</string>
     <string name="remove_wallpaper">Ta bort bakgrundsbild</string>
@@ -217,4 +212,24 @@
     <string name="dan_color_honey_yellow">Honungsgul</string>
     <string name="dan_color_cafe_au_lait_beige">Café au lait-beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccinobrun</string>
+    <string name="dan_subs_ignore_year">Ignorera år</string>
+    <string name="dan_pip_control_title">Extern PIP-kontroll</string>
+    <string name="dan_pip_one_key_hint">Tryck på %1$s</string>
+    <string name="dan_pip_fast_hint">Tryck snabbt på %1$s</string>
+    <string name="dan_pip_to_background">bakgrund</string>
+    <string name="dan_pip_exit_background_title">Gå till bakgrunden utanför spelaren</string>
+    <string name="dan_pip_background_bar_title">Bakgrundsfält</string>
+    <string name="dan_pip_ask_title">Picture in Picture utanför appen</string>
+    <string name="dan_pip_ask_off">Extern PIP inaktiverad</string>
+    <string name="dan_pip_ext_title">Extern PIP</string>
+    <string name="dan_pip_ext_full">Fullständig</string>
+    <string name="dan_pip_ext_control">Styrning</string>
+    <string name="dan_pip_system_card">Systemkort</string>
+    <string name="dan_pip_system_card_hint">Öppna från systemkortet</string>
+    <string name="dan_pip_ask_background">Extern PIP i bakgrunden</string>
+    <string name="dan_pip_ask_command">Styr extern Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Dubbel BACK - Google Store-version (via tillgänglighet)</string>
+    <string name="dan_pip_ask_volume_note">(rekommenderas för TV eller boxar vars fjärrkontroll inte är inställd för TV:n)</string>
+    <string name="dan_playlist_save_failure">Något gick fel när spellistan skulle sparas</string>
+    <string name="dan_announce_playback">Meddela systemet om uppspelning</string>
 </resources>

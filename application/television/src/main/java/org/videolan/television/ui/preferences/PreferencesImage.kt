@@ -182,7 +182,7 @@ class PreferencesImage : BasePreferenceFragment(), SharedPreferences.OnSharedPre
         sp.unregisterOnSharedPreferenceChangeListener(this)
         ImageSettingsPresets.resetSwImage(sp)
         findPreference<CheckBoxPreference>("sw_force_4k")?.isChecked = false
-        findPreference<SeekBarPreference>("sw_max_res")?.value = org.videolan.tools.DAN_MAX_RES.lastIndex
+        findPreference<SeekBarPreference>("sw_max_res")?.value = 0
         danAppliedRes = 1080
         findPreference<CheckBoxPreference>("video_filter_adjust")?.isChecked = false
         findPreference<SeekBarPreference>("image_adjust_brightness")?.value = 100

@@ -410,6 +410,7 @@ Media::setLastPositionAndTime( PositionTypes positionType, float lastPos,
     m_lastPlayedDate = lastPlayedDate;
     m_lastPosition = curatedPosition;
     m_lastTime = curatedTime;
+    trimHistory( m_ml );
     m_ml->getCb()->onHistoryChanged( isStream() ? HistoryType::Network :
                                                   HistoryType::Local );
     switch ( positionType )
@@ -470,6 +471,7 @@ bool Media::markAsPlayed()
         return false;
     m_lastPlayedDate = lastPlayedDate;
     ++m_playCount;
+    trimHistory( m_ml );
     m_ml->getCb()->onHistoryChanged( isStream() ? HistoryType::Network :
                                                   HistoryType::Local );
     return true;
@@ -2936,20 +2938,76 @@ bool Media::clearHistory( MediaLibraryPtr ml, HistoryType type )
 
 bool Media::removeOldMedia( MediaLibraryPtr ml, std::chrono::seconds maxLifeTime )
 {
-    // Media that were never played have a real_last_played_date = NULL, so they
-    // won't match for real_last_played_date < X
-    // However we need to take care about media that were inserted but never played
+    // Dan (2026-12-28): media which are part of the history (last_played_date set) are never
+    // removed because of their age, trimHistory() limits their number. Only the external media
+    // which are neither in the history nor in a playlist are cleaned up.
     const std::string req = "DELETE FROM " + Media::Table::Name + " "
-            "WHERE ( last_played_date < ? OR "
-                "( last_played_date IS NULL AND insertion_date < ? ) )"
+            "WHERE last_played_date IS NULL AND insertion_date < ? "
             "AND import_type != ? "
             "AND nb_playlists = 0 "
             "AND nb_subscriptions = 0";
     auto deadline = std::chrono::duration_cast<std::chrono::seconds>(
                 (std::chrono::system_clock::now() - maxLifeTime).time_since_epoch() );
     return sqlite::Tools::executeDelete( ml->getConn(), req, deadline.count(),
-                                         deadline.count(),
                                          ImportType::Internal );
+}
+
+/*
+ * Dan (2026-12-28): the history is limited to the last 100 played media, all types together
+ * (video, audio, pictures, streams, playlist cards). A media pushed out of it is reset at once:
+ * position, play count, selected tracks, delays, speed... The media itself, its thumbnail and the
+ * playlist marker (ApplicationSpecific) are kept. A media which belongs to a playlist only leaves
+ * the history, its data are left untouched.
+ */
+bool Media::trimHistory( MediaLibraryPtr ml )
+{
+    static const std::string outOfHistory = "SELECT id_media FROM " + Media::Table::Name +
+            " WHERE last_played_date IS NOT NULL"
+            " ORDER BY last_played_date DESC, id_media DESC LIMIT -1 OFFSET 100";
+    try
+    {
+        auto dbConn = ml->getConn();
+        std::vector<int64_t> ids;
+        {
+            auto ctx = dbConn->acquireReadContext();
+            sqlite::Statement stmt( ctx.handle(), outOfHistory );
+            stmt.execute();
+            for ( auto row = stmt.row(); row != nullptr; row = stmt.row() )
+                ids.push_back( row.load<int64_t>( 0 ) );
+        }
+        if ( ids.empty() == true )
+            return true;
+
+        // Same list as MediaUtils.resetMedia() in the application: speed, title, video track,
+        // A-B repeat, audio track & delay, subtitle track & delay, forced software decoding
+        static const std::string metaReq = "DELETE FROM " + Metadata::Table::Name +
+                " WHERE id_media = ? AND entity_type = ?"
+                " AND type IN (51, 52, 100, 106, 107, 150, 152, 200, 201, 252)"
+                " AND EXISTS(SELECT 1 FROM " + Media::Table::Name +
+                " WHERE id_media = ? AND nb_playlists = 0)";
+        static const std::string resetReq = "UPDATE " + Media::Table::Name +
+                " SET last_position = -1, last_time = -1, play_count = 0"
+                " WHERE id_media = ? AND nb_playlists = 0";
+        static const std::string dateReq = "UPDATE " + Media::Table::Name +
+                " SET last_played_date = NULL WHERE id_media = ?";
+
+        auto t = dbConn->newTransaction();
+        for ( const auto id : ids )
+        {
+            if ( sqlite::Tools::executeDelete( dbConn, metaReq, id,
+                                               IMetadata::EntityType::Media, id ) == false ||
+                 sqlite::Tools::executeUpdate( dbConn, resetReq, id ) == false ||
+                 sqlite::Tools::executeUpdate( dbConn, dateReq, id ) == false )
+                return false;
+        }
+        t->commit();
+        return true;
+    }
+    catch ( const sqlite::errors::Exception& ex )
+    {
+        LOG_ERROR( "Failed to trim the history: ", ex.what() );
+        return false;
+    }
 }
 
 bool Media::resetSubTypes( MediaLibraryPtr ml )

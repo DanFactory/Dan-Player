@@ -50,20 +50,20 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
 
     private lateinit var screenSize: DisplayMetrics
     private var vlcVout: IVLCVout? = null
-    private var windowManager: WindowManager? = null
+    internal var windowManager: WindowManager? = null
     private var gestureDetector: GestureDetectorCompat? = null
     private var scaleGestureDetector: ScaleGestureDetector? = null
     private var scaleFactor = 1.0
     private var popupWidth: Int = 0
     private var popupHeight: Int = 0
-    private var screenWidth: Int = 0
-    private var screenHeight: Int = 0
+    internal var screenWidth: Int = 0
+    internal var screenHeight: Int = 0
 
     private var initialX: Int = 0
     private var initialY: Int = 0
     private var initialTouchX: Float = 0.toFloat()
     private var initialTouchY: Float = 0.toFloat()
-    private lateinit var mLayoutParams: WindowManager.LayoutParams
+    internal lateinit var mLayoutParams: WindowManager.LayoutParams
 
     // Dan - Obiectiv PIP nativ VLC, fix final aspect ratio (analiza, confirmata pe cod):
     // player_surface are margini ASIMETRICE (video_popup.xml: 3dp sus/stanga/dreapta, 20dp jos,
@@ -74,21 +74,21 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     // Dan (2026-09-20, estetizare): rama e acum 3dp pe TOATE laturile, iar sub imagine exista
     // banda alba (25dp) la 4dp distanta => inaltimea "in plus" fata de imagine e
     // 3 (sus) + 3 (jos rama) + 1 (distanta, ca sa fie 4dp de la IMAGINE) + 25 (banda) = 32dp. Oglindesc EXACT video_popup.xml.
-    private val chromeW = 6.dp   // contentPadding 3dp stanga + 3dp dreapta
+    internal val chromeW = 6.dp   // contentPadding 3dp stanga + 3dp dreapta
     // Dan (2026-12-24): + inaltimea antenelor (Teme -> Forma rama "TV"), 0 altfel - zona transparenta DEASUPRA ramei
-    private var topDecorH = 0
-    private val chromeH get() = 32.dp + topDecorH
+    internal var topDecorH = 0
+    internal val chromeH get() = 32.dp + topDecorH
     // Cutia de BAZA a ferestrei (nominala, din resurse/CUSTOM_POPUP_HEIGHT) - NU se mai citeste
     // niciodata din view.width/height (care e volatil, recalculat la fiecare apel si putea sa
     // "scada" progresiv din rotunjiri repetate).
-    private var baseWindowWidth: Int = 0
-    private var baseWindowHeight: Int = 0
+    internal var baseWindowWidth: Int = 0
+    internal var baseWindowHeight: Int = 0
     private var videoAr = 0.0
     // Dan (2026-09-20): pe TV suprafata video are marimea unui card din History (raportul
     // cardului), ca fereastra sa se suprapuna perfect peste el pe Home. Deci fereastra NU se mai
     // strange dupa raportul filmului - filmul se incadreaza in interior, cu benzi egale daca are
     // alt raport. Pe telefon/tableta ramane comportamentul vechi (fereastra ia forma filmului).
-    private var fixedVideoArea = false
+    internal var fixedVideoArea = false
 
     // Dan - Obiectiv PIP nativ VLC, punctul 4 (fix v2, meniu real pe fereastra PIP): fereastra e
     // FLAG_NOT_FOCUSABLE permanent, ca sa nu fure input de la restul aplicatiei - dar la
@@ -114,14 +114,17 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     // getScreenRect() si containInScreen() raman neatinse.
     // Pe TV pozitia se schimba la fiecare ecran; pe telefon/tableta se aplica DOAR prima data
     // (pozitie de start), apoi fereastra ramane unde o muta userul.
-    private var anchorMode = ANCHOR_BOTTOM_RIGHT
-    private var anchorTopPx = 0
-    private var anchorLeftPx = 0
+    internal var anchorMode = ANCHOR_BOTTOM_RIGHT
+    internal var anchorTopPx = 0
+    internal var anchorLeftPx = 0
     // Dan (2026-09-20): modul "coborat" - unde trebuie sa cada marginea de JOS a ferestrei
     // (coordonata ecran), ca sa se alinieze cu textul butoanelor de jos
-    private var anchorBottomEdgePx = 0
-    private var anchorApplied = false
+    internal var anchorBottomEdgePx = 0
+    internal var anchorApplied = false
     private var positionAnimator: ValueAnimator? = null
+
+    /** Dan (2026-12-29): DOAR telefon/tableta; pe TV e null si niciun rand cu danTouch nu face nimic */
+    private val danTouch = if (Settings.device.isTv) null else org.videolan.vlc.gui.touch.DanTouchPopup(this)
 
     /**
      * Dan (2026-09-20): cutia maxima a FERESTREI (rama inclusa), ceruta din afara (TV) ca
@@ -131,6 +134,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
      * CUSTOM_POPUP_HEIGHT.
      */
     fun setVideoAreaSize(cardWidthPx: Int, cardHeightPx: Int) {
+        if (cardWidthPx > 0 && cardHeightPx > 0) danTouch?.setCard(cardWidthPx, cardHeightPx)
         if (!Settings.device.isTv || cardWidthPx <= 0 || cardHeightPx <= 0) return
         val newW = cardWidthPx + chromeW
         val newH = cardHeightPx + chromeH
@@ -148,8 +152,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
      * dimensiunile alea nu sunt vizibile din acest modul.
      */
     fun setAnchor(mode: Int, topPx: Int, leftPx: Int = 0, bottomEdgePx: Int = 0) {
-        // Telefon/tableta: doar pozitia de start, fara repozitionari automate ulterioare.
-        if (!Settings.device.isTv && anchorApplied) return
+        danTouch?.let { it.setAnchor(mode, topPx, leftPx, bottomEdgePx); return }
         val animate = anchorApplied
         anchorMode = mode
         anchorTopPx = topPx
@@ -173,11 +176,12 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         if (anchorApplied) applyAnchor(false)
     }
 
-    private fun applyAnchor(animateReq: Boolean) {
+    internal fun applyAnchor(animateReq: Boolean) {
         // "Fereastra in meniuri": imediat dupa intrarea intr-o pagina (0,8 s) pozitia se aplica pe loc, fara animatie
         val animate = animateReq && android.os.SystemClock.uptimeMillis() - danEnteredAt > 800
         if (org.videolan.tools.DanDiag.LOAD) org.videolan.vlc.util.DanDiagLoad.applyAnchor++ // Dan: log TEMPORAR DIAG_LOAD
         if (!::mLayoutParams.isInitialized || windowManager == null) return
+        if (danTouch != null) updateWindowSize()   // ecranul se roteste
         val w = mLayoutParams.width
         val h = mLayoutParams.height
         val hFrame = h - topDecorH   // Dan (2026-12-24): fereastra fara zona antenelor - pozitiile "de sus" raman ale ramei
@@ -222,6 +226,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         if (!animate) {
             mLayoutParams.x = targetX
             mLayoutParams.y = targetY
+            if (danTouch?.placeOnCard() == true) return
             containInScreen(w, h)
             danApply()
             return
@@ -279,6 +284,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     // Ecranul din spate (BaseTvActivity) o compara cu dreptunghiul View-ului cu focus curent.
     fun getScreenRect(): Rect {
         if (!::mLayoutParams.isInitialized) return Rect()
+        danTouch?.screenRect()?.let { return it }
         val left = screenWidth - mLayoutParams.x - mLayoutParams.width
         val top = screenHeight - mLayoutParams.y - mLayoutParams.height
         // Dan (2026-12-24): fara zona transparenta a antenelor (nu acopera nimic)
@@ -344,6 +350,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     fun danHideForClose() {
         if (!::mLayoutParams.isInitialized || windowManager == null) return
         alphaAnimator?.cancel()
+        danFadeAnimator?.cancel()
         positionAnimator?.cancel()
         removeCallbacks(danCornerMove)
         removeCallbacks(danCornerShow)
@@ -356,7 +363,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         danApply()
     }
 
-    private fun danApply() {
+    internal fun danApply() {
         windowManager?.updateViewLayout(this, mLayoutParams)
     }
 
@@ -365,17 +372,39 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     fun danSetMenuHidden(hidden: Boolean) {
         if (!::mLayoutParams.isInitialized || windowManager == null) return
         danMenuHidden = hidden
+        danTouch?.setTouchable(!hidden)
         danUpdateAlpha()
     }
     private var danMenuHidden = false
     private var danLeaveHidden = false   // Dan (2026-12-26): stinsa cat trece in colt, la iesirea din program
 
     private fun danUpdateAlpha() {
+        danFadeAnimator?.cancel()
         if (!::mLayoutParams.isInitialized || windowManager == null) return
         val a = if (danMenuHidden || danLeaveHidden) 0f else 1f
         if (mLayoutParams.alpha == a) return
         mLayoutParams.alpha = a
         danApply()
+    }
+
+    /* Dan (2026-12-29): la iesirea din program fereastra se stinge si apare lin, PE LOC (doar transparenta, nicio mutare).
+     * Scurt: pe box filmul e afisat separat de rama, la durate mari (150 / 200 ms) cele doua se despart.
+     * Orice alta schimbare (danUpdateAlpha) opreste animatia si se aplica imediat. */
+    private var danFadeAnimator: ValueAnimator? = null
+    private fun danFade(ms: Long) {
+        danFadeAnimator?.cancel()
+        if (!::mLayoutParams.isInitialized || windowManager == null) return
+        val to = if (danMenuHidden || danLeaveHidden) 0f else 1f
+        if (mLayoutParams.alpha == to) return
+        danFadeAnimator = ValueAnimator.ofFloat(mLayoutParams.alpha, to).apply {
+            duration = ms
+            addUpdateListener {
+                if (windowManager == null) return@addUpdateListener
+                mLayoutParams.alpha = it.animatedValue as Float
+                danApply()
+            }
+            start()
+        }
     }
     private var danEnteredAt = 0L
     /** Dan (2026-11-29): s-a intrat intr-o pagina noua - pozitiile primite in urmatoarele 0,8 s se aplica PE LOC (fara
@@ -383,6 +412,8 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     fun danPageEntered() {
         danEnteredAt = android.os.SystemClock.uptimeMillis()
         positionAnimator?.cancel()
+        danTouch?.let { it.pageEntered(); return }
+        danCancelLeaving()
         // Dan (2026-12-26): intrarea in program = ca in V1; doar se anuleaza ce a pus iesirea. Fereastra NU se stinge la
         // intrare: imediat dupa pornire programul e ocupat, s-ar aprinde tarziu si ar ramane gol in pagina.
         if (!danOutside) return
@@ -403,13 +434,45 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     private val danCornerMove = Runnable { danMoveToCorner() }
     private val danCornerShow = Runnable {
         danLeaveHidden = false
+        danFade(DAN_FADE_IN_MS)
+    }
+
+    /* Dan (2026-12-29): HOME / butonul altei aplicatii, dintr-un ecran al programului. ON_STOP vine abia dupa ce interfata a
+     * disparut -> fereastra ramanea o clipa in stanga, singura. Acum se stinge cat interfata se stinge si ea, dupa
+     * danLeaveDelayMs; mutarea in colt si aprinderea raman la ON_STOP (danLeaveToCorner). Daca ON_STOP nu vine (peste
+     * program a aparut doar ceva trecator), fereastra se aprinde la loc. */
+    private val danLeaveHide = Runnable {
+        danLeaveHidden = true
+        danFade(DAN_FADE_OUT_MS)
+        postDelayed(danLeaveUndo, 2000)
+    }
+    private val danLeaveUndo = Runnable {
+        if (danOutside) return@Runnable
+        danLeaveHidden = false
+        danUpdateAlpha()
+    }
+
+    fun danLeaving(delayMs: Long) {
+        if (!::mLayoutParams.isInitialized || windowManager == null || !Settings.device.isTv || danOutside) return
+        if (mLayoutParams.x == CORNER_SIDE_MARGIN && mLayoutParams.y == FRAME_BOTTOM_BAND) return   // e deja in colt
+        danCancelLeaving()
+        postDelayed(danLeaveHide, delayMs)
+    }
+
+    fun danCancelLeaving() {
+        removeCallbacks(danLeaveHide)
+        removeCallbacks(danLeaveUndo)
+        if (danOutside || !danLeaveHidden) return
+        danLeaveHidden = false
         danUpdateAlpha()
     }
 
     fun danLeaveToCorner() {
         if (!::mLayoutParams.isInitialized || windowManager == null) return
+        removeCallbacks(danLeaveHide)
+        removeCallbacks(danLeaveUndo)
         if (!Settings.device.isTv) {
-            setAnchor(ANCHOR_BOTTOM_RIGHT, 0)
+            danTouch?.leave()
             return
         }
         removeCallbacks(danCornerMove)
@@ -531,7 +594,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         subs.layoutParams = lp
     }
 
-    private fun applyLayout() {
+    internal fun applyLayout() {
         if (org.videolan.tools.DanDiag.LOAD) org.videolan.vlc.util.DanDiagLoad.applyLayout++ // Dan: log TEMPORAR DIAG_LOAD
         if (!::mLayoutParams.isInitialized) return
         var availW = (baseWindowWidth - chromeW).coerceAtLeast(1)
@@ -565,6 +628,15 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         // cu raportul video - deci se reaplica ancorarea curenta. Doar pe TV: pe telefon/tableta
         // fereastra ramane unde a mutat-o userul.
         if (Settings.device.isTv && anchorApplied) applyAnchor(false)
+        danTouch?.afterLayout()
+    }
+
+    /** Dan (2026-12-29): dubla atingere, doar telefon/tableta */
+    fun danNextSize() { danTouch?.nextSize() }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        danTouch?.rotated()
     }
 
     private fun init(context: Context) {
@@ -609,9 +681,10 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         }
 
         updateWindowSize()
+        danTouch?.created()
     }
 
-    private fun updateWindowSize() {
+    internal fun updateWindowSize() {
         val size = Point()
         windowManager!!.defaultDisplay.getSize(size)
         screenWidth = size.x
@@ -638,9 +711,11 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
             }
             MotionEvent.ACTION_UP -> {
                 isTouching = false
+                danTouch?.released()
                 return true
             }
             MotionEvent.ACTION_MOVE -> if (scaleGestureDetector == null || !scaleGestureDetector!!.isInProgress) {
+                if (danTouch?.fixed == true) return true
                 // Dan: gravity e Gravity.BOTTOM or Gravity.END (mutat azi din START) - x e acum
                 // distanta fata de marginea DREAPTA, nu stanga, deci semnul se inverseaza fata
                 // de formula veche (scrisa pt. START): tras la dreapta (rawX creste) trebuie sa
@@ -668,6 +743,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     }
 
     override fun onScaleEnd(detector: ScaleGestureDetector) {
+        danTouch?.let { it.scaled(scaleFactor); scaleFactor = 1.0; return }
         baseWindowWidth = (baseWindowWidth * scaleFactor).toInt().coerceAtLeast(chromeW + 1)
         baseWindowHeight = (baseWindowHeight * scaleFactor).toInt().coerceAtLeast(chromeH + 1)
         Settings.getInstance(context).putSingle(CUSTOM_POPUP_HEIGHT, baseWindowHeight)
@@ -675,7 +751,7 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
         applyLayout()
     }
 
-    private fun containInScreen(width: Int, height: Int) {
+    internal fun containInScreen(width: Int, height: Int) {
         // Dan: x/y sunt distante fata de marginile DREAPTA/JOS (Gravity.BOTTOM or Gravity.END,
         // schimbat azi din START) - limitele vechi (gandite pt. origine stanga-sus) tineau cont
         // de directie gresita pe ambele axe. 0 = lipit de margine; max = screenWidth/Height -
@@ -685,6 +761,8 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
     }
 
     companion object {
+        private const val DAN_FADE_OUT_MS = 50L   // Dan (2026-12-29): stins lin la iesirea din program
+        private const val DAN_FADE_IN_MS = 60L    // aparut lin in coltul dreapta-jos
         private const val TAG = "VLC/PopupView"
         // Dan (2026-09-20): rama ramane la 15% cand focusul o acopera (era 25%)
         private const val HIDDEN_ALPHA = 0.15f
@@ -710,11 +788,11 @@ class PopupLayout : ConstraintLayout, ScaleGestureDetector.OnScaleGestureListene
 
         // grosimea benzii de jos a ramei PIP (video_popup.xml: marginBottom 20dp) - aceeasi
         // distanta e ceruta si fata de laturi in coltul dreapta-jos
-        private val FRAME_BOTTOM_BAND = 20.dp
+        internal val FRAME_BOTTOM_BAND = 20.dp
         // grosimea laterala a ramei (video_popup.xml: marginStart/End 3dp)
-        private val FRAME_SIDE = 3.dp
+        internal val FRAME_SIDE = 3.dp
         // distanta laterala in colturi: banda de jos + 3 grosimi de rama laterala = 29dp
-        private val CORNER_SIDE_MARGIN = 20.dp + 3 * 3.dp
+        internal val CORNER_SIDE_MARGIN = 20.dp + 3 * 3.dp
     }
 }
 

@@ -115,7 +115,7 @@ class SearchFragment : SearchSupportFragment(), SearchSupportFragment.SearchResu
     @Suppress("DEPRECATION")
     private val danScopeItem: MediaLibraryItem? by lazy { requireActivity().intent.getParcelableExtra<android.os.Parcelable>(DAN_SCOPE_ITEM) as? MediaLibraryItem }
 
-    private fun loadRows(query: String?) = lifecycleScope.launch {
+    private fun loadRows(query: String?): kotlinx.coroutines.Job = lifecycleScope.launch {
         if (query == null || query.isEmpty()) return@launch
         val searchAggregate = if (danPlaylistId > 0L || danScopeItem != null) null else context?.getFromMl { search(query, Settings.includeMissing, false) }
         // Dan: cauta si prin piesele din playlisturi. search() nativ filtreaza import_type=Internal,
@@ -142,6 +142,14 @@ class SearchFragment : SearchSupportFragment(), SearchSupportFragment.SearchResu
 
         val aggEmpty = searchAggregate == null || searchAggregate.isEmpty
         val empty = aggEmpty && playlistTracks.isEmpty()
+        // Dan (2026-12-30): mai multe cuvinte si nimic gasit -> se cauta doar primul cuvant
+        if (empty) {
+            val words = query.split(Regex("\\s+")).filter { w -> w.any { it.isLetterOrDigit() } }
+            if (words.size > 1) {
+                loadRows(words[0])
+                return@launch
+            }
+        }
         updateEmtyView(empty)
         if (empty) return@launch
 
@@ -167,10 +175,14 @@ class SearchFragment : SearchSupportFragment(), SearchSupportFragment.SearchResu
         if (!aggEmpty) searchAggregate?.genres?.let { genresAdapter.addAll(0, listOf(*it)) }
 
         // Dan (2026-12-12): LISTA - titlul grupei, apoi cate un rand pe rezultat (titlul intreg)
+        // Dan (2026-12-30): fiecare grupa in ordine alfabetica, indiferent de unde vine rezultatul (biblioteca, orice playlist)
+        val collator = java.text.Collator.getInstance()
         fun danAddGroup(titleRes: Int, a: ArrayObjectAdapter) {
             if (a.size() == 0) return
             val danTitle = resources.getString(titleRes)
-            for (i in 0 until a.size()) (a.get(i) as? MediaLibraryItem)?.let { rowsAdapter.add(DanSearchEntry(it, if (i == 0) danTitle else null)) }
+            (0 until a.size()).mapNotNull { a.get(it) as? MediaLibraryItem }
+                    .sortedWith { x, y -> collator.compare(x.title ?: "", y.title ?: "") }
+                    .forEachIndexed { i, item -> rowsAdapter.add(DanSearchEntry(item, if (i == 0) danTitle else null)) }
         }
         danAddGroup(R.string.videos, videoAdapter)
         danAddGroup(R.string.songs, songsAdapter)

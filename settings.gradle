@@ -22,5 +22,7 @@ include ':libvlcjni:libvlc', ':medialibrary'
 include ':application:tools', ':application:resources', ':application:mediadb', ':application:app', ':application:live-plot-graph', ':application:television', ':application:donations', ':application:remote-access-server'
 include ':application:vlc-android'
 include ':application:moviepedia'
+// Dan (2026-12-28): modul OPTIONAL, implicit oprit, NU intra in pachet - application/pip-accessibility/README.md
+include ':application:pip-accessibility'
 include ':application:remote-access-client'
 // Stability fix

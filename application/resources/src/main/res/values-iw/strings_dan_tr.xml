@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">ההגנה מפני קריסה עצרה את המדיה</string>
     <string name="dan_pip_center_msg_title">הודעת PIP ב-Google Launcher</string>
     <string name="dan_pip_outside_title">PIP מחוץ לנגן</string>
-    <string name="dan_pip_double_back_hint_enable">לחיצה כפולה על חזרה – הפעלת %1$s ב-%2$s</string>
-    <string name="dan_pip_enable_hint">הפעלת %1$s ב-%2$s</string>
-    <string name="dan_pip_accessibility_fallback">נגישות</string>
-    <string name="dan_pip_accessibility_label">PIP של Dan player</string>
-    <string name="dan_pip_accessibility_description">לחיצה כפולה מהירה על חזרה פותחת את תפריט חלון ה-PIP גם כשנמצאים בממשק המערכת או באפליקציה אחרת</string>
     <string name="direct_network_open">פתיחה ישירה מהרשת</string>
     <string name="direct_network_open_warning">כשמנהל קבצים פותח וידאו דרך proxy מקומי, לנסות לזהות את מיקום הרשת האמיתי (ממקורות הרשת הקיימים שלכם) ולנגן אותו ישירות במקום. ניסיוני.</string>
     <string name="remove_wallpaper">מחיקת טפט</string>
@@ -218,4 +213,24 @@
     <string name="dan_color_honey_yellow">צהוב דבש</string>
     <string name="dan_color_cafe_au_lait_beige">בז׳ קפה הפוך</string>
     <string name="dan_color_cappuccino_brown">חום קפוצ׳ינו</string>
+    <string name="dan_subs_ignore_year">התעלמות מהשנה</string>
+    <string name="dan_pip_control_title">שליטה חיצונית ב-PIP</string>
+    <string name="dan_pip_one_key_hint">לחיצה על %1$s</string>
+    <string name="dan_pip_fast_hint">לחיצה מהירה על %1$s</string>
+    <string name="dan_pip_to_background">רקע</string>
+    <string name="dan_pip_exit_background_title">יציאה לרקע מחוץ לנגן</string>
+    <string name="dan_pip_background_bar_title">סרגל רקע</string>
+    <string name="dan_pip_ask_title">Picture in Picture מחוץ ליישום</string>
+    <string name="dan_pip_ask_off">PIP חיצוני מושבת</string>
+    <string name="dan_pip_ext_title">PIP חיצוני</string>
+    <string name="dan_pip_ext_full">מלא</string>
+    <string name="dan_pip_ext_control">שליטה</string>
+    <string name="dan_pip_system_card">כרטיס המערכת</string>
+    <string name="dan_pip_system_card_hint">פתחו מכרטיס המערכת</string>
+    <string name="dan_pip_ask_background">PIP חיצוני ברקע</string>
+    <string name="dan_pip_ask_command">שליטה ב-Picture in Picture חיצוני:</string>
+    <string name="dan_pip_ask_store">BACK כפול - גרסת Google Store (דרך נגישות)</string>
+    <string name="dan_pip_ask_volume_note">(מומלץ לטלוויזיה או לממירים שהשלט שלהם לא מוגדר לטלוויזיה)</string>
+    <string name="dan_playlist_save_failure">משהו השתבש בשמירת רשימת ההשמעה</string>
+    <string name="dan_announce_playback">הודעה למערכת על ההשמעה</string>
 </resources>

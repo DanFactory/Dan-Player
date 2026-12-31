@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">Krahhikaitse peatas meedia</string>
     <string name="dan_pip_center_msg_title">PIP-teade Google Launcheris</string>
     <string name="dan_pip_outside_title">PIP väljaspool pleierit</string>
-    <string name="dan_pip_double_back_hint_enable">topeltvajutus tagasi – luba %1$s rubriigis %2$s</string>
-    <string name="dan_pip_enable_hint">luba %1$s rubriigis %2$s</string>
-    <string name="dan_pip_accessibility_fallback">juurdepääsetavus</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Kiire topeltvajutus TAGASI avab PIP-akna menüü ka süsteemi liideses või teises rakenduses</string>
     <string name="direct_network_open">Otsene võrgu avamine</string>
     <string name="direct_network_open_warning">Kui failihaldur avab video kohaliku puhverserveri kaudu, proovib rakendus tuvastada tegeliku võrgukoha (olemasolevatest võrguallikatest) ja esitab selle otse. Katseline.</string>
     <string name="remove_wallpaper">Kustuta taustapilt</string>
@@ -217,4 +212,24 @@
     <string name="dan_color_honey_yellow">Meekollane</string>
     <string name="dan_color_cafe_au_lait_beige">Piimakohvi beež</string>
     <string name="dan_color_cappuccino_brown">Cappuccino pruun</string>
+    <string name="dan_subs_ignore_year">Eira aastat</string>
+    <string name="dan_pip_control_title">Väline PIP-i juhtimine</string>
+    <string name="dan_pip_one_key_hint">Vajuta %1$s</string>
+    <string name="dan_pip_fast_hint">Vajuta kiiresti %1$s</string>
+    <string name="dan_pip_to_background">taust</string>
+    <string name="dan_pip_exit_background_title">Väljaspool pleierit mine taustale</string>
+    <string name="dan_pip_background_bar_title">Taustariba</string>
+    <string name="dan_pip_ask_title">Picture in Picture väljaspool rakendust</string>
+    <string name="dan_pip_ask_off">Väline PIP keelatud</string>
+    <string name="dan_pip_ext_title">Väline PIP</string>
+    <string name="dan_pip_ext_full">Täielik</string>
+    <string name="dan_pip_ext_control">Juhtimine</string>
+    <string name="dan_pip_system_card">Süsteemikaart</string>
+    <string name="dan_pip_system_card_hint">Ava süsteemikaardilt</string>
+    <string name="dan_pip_ask_background">Väline PIP taustal</string>
+    <string name="dan_pip_ask_command">Välise Picture in Picture juhtimine:</string>
+    <string name="dan_pip_ask_store">Topelt-BACK - Google Store\'i versioon (hõlbustuse kaudu)</string>
+    <string name="dan_pip_ask_volume_note">(soovitatav TV-le või boksidele, mille pult pole seadistatud TV jaoks)</string>
+    <string name="dan_playlist_save_failure">Esitusloendi salvestamisel läks midagi valesti</string>
+    <string name="dan_announce_playback">Teata süsteemile taasesitusest</string>
 </resources>

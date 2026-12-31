@@ -210,38 +210,11 @@
                         android:background="@drawable/button_circle_white_selector"
                         android:contentDescription="@string/music_now_playing"
                         android:nextFocusLeft="@id/repeat"
-                        android:nextFocusRight="@id/thumb_width"
+                        android:nextFocusRight="@id/play"
                         android:nextFocusDown="@id/item_selector"
                         android:scaleType="fitCenter"
                         android:padding="9.2dp"
                         app:srcCompat="@drawable/ic_tv_list_now_playing" />
-
-                <!-- Dan (2026-11-24): rezolutia miniaturilor, scrisa pe buton (ex. "240PX"), luata din
-                     Setari la fiecare revenire in ecran. Apasat -> direct ecranul "Rezolutie miniaturi".
-                     Axioma 12: aceeasi inaltime de cutie (40dp) si aceeasi evidentiere ca restul randului
-                     (capsula, fiindca e mai lat); cifrele 17sp (20sp micsorat cu 15%, cerut de Dan), ex. "240p"; grosime
-                     normala, nu bold - linia subtire ca la Amesteca (cerut de Dan). -->
-                <TextView
-                        android:id="@+id/thumb_width"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/dan_pill_white_selector"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:minWidth="40dp"
-                        android:nextFocusLeft="@id/now_playing"
-                        android:nextFocusRight="@id/play"
-                        android:nextFocusDown="@id/item_selector"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="@color/white"
-                        android:textSize="17sp"
-                        android:fontFamily="sans-serif"
-                        android:textStyle="normal"
-                        tools:text="240p" />
 
                 <androidx.appcompat.widget.AppCompatImageButton
                         android:id="@+id/play"
@@ -250,7 +223,7 @@
                         android:layout_marginEnd="8dp"
                         android:background="@drawable/button_circle_white_selector"
                         android:contentDescription="@string/play"
-                        android:nextFocusLeft="@id/thumb_width"
+                        android:nextFocusLeft="@id/now_playing"
                         android:nextFocusDown="@id/item_selector"
                         android:scaleType="fitCenter"
                         android:padding="9.2dp"

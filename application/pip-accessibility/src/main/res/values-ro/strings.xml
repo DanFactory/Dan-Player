@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">apasă dublu back – activează %1$s în %2$s</string>
+    <string name="dan_pip_enable_hint">activează %1$s în %2$s</string>
+    <string name="dan_pip_accessibility_fallback">accesibilitate</string>
+    <string name="dan_pip_accessibility_description">Dublu-BACK rapid deschide meniul ferestrei PIP și atunci când ești în interfața sistemului sau în altă aplicație</string>
+</resources>

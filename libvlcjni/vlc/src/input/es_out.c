@@ -120,6 +120,7 @@ struct es_out_id_t
     size_t       i_dan_gop_bytes;
     int          i_dan_gop_keys;     /* cate cadre-cheie sunt in lista */
     vlc_tick_t   i_dan_hold_until;   /* pista ramane "aleasa" pt. demuxer pana atunci (golul tranzitiei) */
+    bool         b_dan_bg;           /* Dan (2026-12-30): imaginea oprita cu "fundal" din PIP - blocurile se pastreaza pana la revenire */
 };
 
 typedef struct
@@ -652,7 +653,7 @@ static void EsOutChangePosition( es_out_t *out )
         }
         p_es->i_pts_level = VLC_TICK_INVALID;
         DanGopClear( p_es );                    /* Dan (2026-12-12): salt -> blocurile pastrate nu mai sunt valabile */
-        p_es->i_dan_hold_until = 0;
+        p_es->i_dan_hold_until = p_es->b_dan_bg ? INT64_MAX : 0;   /* "fundal": se strang altele, de la noul loc */
     }
 
     for( int i = 0; i < p_sys->i_pgrm; i++ ) {
@@ -1650,6 +1651,7 @@ static es_out_id_t *EsOutAddSlave( es_out_t *out, const es_format_t *fmt, es_out
     es->i_dan_gop_bytes = 0;
     es->i_dan_gop_keys = 0;
     es->i_dan_hold_until = 0;
+    es->b_dan_bg = false;
 
     switch( es->fmt.i_cat )
     {
@@ -1751,6 +1753,8 @@ static es_out_id_t *EsOutAdd( es_out_t *out, const es_format_t *fmt )
  * pentru demuxer (max 4 s), ca sa nu lipseasca blocuri; decodorul nou primeste intai blocurile de la cadrul-cheie
  * de dinaintea momentului redat - cele din trecut marcate preroll (decodate, neafisate). Sunetul nu e atins.
  * Activ DOAR cu variabila "dan-gop-replay" = 1 (aplicatia: PIP View = PIP SDR si "Fara tranzitie" oprit).
+ * Dan (2026-12-30): + "dan-gop-bg" = 1 (TV, butonul "fundal" din meniul PIP): pista oprita ramane citita fara limita de timp,
+ * se pastreaza doar de la cadrul-cheie de dinaintea momentului redat (max 64 MB), iar la revenire imaginea porneste de acolo.
  *****************************************************************************/
 #define DAN_GOP_MAX_BYTES (64 * 1024 * 1024)
 #define DAN_GOP_MAX_KEYS  3
@@ -1761,6 +1765,13 @@ static bool DanGopOn( input_thread_t *p_input )
     vlc_object_t *p_vlc = VLC_OBJECT( p_input->obj.libvlc );
     return var_Type( p_vlc, "dan-gop-replay" ) != 0
         && var_GetInteger( p_vlc, "dan-gop-replay" ) == 1;
+}
+
+static bool DanGopBgOn( input_thread_t *p_input )
+{
+    vlc_object_t *p_vlc = VLC_OBJECT( p_input->obj.libvlc );
+    return var_Type( p_vlc, "dan-gop-bg" ) != 0
+        && var_GetInteger( p_vlc, "dan-gop-bg" ) == 1;
 }
 
 static void DanGopClear( es_out_id_t *es )
@@ -1941,12 +1952,30 @@ static int DanGopIsKey( const es_out_id_t *es, const block_t *p_block )
     }
 }
 
+static bool DanGopSysDate( input_thread_t *, es_out_id_t *, const block_t *, vlc_tick_t * );
+
+/* "fundal": raman blocurile de la cadrul-cheie de dinaintea momentului redat; cele mai vechi nu mai folosesc */
+static void DanGopTrimBg( input_thread_t *p_input, es_out_id_t *es )
+{
+    const vlc_tick_t now = mdate();
+    while( es->i_dan_gop_keys > 1 )
+    {
+        block_t *b = es->p_dan_gop->p_next;
+        while( b && !(b->i_flags & BLOCK_FLAG_TYPE_I) )
+            b = b->p_next;
+        vlc_tick_t d;
+        if( !b || !DanGopSysDate( p_input, es, b, &d ) || d > now )
+            return;
+        DanGopDropFirst( es );
+    }
+}
+
 /* EsOutSend: pastreaza blocul (si in golul tranzitiei, cand nu exista decodor) */
 static void DanGopPush( es_out_t *out, es_out_id_t *es, const block_t *p_block )
 {
     if( es->fmt.i_cat != VIDEO_ES || es->p_master )
         return;
-    if( !DanGopOn( out->p_sys->p_input ) )
+    if( !es->b_dan_bg && !DanGopOn( out->p_sys->p_input ) )
     {
         if( es->p_dan_gop )
             DanGopClear( es );
@@ -1956,7 +1985,9 @@ static void DanGopPush( es_out_t *out, es_out_id_t *es, const block_t *p_block )
     const int i_key = DanGopIsKey( es, p_block );
     if( !es->p_dan_gop && i_key != 1 )
         return;                                   /* incepe doar de la un cadru-cheie */
-    if( i_key == 1 )
+    if( i_key == 1 && es->b_dan_bg )
+        DanGopTrimBg( out->p_sys->p_input, es );
+    else if( i_key == 1 )
         while( es->i_dan_gop_keys >= DAN_GOP_MAX_KEYS )
             DanGopDropFirst( es );
     block_t *d = block_Duplicate( (block_t *)p_block );
@@ -1996,8 +2027,10 @@ static void DanGopReplay( es_out_t *out, es_out_id_t *es )
     input_thread_t *p_input = out->p_sys->p_input;
     const vlc_tick_t now = mdate();
     const vlc_tick_t i_hold = es->i_dan_hold_until;
+    const bool b_bg = es->b_dan_bg;
     es->i_dan_hold_until = 0;
-    if( !es->p_dec || !es->p_dan_gop || es->fmt.i_cat != VIDEO_ES || es->p_master || !DanGopOn( p_input ) )
+    es->b_dan_bg = false;
+    if( !es->p_dec || !es->p_dan_gop || es->fmt.i_cat != VIDEO_ES || es->p_master || ( !b_bg && !DanGopOn( p_input ) ) )
         return;
     if( i_hold == 0 || now > i_hold )
     {   /* nu e o repornire din tranzitie (sau a trecut prea mult) -> blocurile pastrate nu mai sunt valabile */
@@ -2017,6 +2050,11 @@ static void DanGopReplay( es_out_t *out, es_out_id_t *es )
             break;
         p_start = b;
         i_start_date = d;
+    }
+    if( !p_start && b_bg )
+    {   /* toate blocurile pastrate sunt din viitor, dar demuxerul le-a citit deja: se dau de la primul */
+        p_start = es->p_dan_gop;
+        i_start_date = now;
     }
     if( !p_start )
     {
@@ -2250,7 +2288,10 @@ static void EsUnselect( es_out_t *out, es_out_id_t *es, bool b_update )
         EsDeleteCCChannels( out, es );
         EsDestroyDecoder( out, es );
         /* Dan (2026-12-12): DAN GOP - pista video oprita: demuxerul o mai citeste DAN_GOP_HOLD (golul tranzitiei) */
-        if( es->fmt.i_cat == VIDEO_ES && es->p_dan_gop && DanGopOn( p_input ) )
+        es->b_dan_bg = es->fmt.i_cat == VIDEO_ES && DanGopBgOn( p_input );
+        if( es->b_dan_bg )
+            es->i_dan_hold_until = INT64_MAX;   /* Dan (2026-12-30): "fundal" - pana la revenire */
+        else if( es->fmt.i_cat == VIDEO_ES && es->p_dan_gop && DanGopOn( p_input ) )
             es->i_dan_hold_until = mdate() + DAN_GOP_HOLD;
         else
             DanGopClear( es );

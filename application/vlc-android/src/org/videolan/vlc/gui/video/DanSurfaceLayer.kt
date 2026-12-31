@@ -257,6 +257,13 @@ object DanSurfaceLayer : MediaPlayer.ExternalSurfaceProvider {
         org.videolan.tools.Settings.getInstance(org.videolan.resources.AppContextProvider.appContext).getBoolean("dan_pip_layer_always", true)
     } catch (e: Exception) { false }
 
+    /** Dan (2026-12-29): film SDR peste 1080p desenat prin GLES -> stratul gol nu se pune in PIP: imaginea e deja una obisnuita (nu pe
+     *  planul video), iar stratul obliga compunerea pe placa grafica. Intreaba motorul FILMULUI (dupa o setare schimbata in PIP
+     *  motorul programului e altul). */
+    fun danGlesSdrBig(): Boolean = try {
+        (org.videolan.vlc.PlaybackService.instance?.mediaplayer?.libVLC as? org.videolan.libvlc.LibVLC)?.danIsGlesSdrBig() == true
+    } catch (e: Exception) { false }
+
     /** Dan (2026-12-10): filmul are o subtitrare aleasa? Fara subtitrare stratul gol din PIP nu se pune (nu are ce
      *  arata, doar ar trece filmul prin placa grafica = sacadarea de pe Streamer). */
     private fun danHasSubs(): Boolean = try {
@@ -269,13 +276,19 @@ object DanSurfaceLayer : MediaPlayer.ExternalSurfaceProvider {
      * si nu mai pica (15 iesiri). Stratul se pune cat e deschisa Cautarea si se scoate la 2 s dupa iesire (la scoatere
      * poate aparea o clipire scurta). Universal - pe celelalte box-uri stratul doar trece compunerea pe placa grafica.
      */
-    @Volatile private var danProtect = false
+    @Volatile var danProtect = false
+        private set
     private val danProtectHandler = android.os.Handler(android.os.Looper.getMainLooper())
-    private val danProtectOff = Runnable { danProtect = false; onSpuChanged() }
+    private val danProtectOff = Runnable { danProtect = false; danProtectApply() }
     fun danPipProtect(on: Boolean) {
         danProtectHandler.removeCallbacks(danProtectOff)
-        if (on) { if (!danProtect) { danProtect = true; onSpuChanged() } }
+        if (on) { if (!danProtect) { danProtect = true; danProtectApply() } }
         else danProtectHandler.postDelayed(danProtectOff, 2000)
+    }
+    /* Dan (2026-12-29): si la filmul SDR peste 1080p prin GLES deschis direct in PIP (fara foaie in rest) foaia revine cat e deschisa Cautarea */
+    private fun danProtectApply() {
+        onSpuChanged()
+        if (danGlesSdrBig()) org.videolan.vlc.PlaybackService.instance?.danPipLayerRefresh()
     }
 
     /** Dan (2026-12-10): subtitrare aleasa / scoasa in timpul redarii - stratul gol din PIP se pune sau se scoate. */
@@ -419,7 +432,7 @@ object DanSurfaceLayer : MediaPlayer.ExternalSurfaceProvider {
                     // video si orice strat aparut peste PIP (bara de volum) il muta pe placa grafica si inapoi -> luminozitatea sare
                     // (masurat .253 22-23.12). Pret: compunerea pe placa grafica. Debifata = regula Nr.96 (doar cu subtitrare aleasa).
                     .also { t -> danSdrLayer(t, parent, width, height, newAnchor === pipAnchor &&
-                            (danProtect || danLayerAlways() || (danSubsInPip() && danHasSubs()))) }
+                            (danProtect || !danGlesSdrBig() && (danLayerAlways() || (danSubsInPip() && danHasSubs())))) }
                     .apply()
             anchor = newAnchor
             lastWidth = width; lastHeight = height

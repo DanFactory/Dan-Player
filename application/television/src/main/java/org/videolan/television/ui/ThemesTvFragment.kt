@@ -74,6 +74,7 @@ class ThemesTvFragment : Fragment() {
         DanCenterSearch.setup(view)
         val nowPlayingContainer = view.findViewById<View>(R.id.now_playing_container)
         val nowPlayingTitle = view.findViewById<TextView>(R.id.now_playing_title)
+        DanTouchGrid.limitNowPlayingPortrait(nowPlayingTitle)   // Dan (2026-12-29): telefon/tableta, portret
         val nowPlayingVisualizer = view.findViewById<MiniVisualizer>(R.id.now_playing_visualizer)
         nowPlayingVisualizer.setBarColor(DanButtonTheme.accentOrGreen(requireContext()))
 
@@ -250,7 +251,7 @@ class ThemesTvFragment : Fragment() {
 
     /** Dan (2026-12-20): butonul "Default" - tot ce se alege in Teme revine la implicit (ca la o instalare noua). */
     private fun resetThemesToDefault() {
-        DanButtonTheme.resetToDefault(requireContext())
+        DanButtonTheme.applyInstallTheme(requireContext())
         refreshShapeButtonColors(requireView())
         DanButtonTheme.applyScreenBackground(requireContext(), view)
         lastThemeSignature = DanButtonTheme.themeSignature(requireContext())

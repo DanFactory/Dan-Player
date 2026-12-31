@@ -761,11 +761,6 @@
     <string name="dan_block_protection_msg">ਕਰੈਸ਼ ਸੁਰੱਖਿਆ ਨੇ ਮੀਡੀਆ ਰੋਕ ਦਿੱਤਾ</string>
     <string name="dan_pip_center_msg_title">Google Launcher ਵਿੱਚ PIP ਸੁਨੇਹਾ</string>
     <string name="dan_pip_outside_title">ਪਲੇਅਰ ਤੋਂ ਬਾਹਰ PIP</string>
-    <string name="dan_pip_double_back_hint_enable">ਦੋ ਵਾਰ back ਦਬਾਓ – %2$s ਵਿੱਚ %1$s ਚਾਲੂ ਕਰੋ</string>
-    <string name="dan_pip_enable_hint">%2$s ਵਿੱਚ %1$s ਚਾਲੂ ਕਰੋ</string>
-    <string name="dan_pip_accessibility_fallback">ਪਹੁੰਚਯੋਗਤਾ</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">ਸਿਸਟਮ ਇੰਟਰਫੇਸ ਜਾਂ ਕਿਸੇ ਹੋਰ ਐਪ ਵਿੱਚ ਹੋਣ ਦੇ ਬਾਵਜੂਦ, ਤੇਜ਼ੀ ਨਾਲ ਦੋ ਵਾਰ BACK ਦਬਾਉਣ ਨਾਲ PIP ਵਿੰਡੋ ਦਾ ਮੀਨੂ ਖੁੱਲ੍ਹਦਾ ਹੈ</string>
     <string name="persistent_incognito_mode">ਲਗਾਤਾਰ ਇਨਕੋਗਨੀਟੋ ਮੋਡ</string>
     <string name="persistent_incognito_mode_summary">ਐਪ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਹੋਣ ਤੇ ਵੀ ਇਨਕੋਗਨੀਟੋ ਮੋਡ ਚਾਲੂ ਰੱਖੋ</string>
     <string name="display_in_list">ਸੂਚੀ ਵਿੱਚ ਦਿਖਾਓ</string>
@@ -1391,4 +1386,24 @@
     <string name="dan_color_honey_yellow">ਸ਼ਹਿਦ ਪੀਲਾ</string>
     <string name="dan_color_cafe_au_lait_beige">ਦੁੱਧ ਵਾਲੀ ਕੌਫੀ ਬੇਜ</string>
     <string name="dan_color_cappuccino_brown">ਕੈਪੂਚੀਨੋ ਭੂਰਾ</string>
+    <string name="dan_subs_ignore_year">ਸਾਲ ਨੂੰ ਅਣਡਿੱਠ ਕਰੋ</string>
+    <string name="dan_pip_control_title">ਬਾਹਰੀ PIP ਕੰਟਰੋਲ</string>
+    <string name="dan_pip_one_key_hint">%1$s ਦਬਾਓ</string>
+    <string name="dan_pip_fast_hint">%1$s ਤੇਜ਼ੀ ਨਾਲ ਦਬਾਓ</string>
+    <string name="dan_pip_to_background">ਬੈਕਗ੍ਰਾਊਂਡ</string>
+    <string name="dan_pip_exit_background_title">ਪਲੇਅਰ ਤੋਂ ਬਾਹਰ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਜਾਓ</string>
+    <string name="dan_pip_background_bar_title">ਬੈਕਗ੍ਰਾਊਂਡ ਬਾਰ</string>
+    <string name="dan_pip_ask_title">ਐਪ ਤੋਂ ਬਾਹਰ Picture in Picture</string>
+    <string name="dan_pip_ask_off">ਬਾਹਰੀ PIP ਬੰਦ</string>
+    <string name="dan_pip_ext_title">ਬਾਹਰੀ PIP</string>
+    <string name="dan_pip_ext_full">ਪੂਰਾ</string>
+    <string name="dan_pip_ext_control">ਕੰਟਰੋਲ</string>
+    <string name="dan_pip_system_card">ਸਿਸਟਮ ਕਾਰਡ</string>
+    <string name="dan_pip_system_card_hint">ਸਿਸਟਮ ਕਾਰਡ ਤੋਂ ਖੋਲ੍ਹੋ</string>
+    <string name="dan_pip_ask_background">ਬਾਹਰੀ PIP ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ</string>
+    <string name="dan_pip_ask_command">ਬਾਹਰੀ Picture in Picture ਕੰਟਰੋਲ ਕਰੋ:</string>
+    <string name="dan_pip_ask_store">ਦੋ ਵਾਰ BACK - Google Store ਵਰਜਨ (ਪਹੁੰਚਯੋਗਤਾ ਰਾਹੀਂ)</string>
+    <string name="dan_pip_ask_volume_note">(TV ਜਾਂ ਉਹਨਾਂ ਬਾਕਸਾਂ ਲਈ ਸਿਫ਼ਾਰਸ਼ੀ ਜਿਨ੍ਹਾਂ ਦਾ ਰਿਮੋਟ TV ਲਈ ਸੈੱਟ ਨਹੀਂ ਹੈ)</string>
+    <string name="dan_playlist_save_failure">ਪਲੇਲਿਸਟ ਸੰਭਾਲਦੇ ਸਮੇਂ ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ</string>
+    <string name="dan_announce_playback">ਸਿਸਟਮ ਨੂੰ ਪਲੇਬੈਕ ਬਾਰੇ ਦੱਸੋ</string>
 </resources>

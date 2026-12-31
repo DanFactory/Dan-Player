@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">dobbelttrykk på Tilbake – slå på %1$s i %2$s</string>
+    <string name="dan_pip_enable_hint">slå på %1$s i %2$s</string>
+    <string name="dan_pip_accessibility_fallback">tilgjenge</string>
+    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
+    <string name="dan_pip_accessibility_description">Rask dobbel Tilbake opnar PIP-vindaugemenyen, også når du er i systemgrensesnittet eller i ein annan app</string>
+</resources>

@@ -1,4 +1,4 @@
-# Ce este Dan Player V1 și ce aduce în plus
+# Ce este Dan Player V1.60 și ce aduce în plus
 
 *[English](DESCRIPTION.md)* · [README](README.ro.md) · [Lista completă](FUNCTII.md)
 

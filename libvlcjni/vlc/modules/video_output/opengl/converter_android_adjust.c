@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * converter_android_adjust.c: OpenGL Android opaque converter (image adjust)
  *****************************************************************************
  * Copyright (C) 2016 VLC authors and VideoLAN
@@ -67,6 +79,8 @@
 struct priv
 {
     bool b_over_1080p;   /* Dan (2026-12-27): film peste 1080p - functiile de imagine nu se aplica */
+    bool b_dan_sdr_big;  /* Dan (2026-12-29): film dovedit SDR peste 1080p, numarat in "dan-gles-sdr-big" */
+    bool b_dan_light;    /* Dan (2026-12-29): bifa "Incarcare usoara GLES" */
     AWindowHandler *awh;
     const float *transform_mtx;
     bool stex_attached;
@@ -265,6 +279,7 @@ static int
 tc_anop_fetch_locations(opengl_tex_converter_t *tc, GLuint program)
 {
     struct priv *priv = tc->priv;
+    priv->cache_valid = false;   /* Dan (2026-12-29): alt program -> toate valorile se trimit din nou */
     priv->uloc.uSTMatrix   = tc->vt->GetUniformLocation(program, "uSTMatrix");
     priv->uloc.uBrightness = tc->vt->GetUniformLocation(program, "uBrightness");
     priv->uloc.uContrast   = tc->vt->GetUniformLocation(program, "uContrast");
@@ -575,6 +590,32 @@ tc_anop_prepare_shader(const opengl_tex_converter_t *tc,
     }
 }
 
+/* Dan (2026-12-29): "Incarcare usoara GLES" - se poate desena filmul cu programul simplu (o citire pe punct in loc de 9)? Doar film
+ * DOVEDIT SDR peste 1080p, cu claritatea pe 0 (cele 8 citiri in plus sunt ale ei) si fara conversie; reglajele de imagine raman.
+ * HDR-ul din PIP nu trece pe aici: Open GL PIP are deja o singura citire. Intra pe el numai in PIP; odata intrat, ramane
+ * cat se poate (fara schimbare de program la trecerea pe ecran intreg). */
+static bool
+dan_simple_ok(const opengl_tex_converter_t *tc, bool b_pip)
+{
+    const struct priv *priv = tc->priv;
+    if (!priv->b_dan_sdr_big || !priv->b_dan_light || (!b_pip && !tc->b_dan_simple))
+        return false;
+    if (var_InheritFloat(priv->obj, "dan-tonemap-force") >= 0.5f || var_InheritFloat(priv->obj, "dan-probe") > 0.5f)
+        return false;
+    if (var_InheritFloat(priv->obj, "dan-tonemap") >= 0.5f)
+    {
+        /* conversia permisa: programul intreg o porneste si daca decodorul / fluxul spune HDR in timpul redarii */
+        const int i_mc = var_InheritInteger(priv->obj, "dan-mc-transfer"), i_bs = var_InheritInteger(priv->obj, "dan-bs-transfer");
+        if (i_mc == 6 || i_mc == 8 || i_bs == 6 || i_bs == 8)
+            return false;
+    }
+    return priv->b_over_1080p
+        || (fabsf(var_InheritFloat(priv->obj, "dan-hw-sharpen-sigma")) <= 0.0001f
+         && fabsf(var_InheritFloat(priv->obj, "dan-hw-sharpen-ls")) <= 0.0001f);
+}
+
+static GLuint DanShader(opengl_tex_converter_t *tc, bool b_simple);
+
 static void
 Close(vlc_object_t *obj)
 {
@@ -583,6 +624,8 @@ Close(vlc_object_t *obj)
 
     if (priv->stex_attached)
         SurfaceTexture_detachFromGLContext(priv->awh);
+    if (priv->b_dan_sdr_big)
+        var_DecInteger(tc->obj.libvlc, "dan-gles-sdr-big");
 
     free(priv);
 }
@@ -623,7 +666,7 @@ Open(vlc_object_t *obj)
         const int i_dan_pvw = dan_var_get_int(p_dan_lib, "dan-pip-view-win", 0);
         /* G2: fereastra PIP OpenGL (2) - modulul DOAR la film DOVEDIT SDR (sursele container / flux / cadru-cheie VP9);
          * nedovedit = PIP-ul OpenGL cu formula lui, ca inainte */
-        const bool b_dan_proven_sdr = !b_dan_hdr && dan_var_get_int(p_dan_lib, DAN_SRC_SDR_VAR, 0) == 1;
+        const bool b_dan_proven_sdr = !b_dan_hdr && dan_film_is_sdr(p_dan_lib);
         if ((i_dan_pvw == 2 && !b_dan_proven_sdr) || (i_dan_pvw != 0 && b_dan_hdr))
         {
             msg_Dbg(tc, "dan pip view: film HDR / nedovedit SDR - modulul de imagine nu se aplica in PIP");
@@ -646,7 +689,7 @@ Open(vlc_object_t *obj)
                         || (tc->fmt.transfer == TRANSFER_FUNC_UNDEF
                             && tc->fmt.primaries == COLOR_PRIMARIES_BT2020)
                         || (i_hdr_kind >= 0 && dan_hdr_kind_wide(i_hdr_kind));
-        if (!b_hdr && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1)
+        if (!b_hdr && dan_film_is_sdr(p_lib))
         {
             msg_Dbg(tc->gl, "dan_adjust: film sigur SDR -> gles2 simplu, fara modulul de imagine");
             return VLC_EGENERIC;
@@ -704,6 +747,8 @@ Open(vlc_object_t *obj)
     tc->pf_update         = tc_anop_update;
     tc->pf_fetch_locations = tc_anop_fetch_locations;
     tc->pf_prepare_shader = tc_anop_prepare_shader;
+    tc->pf_dan_simple_ok  = dan_simple_ok;
+    tc->pf_dan_shader     = DanShader;
 
     tc->tex_count = 1;
     tc->texs[0] = (struct opengl_tex_cfg) { { 1, 1 }, { 1, 1 }, 0, 0, 0 };
@@ -741,6 +786,42 @@ Open(vlc_object_t *obj)
             break;
     }
 
+    /* Dan (2026-12-29): deschis direct in PIP ("dan-709-pip" = fereastra PIP deschisa, ca in opengl/display.c) -> de la primul cadru pe
+     * programul simplu, daca se poate; cel intreg nici nu se construieste. */
+    {
+        vlc_object_t *p_lib = VLC_OBJECT(tc->obj.libvlc);
+        const int i_kind = dan_var_get_int(p_lib, DAN_HDR_KIND_VAR, -1);
+        priv->b_dan_sdr_big = priv->tonemap_mode == 0 && !(i_kind >= 0 && dan_hdr_kind_wide(i_kind))
+            && dan_film_is_sdr(p_lib)
+            && (uint64_t) tc->fmt.i_visible_width * tc->fmt.i_visible_height > (uint64_t) 1920 * 1080 * 102 / 100;
+        priv->b_dan_light = var_InheritBool(tc, "dan-gles-light");
+        tc->b_dan_simple = false;
+        tc->b_dan_simple = dan_simple_ok(tc, dan_var_get_int(p_lib, "dan-709-pip", 0) == 1);
+        tc->fshader = DanShader(tc, tc->b_dan_simple);
+        if (tc->fshader == 0)
+        {
+            free(priv);
+            tc->priv = NULL;
+            tc->pf_dan_simple_ok = NULL;    /* alt convertor il preia */
+            tc->pf_dan_shader = NULL;
+            return VLC_EGENERIC;
+        }
+        if (priv->b_dan_sdr_big)   /* aplicatia nu mai pune stratul gol din PIP peste un astfel de film */
+        {
+            if (var_Type(p_lib, "dan-gles-sdr-big") == 0)
+                var_Create(p_lib, "dan-gles-sdr-big", VLC_VAR_INTEGER);
+            var_IncInteger(p_lib, "dan-gles-sdr-big");
+        }
+        msg_Dbg(tc->gl, "dan imagine: film %ux%u deschis pe programul %s", tc->fmt.i_visible_width, tc->fmt.i_visible_height,
+                tc->b_dan_simple ? "simplu" : "intreg");
+    }
+    return VLC_SUCCESS;
+}
+
+static GLuint
+DanShader(opengl_tex_converter_t *tc, bool b_simple)
+{
+    /* b_simple (Dan 2026-12-29): fara sonda, claritate (8 citiri) si conversie HDR; reglajele de imagine raman */
     /* Shader = passthrough SurfaceTexture (uSTMatrix) + sharpen + tone-map HDR->SDR +
      * reglaje de imagine in RGB. La valorile implicite (sharpen=0, tonemap=0,
      * brightness=1, contrast=1, saturation=1, gamma=1, uHueMatrix=identitate)
@@ -749,6 +830,7 @@ Open(vlc_object_t *obj)
     static const char *template =
         "#version %u\n"
         "#extension GL_OES_EGL_image_external : require\n"
+        "%s" /* DAN_SIMPLE */
         "%s" /* precision */
         "varying vec2 TexCoord0;"
         "uniform samplerExternalOES sTexture;"
@@ -808,6 +890,7 @@ Open(vlc_object_t *obj)
         /* SONDĂ: scurtcircuitează pipeline-ul normal.
          *  1 = posterizare 8 benzi/canal   2 = hartă false-colour pe max(r,g,b)
          *  3 = test PQ EOTF   4 = test HLG   5 = split: stânga raw / dreapta test PQ */
+        "\n#ifndef DAN_SIMPLE\n"
         "  if (uProbe > 0.5) {"
         "    float m = max(max(col.r, col.g), col.b);"
         "    if (uProbe < 1.5) col = fract(col * 8.0);"
@@ -884,6 +967,7 @@ Open(vlc_object_t *obj)
         /* Grading (brightness/contrast/saturation/hue/gamma). Pe HDR neconvertit (uHdrProtect)
          * blocul e sarit complet -> HDR nu e alterat. uGradingActive==0 (toate reglajele neutre,
          * mod "doar sharpen") -> sarit -> scapam de 3x pow()/pixel. Altfel se aplica. */
+        "\n#endif\n"
         "  if (uHdrProtect < 0.5 && uGradingActive > 0.5) {"
         "    col = col * uBrightness;"
         "    col = (col - 0.5) * uContrast + 0.5;"
@@ -915,6 +999,7 @@ Open(vlc_object_t *obj)
          * uSdrdKneeOn==0 (implicit) -> blocul nici nu ruleaza, "col" ramane EXACT ca fara knee -
          * identitate structurala, nu aproximativa. Coeficientii Hermite (uSdrdKnee/InvD/A/B) sunt
          * NESCHIMBATI fata de runda 2 - aceeasi curba, aplicata acum pe Y in loc de max(R,G,B). */
+        "\n#ifndef DAN_SIMPLE\n"
         "  if (uTonemapMode > 0.5) {"
         "    col *= uSdrdBoost;"
         "    if (uSdrdKneeOn > 0.5) {"
@@ -945,19 +1030,19 @@ Open(vlc_object_t *obj)
         "      col += vec3(dith2);"
         "    }"
         "  }"
+        "\n#endif\n"
         "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), pix.a);"
         "}";
 
     char *code;
-    if (asprintf(&code, template, tc->glsl_version, tc->glsl_precision_header) < 0)
+    if (asprintf(&code, template, tc->glsl_version, b_simple ? "#define DAN_SIMPLE\n" : "", tc->glsl_precision_header) < 0)
         return 0;
     GLuint fragment_shader = tc->vt->CreateShader(GL_FRAGMENT_SHADER);
     tc->vt->ShaderSource(fragment_shader, 1, (const char **) &code, NULL);
     tc->vt->CompileShader(fragment_shader);
-    tc->fshader = fragment_shader;
     free(code);
 
-    return VLC_SUCCESS;
+    return fragment_shader;
 }
 
 vlc_module_begin ()

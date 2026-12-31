@@ -664,11 +664,6 @@
     <string name="dan_block_protection_msg">La proteición contra fallos paró’l mediu</string>
     <string name="dan_pip_center_msg_title">Mensaxe PIP en Google Launcher</string>
     <string name="dan_pip_outside_title">PIP fuera del reproductor</string>
-    <string name="dan_pip_double_back_hint_enable">calca Atrás dos vegaes – activa %1$s en %2$s</string>
-    <string name="dan_pip_enable_hint">activa %1$s en %2$s</string>
-    <string name="dan_pip_accessibility_fallback">accesibilidá</string>
-    <string name="dan_pip_accessibility_label">PIP de Dan player</string>
-    <string name="dan_pip_accessibility_description">Dos pulsaciones rápides de Atrás abren el menú de la ventana PIP mesmo cuando tas na interfaz del sistema o n\'otra aplicación</string>
     <string name="persistent_incognito_mode">Mou incógnito persistente</string>
     <string name="persistent_incognito_mode_summary">Caltién el mou incógnito activáu mesmo si la aplicación se reanicia</string>
     <string name="dump_db_succes">Base de datos volcada na raíz del almacenamientu internu</string>
@@ -1256,4 +1251,24 @@
     <string name="dan_color_honey_yellow">Mariellu miel</string>
     <string name="dan_color_cafe_au_lait_beige">Beis café con lleche</string>
     <string name="dan_color_cappuccino_brown">Marrón capuchino</string>
+    <string name="dan_subs_ignore_year">Inorar l\'añu</string>
+    <string name="dan_pip_control_title">Control PIP esternu</string>
+    <string name="dan_pip_one_key_hint">Calca %1$s</string>
+    <string name="dan_pip_fast_hint">Calca rápido %1$s</string>
+    <string name="dan_pip_to_background">segundu planu</string>
+    <string name="dan_pip_exit_background_title">Salir al fondu fuera del reproductor</string>
+    <string name="dan_pip_background_bar_title">Barra de fondu</string>
+    <string name="dan_pip_ask_title">Picture in Picture fuera de l\'aplicación</string>
+    <string name="dan_pip_ask_off">PIP esternu desactiváu</string>
+    <string name="dan_pip_ext_title">PIP esternu</string>
+    <string name="dan_pip_ext_full">Completu</string>
+    <string name="dan_pip_ext_control">Control</string>
+    <string name="dan_pip_system_card">Tarxeta del sistema</string>
+    <string name="dan_pip_system_card_hint">Abri dende la tarxeta del sistema</string>
+    <string name="dan_pip_ask_background">PIP esternu en segundu planu</string>
+    <string name="dan_pip_ask_command">Controla\'l Picture in Picture esternu:</string>
+    <string name="dan_pip_ask_store">BACK doble - versión de Google Store (pente l\'accesibilidá)</string>
+    <string name="dan_pip_ask_volume_note">(recomendao pa TV o caxes col mandu ensin configurar pa la TV)</string>
+    <string name="dan_playlist_save_failure">Daqué falló al guardar la llista de reproducción</string>
+    <string name="dan_announce_playback">Anunciar la reproducción al sistema</string>
 </resources>

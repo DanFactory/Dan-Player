@@ -158,6 +158,7 @@ class PreferencesAdvanced : BasePreferenceFragment(), SharedPreferences.OnShared
                 dialog.show((activity as FragmentActivity).supportFragmentManager, RenameDialog::class.simpleName)
                 dialog.setListener {
                     Medialibrary.getInstance().clearHistory(Medialibrary.HISTORY_TYPE_GLOBAL)
+                    org.videolan.tools.AppScope.launch { org.videolan.vlc.util.DanSubtitleCleanup.historyCleared() }   // Dan (2026-12-28)
                     Settings.getInstance(activity).edit()
                             .remove(KEY_AUDIO_LAST_PLAYLIST)
                             .remove(KEY_MEDIA_LAST_PLAYLIST)

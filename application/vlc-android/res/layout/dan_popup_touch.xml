@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-29): DOAR telefon/tableta (DanTouchPipButtons) - adaugate in fereastra PIP doar acolo -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+            android:id="@+id/popup_touch_previous"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="8.5dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/dan_popup_touch_circle"
+            android:src="@drawable/dan_popup_menu_previous"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/video_play_pause"
+            app:layout_constraintEnd_toStartOf="@+id/video_play_pause"
+            app:layout_constraintTop_toTopOf="@+id/video_play_pause" />
+
+    <ImageView
+            android:id="@+id/popup_touch_next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="8.5dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/dan_popup_touch_circle"
+            android:src="@drawable/dan_popup_menu_next"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/video_play_pause"
+            app:layout_constraintStart_toEndOf="@+id/video_play_pause"
+            app:layout_constraintTop_toTopOf="@+id/video_play_pause" />
+
+    <ImageView
+            android:id="@+id/popup_touch_minimize"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/dan_popup_minimize"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@+id/popup_expand"
+            app:layout_constraintTop_toTopOf="parent" />
+</merge>

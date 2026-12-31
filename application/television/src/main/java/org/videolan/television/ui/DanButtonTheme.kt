@@ -187,6 +187,15 @@ object DanButtonTheme {
         e.apply()
     }
 
+    /** Dan (2026-12-29): "Implicit" (pop-up-ul Teme si Personalizat) = tema de la instalare, Karma: ca resetToDefault, dar cu rama
+     *  bicolora si FARA culoarea playlistului ("Culoare meniuri"), care ramane cea aleasa. Wallpaper-ul nu se atinge. */
+    fun applyInstallTheme(context: Context) {
+        val e = Settings.getInstance(context).edit()
+        THEME_KEYS.filter { it != org.videolan.tools.KEY_DAN_MENU_COLOR }.forEach { e.remove(it) }
+        e.putString(org.videolan.tools.KEY_DAN_FRAME_SHAPE, org.videolan.tools.DAN_SHAPE_BICOLOR)
+        e.apply()
+    }
+
     /** Dan (2026-12-20): buton cu text (ex. "Inchide" la iesirea din program) in culoarea si setarile temei, ca butoanele
      *  din Home: dreptunghi cu colturi rotunjite 8dp (si la formele disc - un buton cu text nu poate fi cerc); plin / contur
      *  dupa forma temei; Gradient 1 / Transparent dupa Teme -> Gradient (Alb fara, ca la butoane); textul ca simbolul butonului. */

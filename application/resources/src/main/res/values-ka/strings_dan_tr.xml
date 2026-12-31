@@ -59,11 +59,6 @@
     <string name="dan_block_protection_msg">ავარიული გათიშვისგან დაცვამ მედია შეაჩერა</string>
     <string name="dan_pip_center_msg_title">PIP შეტყობინება Google Launcher-ში</string>
     <string name="dan_pip_outside_title">PIP დამკვრელის გარეთ</string>
-    <string name="dan_pip_double_back_hint_enable">ორჯერ დააჭირეთ უკან – ჩართეთ %1$s %2$s-ში</string>
-    <string name="dan_pip_enable_hint">ჩართეთ %1$s %2$s-ში</string>
-    <string name="dan_pip_accessibility_fallback">მისაწვდომობა</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">უკან ორჯერ სწრაფად დაჭერა ხსნის PIP ფანჯრის მენიუს, მაშინაც კი, როცა სისტემის ინტერფეისში ან სხვა აპში ხართ</string>
     <string name="direct_network_open">პირდაპირ ქსელიდან გახსნა</string>
     <string name="direct_network_open_warning">როცა ფაილების მმართველი ვიდეოს ლოკალური პროქსის საშუალებით ხსნის, ცდილობს ამოიცნოს ქსელში რეალური მდებარეობა (არსებული ქსელური წყაროებიდან) და პირდაპირ დაუკრას. ექსპერიმენტული.</string>
     <string name="ra_output">აუდიოს გამოტანა</string>
@@ -228,4 +223,24 @@
     <string name="dan_color_honey_yellow">თაფლისფერი ყვითელი</string>
     <string name="dan_color_cafe_au_lait_beige">რძიანი ყავისფერი ბეჟი</string>
     <string name="dan_color_cappuccino_brown">კაპუჩინოსფერი ყავისფერი</string>
+    <string name="dan_subs_ignore_year">წლის უგულებელყოფა</string>
+    <string name="dan_pip_control_title">PIP-ის გარე მართვა</string>
+    <string name="dan_pip_one_key_hint">დააჭირეთ %1$s-ს</string>
+    <string name="dan_pip_fast_hint">სწრაფად დააჭირეთ %1$s-ს</string>
+    <string name="dan_pip_to_background">ფონი</string>
+    <string name="dan_pip_exit_background_title">დამკვრელის გარეთ ფონურ რეჟიმში გასვლა</string>
+    <string name="dan_pip_background_bar_title">ფონური ზოლი</string>
+    <string name="dan_pip_ask_title">Picture in Picture აპის გარეთ</string>
+    <string name="dan_pip_ask_off">გარე PIP გამორთულია</string>
+    <string name="dan_pip_ext_title">გარე PIP</string>
+    <string name="dan_pip_ext_full">სრული</string>
+    <string name="dan_pip_ext_control">მართვა</string>
+    <string name="dan_pip_system_card">სისტემური ბარათი</string>
+    <string name="dan_pip_system_card_hint">გახსენით სისტემური ბარათიდან</string>
+    <string name="dan_pip_ask_background">გარე PIP ფონურ რეჟიმში</string>
+    <string name="dan_pip_ask_command">გარე Picture in Picture-ის მართვა:</string>
+    <string name="dan_pip_ask_store">ორმაგი BACK - Google Store-ის ვერსია (სპეციალური შესაძლებლობებით)</string>
+    <string name="dan_pip_ask_volume_note">(რეკომენდებულია ტელევიზორისთვის ან ბოქსებისთვის, რომელთა პულტი ტელევიზორზე არ არის გამართული)</string>
+    <string name="dan_playlist_save_failure">დასაკრავი სიის შენახვისას შეცდომა მოხდა</string>
+    <string name="dan_announce_playback">სისტემისთვის დაკვრის შეტყობინება</string>
 </resources>

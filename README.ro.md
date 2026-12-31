@@ -1,6 +1,6 @@
 # Dan Player
 
-## ⬇️ [Descarcă Dan Player V1 (APK)](https://github.com/DanFactory/Dan-Player/releases/download/V1/Dan-Player-V1.apk)
+## ⬇️ [Descarcă Dan Player V1.60 (APK)](https://github.com/DanFactory/Dan-Player/releases/download/V1.60/Dan-Player-V1.60.apk)
 
 Pentru Android TV și TV box-uri, Android 11 sau mai nou.
 
@@ -9,7 +9,7 @@ Bazat pe [VLC pentru Android](https://code.videolan.org/videolan/vlc-android) 3.
 
 *[English](README.md)* · [Ce aduce în plus](DESCRIERE.md) · [Termeni](TERMENI.md)
 
-> Versiunea **V1**, pentru Android TV. Dan Player e un proiect independent. Nu e făcut, aprobat sau întreținut de VideoLAN.
+> Versiunea **V1.60**, pentru Android TV. Dan Player e un proiect independent. Nu e făcut, aprobat sau întreținut de VideoLAN.
 
 ## Pe scurt
 
@@ -71,6 +71,8 @@ sh wsl_compile.sh arm64
 # 2. aplicația
 ./gradlew :application:app:assembleDebug
 ```
+
+Serviciul de accesibilitate pentru meniul PIP e un modul opțional, implicit oprit, care nu intră în pachet. Cum se reactivează: [application/pip-accessibility/README.md](application/pip-accessibility/README.md).
 
 Prima compilare nativă descarcă și surse de la terți. O copie a lor e atașată la fiecare versiune publicată.
 

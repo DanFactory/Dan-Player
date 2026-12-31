@@ -266,11 +266,6 @@
     <string name="dan_block_protection_msg">محافظت در برابر خرابی، پخش رسانه را متوقف کرد</string>
     <string name="dan_pip_center_msg_title">پیام PIP در Google Launcher</string>
     <string name="dan_pip_outside_title">PIP بیرون از پخش‌کننده</string>
-    <string name="dan_pip_double_back_hint_enable">دو بار فشار دادن بازگشت – فعال‌سازی %1$s در %2$s</string>
-    <string name="dan_pip_enable_hint">فعال‌سازی %1$s در %2$s</string>
-    <string name="dan_pip_accessibility_fallback">دسترس‌پذیری</string>
-    <string name="dan_pip_accessibility_label">PIP در Dan player</string>
-    <string name="dan_pip_accessibility_description">با دو بار فشار دادن سریع بازگشت، منوی پنجرهٔ PIP حتی وقتی در رابط سیستم یا برنامهٔ دیگری هستید باز می‌شود</string>
     <string name="persistent_incognito_mode">حالت ناشناس پایدار</string>
     <string name="persistent_incognito_mode_summary">حالت ناشناس را حتی پس از راه‌اندازی مجدد برنامه فعال نگه دار</string>
     <string name="dump_db_succes">پایگاه داده در ریشهٔ حافظهٔ داخلی ذخیره شد</string>
@@ -703,4 +698,24 @@
     <string name="dan_color_honey_yellow">زرد عسلی</string>
     <string name="dan_color_cafe_au_lait_beige">بژ شیرقهوه</string>
     <string name="dan_color_cappuccino_brown">قهوه‌ای کاپوچینو</string>
+    <string name="dan_subs_ignore_year">نادیده گرفتن سال</string>
+    <string name="dan_pip_control_title">کنترل خارجی PIP</string>
+    <string name="dan_pip_one_key_hint">%1$s را فشار دهید</string>
+    <string name="dan_pip_fast_hint">%1$s را سریع فشار دهید</string>
+    <string name="dan_pip_to_background">پس‌زمینه</string>
+    <string name="dan_pip_exit_background_title">خروج به پس‌زمینه بیرون از پخش‌کننده</string>
+    <string name="dan_pip_background_bar_title">نوار پس‌زمینه</string>
+    <string name="dan_pip_ask_title">Picture in Picture بیرون از برنامه</string>
+    <string name="dan_pip_ask_off">PIP خارجی غیرفعال</string>
+    <string name="dan_pip_ext_title">PIP خارجی</string>
+    <string name="dan_pip_ext_full">کامل</string>
+    <string name="dan_pip_ext_control">کنترل</string>
+    <string name="dan_pip_system_card">کارت سیستم</string>
+    <string name="dan_pip_system_card_hint">از کارت سیستم باز کنید</string>
+    <string name="dan_pip_ask_background">PIP خارجی در پس‌زمینه</string>
+    <string name="dan_pip_ask_command">کنترل Picture in Picture خارجی:</string>
+    <string name="dan_pip_ask_store">دو بار BACK - نسخهٔ Google Store (از طریق دسترس‌پذیری)</string>
+    <string name="dan_pip_ask_volume_note">(توصیه‌شده برای تلویزیون یا دستگاه‌هایی که کنترلشان برای تلویزیون تنظیم نشده است)</string>
+    <string name="dan_playlist_save_failure">هنگام ذخیرهٔ فهرست پخش مشکلی پیش آمد</string>
+    <string name="dan_announce_playback">اعلام پخش به سیستم</string>
 </resources>

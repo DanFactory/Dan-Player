@@ -18,8 +18,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.map
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -33,6 +36,7 @@ import org.videolan.resources.opensubtitles.OpenSubtitleRepository
 import org.videolan.resources.util.NoConnectivityException
 import org.videolan.tools.CoroutineContextProvider
 import org.videolan.tools.FileUtils
+import org.videolan.tools.KEY_DAN_SUBS_IGNORE_YEAR
 import org.videolan.tools.Settings
 import org.videolan.tools.getContextWithLocale
 import org.videolan.tools.putSingle
@@ -41,6 +45,7 @@ import org.videolan.vlc.R
 import org.videolan.vlc.gui.dialogs.State
 import org.videolan.vlc.gui.dialogs.SubtitleItem
 import org.videolan.vlc.repository.ExternalSubRepository
+import org.videolan.vlc.util.DanSubtitleQuery
 import org.videolan.vlc.util.TextUtils
 import java.io.File
 import java.util.Locale
@@ -59,6 +64,15 @@ class SubtitlesModel(context: Context, private val mediaUri: Uri, private val na
     val observableLimit = ObservableField<OpenSubtitlesLimit>()
     private var previousSearchLanguage: List<String>? = null
     val manualSearchEnabled = ObservableBoolean(false)
+    /** Dan (2026-12-28): bifa "Ignora anul" (implicit pornita) - vezi [DanSubtitleQuery] */
+    var ignoreYear: Boolean
+        get() = Settings.getInstance(getContext()).getBoolean(KEY_DAN_SUBS_IGNORE_YEAR, true)
+        set(value) {
+            if (value == ignoreYear) return
+            Settings.getInstance(getContext()).putSingle(KEY_DAN_SUBS_IGNORE_YEAR, value)
+            // se reia ultima cautare: a fisierului sau cea scrisa de utilizator
+            search(observableSearchName.get().isNullOrBlank())
+        }
 
     val isApiLoading: MediatorLiveData<Boolean> = MediatorLiveData()
     val observableMessage = ObservableField<String>()
@@ -195,6 +209,29 @@ class SubtitlesModel(context: Context, private val mediaUri: Uri, private val na
         return OpenSubtitleRepository.getInstance().queryWithName(name, episode, season, languageIds, hearingImpaired)
     }
 
+    /**
+     * Dan (2026-12-28): cautare dupa numele fisierului. Cu "Ignora anul" pornita se cauta fara an si, in acelasi
+     * timp, cu an; fara an in nume (sau cu bifa oprita) - exact ca inainte, cu numele intreg.
+     */
+    private suspend fun getSubtitleByFileName(name: String, episode: Int?, season: Int?, languageIds: List<String>?, hearingImpaired: Boolean): List<Data> {
+        val parsed = (if (ignoreYear) DanSubtitleQuery.parse(name) else null)
+                ?: return getSubtitleByName(name, episode, season, languageIds, hearingImpaired).data
+        return coroutineScope {
+            val withYear = async {
+                try {
+                    OpenSubtitleRepository.getInstance().queryWithName("${parsed.title} ${parsed.year}", episode, season, languageIds, hearingImpaired).data
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("SubtitlesModel", "search with year failed: ${e.message}")
+                    listOf()
+                }
+            }
+            val withoutYear = getSubtitleByName(parsed.title, episode, season, languageIds, hearingImpaired).data
+            DanSubtitleQuery.merge(parsed, withoutYear, withYear.await())
+        }
+    }
+
     private suspend fun getSubtitleByHash(movieHash: String?, languageIds: List<String>?, hearingImpaired: Boolean): OpenSubV1 {
         if (BuildConfig.DEBUG) Log.d(this::class.java.simpleName, "Getting subs by hash with $movieHash")
         manualSearchEnabled.set(false)
@@ -227,9 +264,9 @@ class SubtitlesModel(context: Context, private val mediaUri: Uri, private val na
                             val hash = FileUtils.computeHash(videoFile)
                             val hashSubs = getSubtitleByHash(hash, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true).data
                             // No result for hash. Falling back to name search
-                            if (hashSubs.isEmpty()) getSubtitleByName(videoFile.name, null, null, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true).data else hashSubs
+                            if (hashSubs.isEmpty()) getSubtitleByFileName(videoFile.name, null, null, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true) else hashSubs
                         } else {
-                            getSubtitleByName(name, null, null, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true).data
+                            getSubtitleByFileName(name, null, null, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true)
                         }
 
                     }
@@ -245,7 +282,11 @@ class SubtitlesModel(context: Context, private val mediaUri: Uri, private val na
                         } catch (e: NumberFormatException) {
                             null
                         }
-                        getSubtitleByName(it, episode, season, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true).data
+                        // Dan (2026-12-28): numele fisierului lasat neschimbat = ca la cautarea automata; textul scris
+                        // de utilizator se trimite exact asa cum e scris
+                        if (it == name || it == mediaUri.lastPathSegment)
+                            getSubtitleByFileName(it, episode, season, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true)
+                        else getSubtitleByName(it, episode, season, observableSearchLanguage.get(), observableSearchHearingImpaired.get() == true).data
                     } ?: listOf()
                 }
                 if (isActive) apiResultLiveData.postValue(subs)

@@ -172,6 +172,11 @@ struct vout_display_opengl_t {
         bool down;              /* textura mai mare decat fereastra -> media punctelor */
         bool failed;
     } dan_up;
+    struct {    /* Dan (2026-12-29): celalalt program al modulului de imagine, vezi DanMainPrgm */
+        struct prgm prgm;       /* acelasi convertor ca filmul */
+        bool b_simple;          /* ce fel de program e */
+        bool failed;
+    } dan_alt;
 #endif
 
     /* View point */
@@ -1040,6 +1045,8 @@ void vout_display_opengl_Delete(vout_display_opengl_t *vgl)
     free(vgl->subpicture_buffer_object);
 
 #if defined(USE_OPENGL_ES2) && defined(__ANDROID__)
+    if (vgl->dan_alt.prgm.id != 0)
+        vgl->vt.DeleteProgram(vgl->dan_alt.prgm.id);
     if (vgl->dan_up.prog != 0)
         vgl->vt.DeleteProgram(vgl->dan_up.prog);
     if (vgl->dan_up.vbo != 0)
@@ -1884,6 +1891,48 @@ void vout_display_opengl_DanUpscale(vout_display_opengl_t *vgl, unsigned w, unsi
     vgl->dan_up.w = w;
     vgl->dan_up.h = h;
 }
+
+/* Dan (2026-12-29): programul cu care se deseneaza filmul acum. Modulul de imagine trece pe programul simplu in PIP (film SDR
+ * peste 1080p, claritatea pe 0) si inapoi pe cel intreg cand se porneste claritatea, fara refacerea afisajului. Celalalt program
+ * se construieste abia cand e nevoie de el. Orice esec = programul cu care s-a deschis filmul. */
+static struct prgm *DanMainPrgm(vout_display_opengl_t *vgl)
+{
+    opengl_tex_converter_t *tc = vgl->prgm->tc;
+    if (tc->pf_dan_simple_ok == NULL || vgl->dan_alt.failed)
+        return vgl->prgm;
+
+    const bool b_want = tc->pf_dan_simple_ok(tc, vgl->dan_up.w != 0);
+    if (b_want != tc->b_dan_simple)
+    {
+        const bool b_old = tc->b_dan_simple;
+        bool b_ok;
+        tc->b_dan_simple = b_want;
+        if (vgl->dan_alt.prgm.id == 0)
+        {
+            vgl->dan_alt.b_simple = b_want;
+            vgl->dan_alt.prgm.tc = tc;
+            tc->fshader = tc->pf_dan_shader(tc, b_want);
+            b_ok = tc->fshader != 0 && opengl_link_program(&vgl->dan_alt.prgm) == VLC_SUCCESS;
+        }
+        else
+            b_ok = tc->pf_fetch_locations(tc, b_want == vgl->dan_alt.b_simple ? vgl->dan_alt.prgm.id
+                                                                             : vgl->prgm->id) == VLC_SUCCESS;
+        if (!b_ok)
+        {
+            /* programul cu care s-a deschis filmul e celalalt fel decat dan_alt */
+            vgl->dan_alt.failed = true;
+            tc->b_dan_simple = !vgl->dan_alt.b_simple;
+            tc->pf_fetch_locations(tc, vgl->prgm->id);
+            msg_Warn(vgl->gl, "dan imagine: programul %s refuzat", b_old ? "intreg" : "simplu");
+            return vgl->prgm;
+        }
+        msg_Dbg(vgl->gl, "dan imagine: programul %s", b_want ? "simplu" : "intreg");
+    }
+    if (vgl->dan_alt.prgm.id == 0 || tc->b_dan_simple != vgl->dan_alt.b_simple)
+        return vgl->prgm;
+    vgl->dan_alt.prgm.var = vgl->prgm->var;     /* aceleasi matrice (orientare, forma) */
+    return &vgl->dan_alt.prgm;
+}
 #endif
 
 int vout_display_opengl_Display(vout_display_opengl_t *vgl,
@@ -1899,7 +1948,12 @@ int vout_display_opengl_Display(vout_display_opengl_t *vgl,
 #endif
     vgl->vt.Clear(GL_COLOR_BUFFER_BIT);
 
-    vgl->vt.UseProgram(vgl->prgm->id);
+#if defined(USE_OPENGL_ES2) && defined(__ANDROID__)
+    struct prgm *prgm_film = DanMainPrgm(vgl);
+#else
+    struct prgm *prgm_film = vgl->prgm;
+#endif
+    vgl->vt.UseProgram(prgm_film->id);
 
     if (source->i_x_offset != vgl->last_source.i_x_offset
      || source->i_y_offset != vgl->last_source.i_y_offset
@@ -1951,7 +2005,7 @@ int vout_display_opengl_Display(vout_display_opengl_t *vgl,
         vgl->last_source.i_visible_width = source->i_visible_width;
         vgl->last_source.i_visible_height = source->i_visible_height;
     }
-    DrawWithShaders(vgl, vgl->prgm);
+    DrawWithShaders(vgl, prgm_film);
 #if defined(USE_OPENGL_ES2) && defined(__ANDROID__)
     if (b_dan_up)
         DanUpEnd(vgl);

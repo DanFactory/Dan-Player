@@ -25,11 +25,26 @@ import org.videolan.vlc.R
 import org.videolan.vlc.gui.video.VideoPlayerActivity.Companion.videoRemoteFlow
 import org.videolan.vlc.util.isTalkbackIsEnabled
 
+/** Dan (2026-12-29): stilul selectiei albe a ecranului (playere / file manager-ul mic); 0 = selectia portocalie. */
+fun android.content.Context.danWhiteSelectionStyle(): Int {
+    val ta = obtainStyledAttributes(intArrayOf(android.R.attr.colorControlHighlight))
+    val color = ta.getColor(0, 0)
+    ta.recycle()
+    return when (color) {
+        androidx.core.content.ContextCompat.getColor(this, R.color.dan_ripple_white) -> R.style.ThemeOverlay_Dan_PlayerSelection
+        androidx.core.content.ContextCompat.getColor(this, R.color.white_more_transparent) -> R.style.ThemeOverlay_Dan_PickerSelection
+        else -> 0
+    }
+}
+
 abstract class VLCBottomSheetDialogFragment : BottomSheetDialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         if (Settings.showTvUi) {
+            // Dan (2026-12-29): in playere selectia e alba; tema meniului ar pune portocaliul la loc
+            val white = requireActivity().danWhiteSelectionStyle()
             requireActivity().setTheme(R.style.Theme_VLC_Black_BottomSheet)
+            if (white != 0) requireActivity().theme.applyStyle(white, true)
         }
         super.onCreate(savedInstanceState)
     }

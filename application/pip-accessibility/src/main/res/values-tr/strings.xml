@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">geri tuşuna çift basın – %2$s içinde %1$s etkinleştirin</string>
+    <string name="dan_pip_enable_hint">%2$s içinde %1$s etkinleştirin</string>
+    <string name="dan_pip_accessibility_fallback">erişilebilirlik</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Hızlı çift GERİ, sistem arayüzünde veya başka bir uygulamada olsanız bile PIP pencere menüsünü açar</string>
+</resources>

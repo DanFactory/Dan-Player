@@ -524,7 +524,10 @@ class MediaItemDetailsFragment : DetailsSupportFragment(), CoroutineScope by Mai
                             viewModel.media.setStringMeta(MediaWrapper.META_APPLICATION_SPECIFIC, "")
                             viewModel.media.removeFromHistory()
                             Medialibrary.getInstance().removeExternalMedia(viewModel.media.id)
-                        } else viewModel.media.removeFromHistory()
+                        } else {
+                            viewModel.media.removeFromHistory()
+                            org.videolan.tools.AppScope.launch { org.videolan.vlc.util.DanSubtitleCleanup.mediaLeft(viewModel.media.uri?.path) }   // Dan (2026-12-28)
+                        }
                     }
                     activity.finish()
                 }

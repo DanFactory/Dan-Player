@@ -741,11 +741,6 @@
     <string name="dan_block_protection_msg">Nosozlikdan himoya mediani to‘xtatdi</string>
     <string name="dan_pip_center_msg_title">Google Launcher\'da PIP xabari</string>
     <string name="dan_pip_outside_title">Pleyerdan tashqarida PIP</string>
-    <string name="dan_pip_double_back_hint_enable">orqaga ikki marta bosing – %2$s da %1$s ni yoqing</string>
-    <string name="dan_pip_enable_hint">%2$s da %1$s ni yoqing</string>
-    <string name="dan_pip_accessibility_fallback">maxsus imkoniyatlar</string>
-    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
-    <string name="dan_pip_accessibility_description">Tez ikki marta Orqaga bosish tizim interfeysida yoki boshqa ilovada bo‘lsangiz ham PIP oynasi menyusini ochadi</string>
     <string name="persistent_incognito_mode">Doimiy incognito rejimi</string>
     <string name="persistent_incognito_mode_summary">Ilova qayta ishga tushganda ham incognito rejimini yoqilgan holda saqlash</string>
     <string name="display_in_list">Ro‘yxat ko‘rinishida ko‘rsatish</string>
@@ -1371,4 +1366,24 @@
     <string name="dan_color_honey_yellow">Asal sariq</string>
     <string name="dan_color_cafe_au_lait_beige">Sutli qahva bej</string>
     <string name="dan_color_cappuccino_brown">Kapuchino jigarrang</string>
+    <string name="dan_subs_ignore_year">Yilni hisobga olmaslik</string>
+    <string name="dan_pip_control_title">Tashqi PIP boshqaruvi</string>
+    <string name="dan_pip_one_key_hint">%1$s tugmasini bosing</string>
+    <string name="dan_pip_fast_hint">%1$s tugmasini tez bosing</string>
+    <string name="dan_pip_to_background">fon</string>
+    <string name="dan_pip_exit_background_title">Pleyerdan tashqarida fonga chiqish</string>
+    <string name="dan_pip_background_bar_title">Fon paneli</string>
+    <string name="dan_pip_ask_title">Ilovadan tashqarida Picture in Picture</string>
+    <string name="dan_pip_ask_off">Tashqi PIP o\'chirilgan</string>
+    <string name="dan_pip_ext_title">Tashqi PIP</string>
+    <string name="dan_pip_ext_full">To\'liq</string>
+    <string name="dan_pip_ext_control">Boshqaruv</string>
+    <string name="dan_pip_system_card">Tizim kartasi</string>
+    <string name="dan_pip_system_card_hint">Tizim kartasidan oching</string>
+    <string name="dan_pip_ask_background">Tashqi PIP fonda</string>
+    <string name="dan_pip_ask_command">Tashqi Picture in Picture boshqaruvi:</string>
+    <string name="dan_pip_ask_store">Ikki marta BACK - Google Store versiyasi (maxsus imkoniyatlar orqali)</string>
+    <string name="dan_pip_ask_volume_note">(TV yoki pulti TV uchun sozlanmagan bokslar uchun tavsiya etiladi)</string>
+    <string name="dan_playlist_save_failure">Pleylistni saqlashda xatolik yuz berdi</string>
+    <string name="dan_announce_playback">Ijro haqida tizimga xabar berish</string>
 </resources>

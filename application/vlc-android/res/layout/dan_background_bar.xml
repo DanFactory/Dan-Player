@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-31): Google TV, redare in fundal in afara programului (DanBackgroundBar): banda PIP mutata sus si, la comanda,
+     randul de butoane PIP cu gri inchis pe dreptunghi alb. Butoanele = aceleasi marimi si margini ca in video_popup.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        tools:ignore="ContentDescription,UseAppTint">
+
+    <TextView
+            android:id="@+id/dan_bar_hint"
+            android:layout_width="match_parent"
+            android:layout_height="25dp"
+            android:background="@drawable/dan_popup_hint_bg"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:textColor="@color/dan_text_dark"
+            android:textSize="12sp" />
+
+    <LinearLayout
+            android:id="@+id/dan_bar_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/dan_bg_bar_panel"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:visibility="gone">
+
+        <ImageView
+                android:id="@+id/dan_bar_previous"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="2.5dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_bg_bar_button"
+                android:tint="#FF333333"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_previous" />
+
+        <ImageView
+                android:id="@+id/dan_bar_expand"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="9.17dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_bg_bar_button_b40"
+                android:tint="#FF333333"
+                android:focusable="true"
+                android:src="@drawable/ic_popup_fullscreen" />
+
+        <ImageView
+                android:id="@+id/dan_bar_close"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="6.67dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_bg_bar_button_b45"
+                android:tint="#FF333333"
+                android:focusable="true"
+                android:src="@drawable/ic_popup_close_w" />
+
+        <ImageView
+                android:id="@+id/dan_bar_still"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="4.59dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_bg_bar_button"
+                android:tint="#FF333333"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_pause" />
+
+        <ImageView
+                android:id="@+id/dan_bar_next"
+                android:layout_width="37.5dp"
+                android:layout_height="37.5dp"
+                android:layout_marginStart="7.09dp"
+                android:layout_marginEnd="2.5dp"
+                android:padding="6.25dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/dan_bg_bar_button"
+                android:tint="#FF333333"
+                android:focusable="true"
+                android:src="@drawable/dan_popup_menu_next" />
+
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">du caran paş bike – %1$s di %2$s de çalak bike</string>
+    <string name="dan_pip_enable_hint">%1$s di %2$s de çalak bike</string>
+    <string name="dan_pip_accessibility_fallback">gihîştin</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Bi du caran BACK ya zû menuya pencereya PIP vedike, di heman demê de dema tu di navrûya pergalê an di sepaneke din de be</string>
+</resources>

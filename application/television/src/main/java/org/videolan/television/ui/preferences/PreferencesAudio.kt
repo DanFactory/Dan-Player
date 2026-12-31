@@ -132,6 +132,13 @@ class PreferencesAudio : BasePreferenceFragment(), SharedPreferences.OnSharedPre
         preferenceScreen.sharedPreferences!!.registerOnSharedPreferenceChangeListener(this)
     }
 
+    // Dan (2026-12-28): ecranul inchis ramanea la ascultare si oprea programul la "Resetare setari" (activity null).
+    // onDestroy, nu onStop: listele deschise din ecran il opresc temporar, iar schimbarile din ele trebuie auzite.
+    override fun onDestroy() {
+        preferenceScreen?.sharedPreferences?.unregisterOnSharedPreferenceChangeListener(this)
+        super.onDestroy()
+    }
+
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         if (sharedPreferences == null || key == null) return

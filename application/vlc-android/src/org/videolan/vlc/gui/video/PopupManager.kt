@@ -78,6 +78,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
     private lateinit var expandButton: ImageView
     private lateinit var closeButton: ImageView
     private lateinit var playPauseButton: ImageView
+    private var danTouchButtons: org.videolan.vlc.gui.touch.DanTouchPipButtons? = null   // Dan (2026-12-29): DOAR telefon/tableta; pe TV null
     // Dan - Obiectiv PIP nativ VLC, punctul 4 (fix v2): butoane REALE ale meniului D-pad,
     // distincte de expandButton/closeButton de mai sus (acelea raman doar pt. tap tactil).
     private lateinit var menuRow: View
@@ -88,13 +89,11 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
     // Dan (2026-09-26): Pauza, intre Inchide si Urmator. Aceeasi actiune ca butonul tactil de
     // pauza, si acelasi simbol - vezi updatePlayPauseIcon().
     private lateinit var menuStillButton: ImageView
-    // Dan (2026-09-20): randul "accesibilitate" de sub simboluri - null daca device-ul nu are
-    // ecranul de Accesibilitate (vezi systemAccessibilityLabel)
-    private var menuAccessibility: android.widget.TextView? = null
+    // Dan (2026-12-28): accesibilitatea = modul OPTIONAL (application/pip-accessibility, README.md acolo). null = modulul nu e
+    // in pachet (implicit): fara randul "accesibilitate", fara mesajul "activeaza ... in accesibilitate".
+    private val danAccessibility = DanPipAccessibility.module
+    private var menuAccessibility: View? = null   // randul modulului; null si cand device-ul nu are ecranul de Accesibilitate
     private var doubleBackHint: android.widget.TextView? = null
-    private val accessibilityObserver = object : android.database.ContentObserver(Handler(Looper.getMainLooper())) {
-        override fun onChange(selfChange: Boolean) = updateDoubleBackHint()
-    }
     // Dan (2026-09-27): poza aratata cand piesa nu are imagine (audio). Vezi updateAudioCover().
     private var audioCoverView: ImageView? = null
     private val alwaysOn: Boolean = Settings.getInstance(service).getBoolean(POPUP_KEEPSCREEN, false)
@@ -116,6 +115,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             playPauseButton.visibility = visibility
             closeButton.visibility = visibility
             expandButton.visibility = visibility
+            danTouchButtons?.show(visibility)
         }
     }
 
@@ -175,6 +175,8 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             } else if (!danBlackCoverNeedNew && !danBlackCoverHold && danVoutFrame() != danBlackCoverStart || waited > 15000) {
                 cover.visibility = View.GONE
                 Log.i(TAG, "PIP: negrul din rama ascuns dupa $waited ms (${if (waited > 15000) "plasa 15 s" else "primul cadru"})")
+                // Dan (2026-12-29): abia acum se stie daca filmul e SDR peste 1080p prin GLES (atunci fara stratul gol)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && DanSurfaceLayer.danSdrShown && DanSurfaceLayer.danGlesSdrBig()) DanSurfaceLayer.onSpuChanged()
                 danWindowLayerUpdate()
                 return
             }
@@ -189,7 +191,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         val sv = rootView?.findViewById<android.view.SurfaceView>(R.id.player_surface_sv)
         val onWindow = org.videolan.libvlc.AWindow.sDanPipSep && sv != null && sv.visibility == View.VISIBLE
         val video = service.currentMediaWrapper?.type == MediaWrapper.TYPE_VIDEO
-        val show = onWindow && video && DanSurfaceLayer.danLayerAlways() && !danFilmIsHdr()
+        val show = onWindow && video && DanSurfaceLayer.danLayerAlways() && !danFilmIsHdr() && (DanSurfaceLayer.danProtect || !DanSurfaceLayer.danGlesSdrBig())
         DanSurfaceLayer.danWindowSdrLayer(if (show) sv else null, show)
     }
 
@@ -300,7 +302,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         danCenterMessage()   // Dan (2026-12-26): fereastra inchisa -> si mesajul din mijlocul ecranului
         Settings.getInstance(service).unregisterOnSharedPreferenceChangeListener(danFramePrefs)
         handler.removeCallbacks(danFrameRefresh)
-        service.contentResolver.unregisterContentObserver(accessibilityObserver)
+        danAccessibility?.stopObserving(service)
         danStopHomeListening()
         hintHandler.removeCallbacks(hintSwitch)
         doubleBackHint = null
@@ -790,6 +792,15 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         playPauseButton.setOnClickListener(this)
         closeButton.setOnClickListener(this)
         expandButton.setOnClickListener(this)
+        if (!org.videolan.resources.AndroidDevices.isTv) {   // Dan (2026-12-29): telefon/tableta
+            danTouchButtons = org.videolan.vlc.gui.touch.DanTouchPipButtons(service, view, closeButton) {
+                handler.removeMessages(HIDE_BUTTONS)
+                handler.sendEmptyMessageDelayed(HIDE_BUTTONS, MSG_DELAY)
+            }
+            // deschisa cat esti pe un ecran care o ascunde (ex. melodie pornita din file manager)
+            if (PlaybackService.danTouchPageHidesPip && androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.currentState
+                            .isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) service.setPopupHiddenForMenu(true)
+        }
 
         menuRow = view.findViewById(R.id.popup_menu_row)
         menuExpandButton = view.findViewById(R.id.popup_menu_expand)
@@ -803,28 +814,24 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         menuNextButton.setOnClickListener(this)
         menuStillButton.setOnClickListener(this)
         view.onMenuBackPressed = { hideMenu() }
+        // Dan (2026-12-30): Android TV - "fundal", deasupra simbolurilor: SUS de pe oricare simbol
+        if (org.videolan.resources.AndroidDevices.isTv) {
+            view.findViewById<View>(R.id.popup_menu_background)?.setOnClickListener(this)
+            listOf(menuPreviousButton, menuExpandButton, menuCloseButton, menuStillButton, menuNextButton)
+                    .forEach { it.nextFocusUpId = R.id.popup_menu_background }
+        }
 
-        // Dan (2026-09-20): sub simboluri, intrarea catre ecranul de Accesibilitate al sistemului.
-        // Eticheta vine chiar de la sistem (deci e deja tradusa in limba device-ului), scrisa cu
-        // litere mici. Daca device-ul nu are ecranul respectiv, randul nu apare deloc.
-        menuAccessibility = view.findViewById(R.id.popup_menu_accessibility)
-        val label = systemAccessibilityLabel()
-        if (label != null) {
-            menuAccessibility?.text = label
-            menuAccessibility?.setOnClickListener(this)
-        } else {
-            menuAccessibility = null
+        // Dan (2026-12-28): randul "accesibilitate" de sub simboluri, doar cu modulul optional
+        menuAccessibility = view.findViewById<android.view.ViewStub>(R.id.popup_menu_extra)?.let { stub ->
+            danAccessibility?.createMenuRow(stub) { hideMenu() }
         }
 
         // Dan (2026-11-21): indiciul de sub imagine spune si sa activezi serviciul, cat timp nu e
         // activat; se actualizeaza singur daca il activezi cu fereastra deschisa.
         doubleBackHint = view.findViewById(R.id.popup_double_back_hint)
         updateDoubleBackHint()
-        service.contentResolver.unregisterContentObserver(accessibilityObserver)
         danStartHomeListening()
-        service.contentResolver.registerContentObserver(
-                android.provider.Settings.Secure.getUriFor(android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
-                false, accessibilityObserver)
+        danAccessibility?.startObserving(service) { updateDoubleBackHint() }
 
         danApplyFrame(view)
         // Dan (2026-12-26): tema / culoarea / forma ramei schimbate cu fereastra deschisa se aplica pe loc
@@ -1036,6 +1043,10 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
     }
 
     override fun onDoubleTap(e: MotionEvent): Boolean {
+        if (!org.videolan.resources.AndroidDevices.isTv) {   // Dan (2026-12-29): telefon/tableta - marimea; ecran intreg = butonul
+            rootView?.danNextSize()
+            return true
+        }
         expandToVideoPlayer()
         return true
     }
@@ -1127,6 +1138,17 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             return
         }
         danLoadAudioCover()
+    }
+
+    /**
+     * Dan (2026-12-30): DOAR telefon/tableta - melodie intoarsa de pe ecranul intreg in fereastra: merge deja, Event.Playing nu
+     * mai vine si rama ramanea goala. Doar cand biblioteca o stie ca sunet SI nu are pista video; restul ca inainte.
+     */
+    fun danSoundCoverFromFull() {
+        if (org.videolan.resources.AndroidDevices.isTv || rootView == null) return
+        if (service.currentMediaWrapper?.type != MediaWrapper.TYPE_AUDIO || service.videoTracksCount > 0) return
+        danBlackCoverShow("melodie de pe ecranul intreg", true)   // negru pana la coperta, apoi sub ea
+        updateAudioCover()
     }
 
     /* Dan (2026-12-25): STREAM FARA IMAGINE (radio) in fereastra PIP - caz separat de filme si de piesele audio. Adresa
@@ -1339,6 +1361,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             // fara sa repete gestul de dublu-BACK de fiecare data.
             R.id.popup_menu_close -> { hideMenu(); stopPlayback() }
             R.id.popup_menu_expand -> { hideMenu(); expandToVideoPlayer() }
+            R.id.popup_menu_background -> { hideMenu(); service.danMinimizePopup() }   // Dan (2026-12-30)
             // Dan (2026-09-26): acelasi comportament ca butonul din ecranul Playlist
             // (MediaListActivity: previous(false)). Inainte meniul ferestrei folosea
             // previous(true), deci sarea mereu direct la piesa dinainte, in timp ce in Playlist
@@ -1346,23 +1369,6 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             // diferite.
             R.id.popup_menu_previous -> service.previous(false)
             R.id.popup_menu_next -> service.next()
-            // Dan (2026-09-20): deschide ecranul de Accesibilitate al sistemului. Randul exista
-            // doar daca ecranul exista (vezi systemAccessibilityLabel), dar pastram try/catch -
-            // pe unele device-uri TV intentia poate fi respinsa oricum.
-            R.id.popup_menu_accessibility -> {
-                hideMenu()
-                try {
-                    // Dan (2026-12-27): Shield nu are activitate de accesibilitate - cererea ajunge la un ecran gol al sistemului
-                    // (frameworkpackagestubs). Atunci: mesaj + ecranul principal de Setari.
-                    val access = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                    val stub = service.packageManager.resolveActivity(access, 0)?.activityInfo?.packageName?.endsWith("frameworkpackagestubs") == true
-                    if (stub) android.widget.Toast.makeText(service, R.string.dan_no_direct_open, android.widget.Toast.LENGTH_LONG).show()
-                    service.startActivity((if (stub) Intent(android.provider.Settings.ACTION_SETTINGS) else access)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                } catch (e: Exception) {
-                    Log.w("VLC/PopupManager", "Nu s-a putut deschide ecranul de accesibilitate", e)
-                }
-            }
         }
     }
 
@@ -1389,6 +1395,18 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
 
     private fun danHomeOpensMenu() = org.videolan.resources.AndroidDevices.isTv && danOutsideApp() && !isPipAccessibilityEnabled()
 
+    /** Dan (2026-12-28): Mod fundal/PIP -> "Control PIP extern": VOLUME x2 adaptiv / VOLUME x1 / MUTE / HOME. Implicit: televizor = VOLUME+VOLUME-, box = HOME. */
+    private fun danPipControl(): String = DanBackgroundBar.pipControl(service)
+
+    /** Cate apasari de volum deschid meniul: 2 (VOLUME x2 adaptiv sau VOLUME+VOLUME-), 1 (VOLUME x1), 0 = alta tasta. */
+    private fun danVolumeWanted() = when (danPipControl()) {
+        org.videolan.tools.DAN_PIP_CONTROL_VOLUME_2, org.videolan.tools.DAN_PIP_CONTROL_VOLUME_OPPOSITE -> 2
+        org.videolan.tools.DAN_PIP_CONTROL_VOLUME_1 -> 1
+        else -> 0
+    }
+
+    private fun danControlByVolume() = danVolumeWanted() > 0
+
     private fun danStartHomeListening() {
         if (danHomeReceiver != null || !org.videolan.resources.AndroidDevices.isTv) return
         val receiver = object : android.content.BroadcastReceiver() {
@@ -1403,10 +1421,15 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
                     service.danClosePopupOutside()
                     return
                 }
-                val opens = danHomeOpensMenu()
+                val opens = danHomeOpensMenu() && danPipControl() == org.videolan.tools.DAN_PIP_CONTROL_HOME
+                if (danBackgroundKeys) {   // Dan (2026-12-31): HOME deschide si inchide butoanele barei de fundal; fara bara, nimic
+                    if (service.danBarMenuOpen) hideMenu()
+                    else if (opens) service.danOpenBarMenu()
+                    return
+                }
                 if (!opens) return
-                // Dan (2026-12-26): cu meniul deschis, HOME nu mai face nimic - se iese doar cu BACK. Varianta veche (al doilea
-                // HOME iesea din meniu, ca BACK) e pastrata, ascunsa: DAN_HOME_CLOSES_MENU = true o aduce inapoi, cu mesajul ei
+                // Dan (2026-12-28): cu meniul deschis, al doilea HOME (la MUTE: al doilea MUTE) iese din meniu, ca BACK.
+                // DAN_HOME_CLOSES_MENU = false aduce inapoi varianta din 26.12 (iesire doar cu BACK), cu mesajul ei
                 if (danMenuView()?.danIsMenuActive() != true) showMenu()
                 else if (DAN_HOME_CLOSES_MENU) hideMenu()
             }
@@ -1416,10 +1439,11 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             addAction(DAN_ACTION_MUTE)
         }, true)
         danHomeReceiver = receiver
+        danWatchVolume()
     }
 
-    /* Dan (2026-12-26): MUTE deschide meniul PIP la fel ca HOME, mereu (fara bifa), peste orice aplicatie, fara sa te scoata
-     * din ea. Al doilea MUTE nu inchide meniul; se iese cu BACK. Sunetul oprit de MUTE-ul care a deschis meniul revine la
+    /* Dan (2026-12-26; din 2026-12-30 doar la varianta MUTE): MUTE deschide meniul PIP la fel ca HOME, peste orice aplicatie, fara sa te scoata
+     * din ea. Al doilea MUTE inchide meniul (2026-12-28), la fel BACK si HOME. Sunetul oprit de MUTE-ul care a deschis meniul revine la
      * orice inchidere a meniului (BACK, ecran complet, X) sau a ferestrei. Sistemul da cate un anunt per flux - conteaza doar schimbarea starii. */
     private var danMuted = false
     private var danMenuByMute = false
@@ -1432,13 +1456,118 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         danMuted = muted
         if (muted) {
             // meniul deja deschis (din HOME): MUTE ramane doar MUTE
-            if (!danHomeOpensMenu() || danMenuView()?.danIsMenuActive() == true) return
+            if (!danHomeOpensMenu() || danAnyMenuOpen()
+                    || danPipControl() != org.videolan.tools.DAN_PIP_CONTROL_MUTE) return   // Dan (2026-12-30): doar varianta MUTE
             danMenuByMute = true
             showMenu()
-        } else if (danMenuByMute && DAN_HOME_CLOSES_MENU) {   // varianta veche: al doilea MUTE inchide meniul
+        } else if (danMenuByMute && DAN_HOME_CLOSES_MENU) {   // al doilea MUTE inchide meniul
             danMenuByMute = false
             hideMenu()
         }
+    }
+
+    /* Dan (2026-12-30): varianta VOLUME x3 SCOASA la cererea lui Dan; regulile de mai jos (masurate pe ea) raman pentru x2 si x1.
+     * Dan (2026-12-28): VOLUME x3 adaptiv - 3 apasari RAPIDE pe volum (cel mult 270 ms intre ele, plus sau minus) deschid meniul.
+     * Programul NU schimba niciodata volumul si vede doar SCHIMBAREA lui, nu tasta: nimic cand telecomanda trimite volumul direct
+     * la TV (infrarosu) sau la capatul scalei.
+     * Se cer MEREU 3, cu sau fara linia de volum pe ecran: si prima apasare schimba volumul (jurnal Nokia: 19 din 19). Regula
+     * "fara linie ajung 2" (V1.8 - V1.12 beta) pleca de la o explicatie gresita si lasa meniul sa intre din 2.
+     * Mai mult de 3 apasari rapide sau tasta TINUTA = omul regleaza volumul: meniul nu apare, se numara iar dupa 500 ms de liniste.
+     * Regula lui Dan: exact 3 apasari + PAUZA; fara pauza nu se ia in considerare nimic, oricat de dese ar fi.
+     * Pauza INAINTE: seria incepe doar dupa 500 ms de liniste (la tasta tinuta, dupa prima schimbare vin ~260 ms de pauza si
+     * altfel se numara doar coada). Pauza DUPA: 500 ms, mereu - boxul se poate
+     * opri o clipa cu tasta apasata (Nokia 20:44:43: 417 ms), iar Sony schimba volumul abia la ~165 ms dupa tasta: la 280 ms meniul
+     * aparea cu a patra apasare deja facuta (21:04:21).
+     * Volumul SARE mai mult decat la prima apasare din serie = tasta tinuta (Sony: 4 -> 3 -> 1 -> 0 = 4 trepte, dar 3 schimbari).
+     * Volumul nu inchide meniul: iesirea doar cu BACK.
+     * VOLUME x2 adaptiv (Dan 2026-12-29): la fel, exact 2 apasari, cu cel mult 300 ms intre ele.
+     * VOLUME x1 (Dan 2026-12-29): aceleasi reguli, dar cu EXACT o apasare - 500 ms de liniste inainte si 500 ms dupa.
+     * VOLUME+VOLUME- (Dan 2026-12-31): ca VOLUME x2, dar a doua apasare trebuie sa fie in directia OPUSA celei dintai (oricare
+     * prima), cu cel mult 340 ms intre ele (320 la inceput). A doua in aceeasi directie = omul regleaza volumul. */
+    private var danVolumeLast = 0L             // ultima schimbare de volum sau pornirea urmaririi
+    private var danVolumePresses = 0
+    private var danVolumeStep = 0              // cu cat s-a schimbat volumul la prima apasare din serie (0 = inca nu se stie)
+    private var danVolumeUp = false            // directia primei apasari din serie
+    private var danVolumeHeld = false          // prea multe apasari: pauza pana la 500 ms de liniste
+
+    private val danOpenByVolumeSeries = Runnable {
+        danVolumePresses = 0
+        if (danVolumeThread != null && danHomeOpensMenu() && !danAnyMenuOpen()) showMenu()
+    }
+
+    /** O schimbare de volum: [since] = cel mai devreme cand se putea face, [jump] = cu cat s-a schimbat, [up] = in sus, [late] = citire intarziata. */
+    private fun danVolumePressed(time: Long, since: Long, jump: Int, up: Boolean, late: Boolean) {
+        val gap = since - danVolumeLast
+        danVolumeLast = time
+        handler.removeCallbacks(danOpenByVolumeSeries)
+        if (!danHomeOpensMenu()) {
+            danVolumePresses = 0
+            danVolumeHeld = true   // apasare inceputa in program: nu se numara nici dupa iesire, pana la 500 ms de liniste
+            return
+        }
+        if (danAnyMenuOpen()) return
+        val wanted = danVolumeWanted()
+        val opposite = danPipControl() == org.videolan.tools.DAN_PIP_CONTROL_VOLUME_OPPOSITE
+        if (gap > (if (opposite) 340L else if (wanted == 2) 300L else 270L)) {   // incepe o serie noua, doar dupa liniste
+            danVolumeHeld = gap <= 500L
+            danVolumePresses = 0
+            danVolumeStep = 0
+            danVolumeUp = up
+        } else if (opposite && up == danVolumeUp) danVolumeHeld = true
+        danVolumePresses += if (late) jump else 1   // citire intarziata: poate ascunde mai multe apasari
+        if (!late) {
+            if (danVolumeStep == 0) danVolumeStep = jump
+            else if (jump > danVolumeStep) danVolumeHeld = true
+        }
+        if (danVolumePresses > wanted) danVolumeHeld = true
+        if (!danVolumeHeld && danVolumePresses == wanted) handler.postDelayed(danOpenByVolumeSeries, 500L)
+    }
+
+    /* Dan (2026-12-28): apasarile de volum NU se pot numara din anunturile sistemului: Android 14+ le tine 500 ms si il livreaza doar pe
+     * ultimul (dovedit pe .132: SKIPPED / DELIVERED +502 ms) - 3 apasari rapide ajungeau ca una. De aceea volumul se citeste
+     * direct, la 40 ms, pe firul lui, DOAR cu o optiune VOLUME si fereastra PIP deschisa.
+     * Porneste odata cu fereastra PIP, nu la iesirea din program: iesirea se afla abia dupa ~1 s, iar o tasta tinuta in timpul ei
+     * se vedea doar la coada (2-3 schimbari) si deschidea meniul (Nokia, prima iesire, 18:39:49). Meniul - tot doar in afara. */
+    private var danVolumeThread: android.os.HandlerThread? = null
+
+    private fun danWatchVolume() {
+        val wanted = danHomeReceiver != null && danControlByVolume()
+        if (wanted == (danVolumeThread != null)) return
+        danVolumeThread?.let {
+            danVolumeThread = null
+            handler.removeCallbacks(danOpenByVolumeSeries)
+            it.quit()
+            return
+        }
+        // pornit in mijlocul unei apasari lungi (optiune schimbata cu PIP deschis): se numara abia dupa 500 ms de liniste
+        danVolumePresses = 0
+        danVolumeHeld = true
+        danVolumeLast = android.os.SystemClock.elapsedRealtime()
+        val thread = android.os.HandlerThread("DanVolumeX3").apply { start() }
+        danVolumeThread = thread
+        val audio = danAudio()
+        val reader = Handler(thread.looper)
+        reader.post(object : Runnable {
+            private var last = -1
+            private var lastRead = 0L
+            override fun run() {
+                val time = android.os.SystemClock.elapsedRealtime()
+                val late = lastRead > 0L && time - lastRead > 100L   // citire intarziata: intre timp pot fi mai multe apasari
+                // MUTE nu e o apasare de volum: cat e mut nu se citeste, la revenire volumul e cel dinainte
+                if (!audio.isStreamMute(android.media.AudioManager.STREAM_MUSIC)) {
+                    val now = audio.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
+                    if (last >= 0 && now != last) {
+                        val jump = kotlin.math.abs(now - last)
+                        val up = now > last
+                        val since = if (late) lastRead + 40L else time   // cel mai devreme cand se putea schimba
+                        handler.post { if (danVolumeThread === thread) danVolumePressed(time, since, jump, up, late) }
+                    }
+                    last = now
+                }
+                lastRead = time
+                reader.postDelayed(this, 40L)
+            }
+        })
     }
 
     private fun danRestoreSound() {
@@ -1455,15 +1584,41 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         danRestoreSound()
         danHomeReceiver?.let { try { service.unregisterReceiver(it) } catch (e: IllegalArgumentException) { } }
         danHomeReceiver = null
+        danWatchVolume()
     }
 
     /** Playerul a iesit din fata / a revenit - mesajul de sub PIP ("apasa HOME" / "apasa dublu back") se potriveste. */
-    fun danForegroundChanged() = updateDoubleBackHint()
+    fun danForegroundChanged() {
+        danWatchVolume()
+        updateDoubleBackHint()
+    }
+
+    /* Dan (2026-12-30): TV, dupa "fundal" fereastra nu mai exista, dar tasta din "Control PIP extern" ramane ascultata: MUTE sau
+     * o varianta VOLUME, cu aceleasi reguli ca la meniu si doar in afara programului, aduce PIP-ul inapoi (fara meniu).
+     * HOME deschide doar butoanele barei de fundal; fara bara nu se intampla nimic. Porneste / se opreste din PlaybackService (danBackgroundKeys). */
+    private var danBackgroundKeys = false
+
+    fun danListenInBackground() {
+        danBackgroundKeys = true
+        danStartHomeListening()
+    }
+
+    fun danStopListeningInBackground() {
+        danBackgroundKeys = false
+        danStopHomeListening()
+    }
 
     fun showMenu() {
+        if (danBackgroundKeys) {
+            if (service.danOpenBarMenu()) return   // Dan (2026-12-31): Google TV - butoanele barei de fundal
+            service.danRestoreFromBackground()   // PIP revenit -> ascultarea se opreste si sunetul oprit de MUTE revine
+            danMenuByMute = false                // PIP nerevenit (pauza, fara PIP in afara) -> MUTE ramane MUTE
+            return
+        }
         val view = danMenuView() ?: return
         view.findViewById<View>(R.id.popup_menu_row)?.visibility = View.VISIBLE
-        if (menuAccessibility != null) view.findViewById<View>(R.id.popup_menu_accessibility)?.visibility = View.VISIBLE
+        menuAccessibility?.visibility = View.VISIBLE
+        if (org.videolan.resources.AndroidDevices.isTv) view.findViewById<View>(R.id.popup_menu_background)?.visibility = View.VISIBLE
         view.setMenuActive(true)
         view.findViewById<View>(R.id.popup_menu_expand)?.requestFocus()
         updateDoubleBackHint()   // Dan (2026-12-26): in afara, fara accesibilitate -> "Reapasa HOME sau BACK"
@@ -1475,11 +1630,24 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         return v === root
     }
 
-    private fun hideMenu() {
+    /** Meniul ferestrei PIP sau butoanele barei de fundal (Google TV) sunt deschise */
+    private fun danAnyMenuOpen() = danMenuView()?.danIsMenuActive() == true || service.danBarMenuOpen
+
+    /** Dan (2026-12-31): textul barei de fundal; null = nu exista o comanda care sa o deschida (accesibilitate) -> fara bara */
+    fun danBarHint(): CharSequence? =
+            if (!danHomeOpensMenu()) null
+            else danKeysBold(if (service.danBarMenuOpen) danExitHint() else danBaseHint())
+
+    /** X din bara de fundal = X din meniul PIP */
+    fun danBarStop() { hideMenu(); stopPlayback() }
+
+    fun hideMenu() {
         danRestoreSound()
+        if (danBackgroundKeys) service.danCloseBarMenu()
         val view = danMenuView() ?: return
         view.findViewById<View>(R.id.popup_menu_row)?.visibility = View.GONE
-        view.findViewById<View>(R.id.popup_menu_accessibility)?.visibility = View.GONE
+        menuAccessibility?.visibility = View.GONE
+        view.findViewById<View>(R.id.popup_menu_background)?.visibility = View.GONE
         view.setMenuActive(false)
         updateDoubleBackHint()
     }
@@ -1527,47 +1695,9 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             else org.videolan.resources.util.DanThemeColors.color(service, Settings.getInstance(service).getString(org.videolan.tools.KEY_DAN_PIP_FRAME_COLOR, null)
             ?: Settings.getInstance(service).getString(org.videolan.tools.KEY_DAN_BUTTON_COLOR, "green"))
 
-    // Dan (2026-09-20): eticheta ecranului de Accesibilitate, luata de la sistem (tradusa
-    // automat), cu litere mici. null = device-ul nu are acel ecran, deci randul nu se afiseaza.
-    private fun systemAccessibilityLabel(): String? {
-        val pm = service.packageManager
-        val info = pm.resolveActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS), 0)
-                ?: return null
-        // Dan (2026-09-20, corectie): loadLabel() da eticheta ACTIVITATII, adica "Setari" - gresit.
-        // Textul corect e chiar sirul sectiunii de Accesibilitate din pachetul de Setari al
-        // sistemului, deci apare exact ca in meniul Android, tradus.
-        val pkg = info.activityInfo?.packageName
-        if (pkg != null) runCatching {
-            val res = pm.getResourcesForApplication(pkg)
-            for (name in arrayOf("accessibility_settings", "accessibility_settings_title",
-                    "accessibility_menu_title", "accessibility_category_title")) {
-                val id = res.getIdentifier(name, "string", pkg)
-                if (id != 0) {
-                    val s = res.getString(id)
-                    if (s.isNotBlank()) return s.lowercase()
-                }
-            }
-        }
-        // Dan (2026-09-20, corectie): rezerva NU mai e eticheta activitatii. Pe unele ROM-uri de
-        // TV (confirmat pe Xiaomi MiTV) pachetul com.android.tv.settings nu are niciunul dintre
-        // sirurile de mai sus, iar eticheta activitatii e literal "Setari" - cuvant gresit si
-        // derutant in meniul ferestrei. Cand sistemul nu ne da cuvantul lui, folosim propriul
-        // text tradus. Acolo unde sirul sistemului exista (ex. Google TV Streamer), nu se
-        // schimba nimic - acela are prioritate.
-        return service.getString(R.string.dan_pip_accessibility_fallback).lowercase()
-    }
+    private fun isPipAccessibilityEnabled(): Boolean = danAccessibility?.isEnabled(service) == true
 
-    // Dan (2026-11-21): serviciul "Dan player PIP" e activat in Setari -> Accesibilitate?
-    private fun isPipAccessibilityEnabled(): Boolean {
-        val enabled = android.provider.Settings.Secure.getString(service.contentResolver,
-                android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
-        return enabled.split(':').any {
-            val cn = android.content.ComponentName.unflattenFromString(it)
-            cn != null && cn.packageName == service.packageName &&
-                    cn.className == org.videolan.vlc.DanPipAccessibilityService::class.java.name
-        }
-    }
-
+    // Dan (2026-12-28): tot ce urmeaza despre "activeaza ... in accesibilitate" e valabil doar cu modulul optional in pachet.
     // Dan (2026-11-21): activat -> "apasa dublu back" (ca pana acum). Neactivat -> se adauga
     // "activeaza Dan player PIP in accesibilitate", cu numele serviciului exact ca in Setari si
     // cuvantul accesibilitate luat din Setarile sistemului, cu litera mica, colorat albastru.
@@ -1581,7 +1711,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
     private val hintSwitch = object : Runnable {
         override fun run() {
             val hint = doubleBackHint ?: return
-            if (isPipAccessibilityEnabled() || !danOutsideApp()) return
+            if (danAccessibility == null || isPipAccessibilityEnabled() || !danOutsideApp()) return
             // Dan (2026-11-28): (26.12: timpii lui Dan) "activeaza..." sta 10 s, "apasa HOME" sta 8 s; cu meniul deschis se comuta
             // doar cat mesajul e si in mijlocul ecranului, din 2 in 2 s (ambele texte)
             val showEnableNext = !hintShowsEnable
@@ -1594,32 +1724,45 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
 
     // Dan (2026-12-25): in afara playerului, fara accesibilitate -> "apasa HOME"; altfel "apasa dublu back"
     private fun danBaseHint(): String =
-            service.getString(if (!danHomeOpensMenu()) R.string.dan_pip_double_back_hint else R.string.dan_pip_home_hint)
+            if (!org.videolan.resources.AndroidDevices.isTv) service.getString(R.string.dan_pip_touch_hint)   // Dan (2026-12-29): telefon/tableta
+            else if (!danHomeOpensMenu()) service.getString(R.string.dan_pip_double_back_hint)
+            else when (danPipControl()) {   // Dan (2026-12-28)
+                org.videolan.tools.DAN_PIP_CONTROL_VOLUME_2 -> service.getString(R.string.dan_pip_fast_hint, "2x VOLUME")
+                org.videolan.tools.DAN_PIP_CONTROL_VOLUME_OPPOSITE -> service.getString(R.string.dan_pip_fast_hint, org.videolan.tools.DAN_PIP_LABEL_VOLUME_OPPOSITE)
+                org.videolan.tools.DAN_PIP_CONTROL_VOLUME_1 -> service.getString(R.string.dan_pip_one_key_hint, "1x VOLUME")
+                org.videolan.tools.DAN_PIP_CONTROL_MUTE -> service.getString(R.string.dan_pip_one_key_hint, "MUTE")
+                org.videolan.tools.DAN_PIP_CONTROL_CARD -> service.getString(R.string.dan_pip_system_card_hint)   // Dan (2026-12-31)
+                else -> service.getString(R.string.dan_pip_one_key_hint, "HOME")   // Dan (2026-12-30): era "HOME sau MUTE"
+            }
 
-    /* Dan (2026-12-26): peste alte aplicatii, fara accesibilitate - banda putin mai opaca (50% -> 70%) si doar numele tastei
+    /* Dan (2026-12-26): peste alte aplicatii, fara accesibilitate - banda alba, 30% transparenta (Dan 2026-12-31; era portocalie), si doar numele tastei
      * ingrosat; cu meniul deschis din HOME sau MUTE scrie "Apasa BACK ca sa iesi". In rest, banda ca pana acum. */
     private fun danSetHint(hint: android.widget.TextView, enable: Boolean) {
         val outside = danHomeOpensMenu()
         (hint.background?.mutate() as? android.graphics.drawable.GradientDrawable)
-                ?.setColor(if (outside) 0xB3F6CFA8.toInt() else 0x80F6CFA8.toInt())
+                ?.setColor(if (outside) DAN_OUTSIDE_BAND else 0x80F6CFA8.toInt())
         val keys = outside && !enable
         hint.typeface = android.graphics.Typeface.create(hint.typeface,
                 if (keys) android.graphics.Typeface.NORMAL else android.graphics.Typeface.BOLD)
         if (!keys) {
-            hint.text = if (enable) enableHintText() else danBaseHint()
+            hint.text = if (enable) danAccessibility?.enableHint(service) ?: danBaseHint() else danBaseHint()
             return
         }
         hint.text = danKeysBold(if (danMenuView()?.danIsMenuActive() == true) danExitHint() else danBaseHint())
     }
 
-    /** Mesajul cat e deschis meniul: "Apasa BACK ca sa iesi" (varianta veche: "Reapasa HOME sau BACK"). */
+    /** Mesajul cat e deschis meniul: "Reapasa HOME sau BACK" / "Reapasa MUTE sau BACK" (doar cu BACK: "Apasa BACK ca sa iesi"). */
     private fun danExitHint(): String =
-            if (!DAN_HOME_CLOSES_MENU) service.getString(R.string.dan_pip_back_exit_hint, "BACK")
-            else service.getString(R.string.dan_pip_press_again_hint, if (danMenuByMute) "MUTE" else "HOME", "BACK")
+            when {
+                !DAN_HOME_CLOSES_MENU -> service.getString(R.string.dan_pip_back_exit_hint, "BACK")
+                danMenuByMute -> service.getString(R.string.dan_pip_press_again_hint, "MUTE", "BACK")
+                danPipControl() == org.videolan.tools.DAN_PIP_CONTROL_HOME -> service.getString(R.string.dan_pip_press_again_hint, "HOME", "BACK")
+                else -> service.getString(R.string.dan_pip_back_exit_hint, "BACK")   // meniu ramas deschis din player
+            }
 
     private fun danKeysBold(message: String): CharSequence {
         val text = android.text.SpannableString(message)
-        for (k in arrayOf("HOME", "MUTE", "BACK")) {
+        for (k in arrayOf("HOME", "MUTE", org.videolan.tools.DAN_PIP_LABEL_VOLUME_OPPOSITE, "2x VOLUME", "1x VOLUME", "VOLUME", "BACK")) {
             val start = text.indexOf(k)
             if (start >= 0) text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
                     start, start + k.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -1634,7 +1777,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
 
     private fun danCenterMessage() {
         val show = danMenuView()?.danIsMenuActive() == true && danHomeOpensMenu() &&
-                Settings.getInstance(service).getBoolean(org.videolan.tools.KEY_DAN_PIP_CENTER_MSG, true)   // implicit pornita (Dan 2026-12-27)
+                Settings.getInstance(service).getBoolean(org.videolan.tools.KEY_DAN_PIP_CENTER_MSG, false)   // implicit oprita (Dan 2026-12-28)
         if (show == (danCenterView != null)) return
         val wm = service.getSystemService(android.content.Context.WINDOW_SERVICE) as android.view.WindowManager
         danCenterView?.let {
@@ -1667,18 +1810,6 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         }
     }
 
-    private fun enableHintText(): CharSequence {
-        val acc = systemAccessibilityLabel()
-                ?: service.getString(R.string.dan_pip_accessibility_fallback).lowercase()
-        val full = service.getString(R.string.dan_pip_enable_hint,
-                service.getString(R.string.dan_pip_accessibility_label), acc)
-        val text = android.text.SpannableString(full)
-        val start = full.lastIndexOf(acc)
-        if (start >= 0) text.setSpan(android.text.style.ForegroundColorSpan(0xFF1565C0.toInt()),
-                start, start + acc.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        return text
-    }
-
     private fun updateDoubleBackHint() {
         danCenterMessage()
         val hint = doubleBackHint ?: return
@@ -1692,7 +1823,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         // Dan (2026-12-25): "activeaza ... in accesibilitate" doar in afara playerului; cu meniul deschis doar daca mesajul
         // "Reapasa" e si in mijlocul ecranului (2026-12-26)
         val center = danCenterView != null
-        if ((center || danMenuView()?.danIsMenuActive() != true) && !isPipAccessibilityEnabled() && danOutsideApp())
+        if (danAccessibility != null && (center || danMenuView()?.danIsMenuActive() != true) && !isPipAccessibilityEnabled() && danOutsideApp())
             hintHandler.postDelayed(hintSwitch, if (center) 2000L else 8000L)
     }
 
@@ -1734,9 +1865,11 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         // inchide acum si se redeschide la iesirea din playerul audio (BACK, Home) - vezi
         // PlaybackService.closePopupForAudioPlayer(). Playerul video ar reincarca lista, iar
         // playIndex ar redeschide fereastra peste el -> crash.
-        if (org.videolan.resources.AndroidDevices.isTv && service.hasMedia() && !service.hasVideoToShow) {
+        // Dan (2026-12-30): si pe telefon/tableta (conditia isTv scoasa) - acelasi player ca din "Acum se reda".
+        if (service.hasMedia() && !service.hasVideoToShow) {
             val svc = service
             svc.closePopupForAudioPlayer()
+            PlaybackService.danOwnLaunchAt = android.os.SystemClock.uptimeMillis()   // Dan (2026-12-29): nu e iesire din program
             svc.applicationContext.startActivity(Intent().apply {
                 setClassName(svc.applicationContext, org.videolan.resources.TV_AUDIOPLAYER_ACTIVITY)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -1776,6 +1909,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
         val intent = Intent(service.applicationContext, VideoPlayerActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        PlaybackService.danOwnLaunchAt = android.os.SystemClock.uptimeMillis()   // Dan (2026-12-29): nu e iesire din program
         service.applicationContext.startActivity(intent)
     }
 
@@ -1821,6 +1955,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
     }
 
     private fun hideNotification() {
+        if (service.danPopupForegroundEnds()) return   // Dan (2026-12-29): telefon/tableta, linia din PIP; pe TV mereu false
         service.stopForegroundCompat()
     }
 
@@ -1846,6 +1981,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             // (au pista video) raman neschimbate.
             if (danSdr2SkipFlush) { danSdr2SkipFlush = false; Log.i(TAG, "PIP SDR 2: pista video pornita pe suprafata ferestrei (fara flush)") }
             else if ((service.currentMediaWrapper?.type == MediaWrapper.TYPE_VIDEO || service.videoTracksCount > 0)
+                    && !service.danFundalKept   // Dan (2026-12-30): revenire din "fundal" - imaginea vine de la cadrul-cheie pastrat, sunetul nu se taie
                     && danPipSdrJump(service) != false)   // Dan (2026-12-12): PIP SDR fara "Fara tranzitie" -> fara salt, sunet continuu
                 service.flush()
             updatePlayPauseIcon(service.isPlaying)
@@ -1874,7 +2010,7 @@ class PopupManager(private val service: PlaybackService) : PlaybackService.Callb
             return listOf("hevc", "h265", "h.265", "av1", "av01", "vp9", "vp90", "vp09", "h264", "h.264", "avc").any { c.contains(it) }
         }
         /** Dan (2026-12-26): false = cu meniul PIP deschis se iese doar cu BACK; true = si al doilea HOME / MUTE iese (varianta veche). */
-        private const val DAN_HOME_CLOSES_MENU = false
+        private const val DAN_HOME_CLOSES_MENU = true   // Dan (2026-12-28): pornita la cererea lui Dan
         const val PV_OFF = "off"
         const val PV_PIP_SDR = "pip_sdr"
         /** Dan (2026-12-16, varianta E): Open GL PIP - fereastra noua cu film video intra direct pe motor, care decide

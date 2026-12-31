@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">артка ике тапкыр басу - %2$s бүлегендә %1$s кабызу</string>
+    <string name="dan_pip_enable_hint">%2$s бүлегендә %1$s кабызу</string>
+    <string name="dan_pip_accessibility_fallback">керү мөмкинлеге</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Артка ике тапкыр тиз басу PIP тәрәзәсе менюсын ача, хәтта системада яки башка кушымтада булганда да</string>
+</resources>

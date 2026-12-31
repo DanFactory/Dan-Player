@@ -59,11 +59,6 @@
     <string name="dan_block_protection_msg">Zaščita pred sesutjem je ustavila medij</string>
     <string name="dan_pip_center_msg_title">Sporočilo PIP v Google Launcherju</string>
     <string name="dan_pip_outside_title">PIP zunaj predvajalnika</string>
-    <string name="dan_pip_double_back_hint_enable">dvakrat pritisnite nazaj – omogočite %1$s v %2$s</string>
-    <string name="dan_pip_enable_hint">omogočite %1$s v %2$s</string>
-    <string name="dan_pip_accessibility_fallback">dostopnost</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Hitro dvojno pritisnite nazaj, da odprete meni okna PIP, tudi ko ste v sistemskem vmesniku ali v drugi aplikaciji</string>
     <string name="direct_network_open">Neposredno odpiranje iz omrežja</string>
     <string name="direct_network_open_warning">Ko upravitelj datotek odpre video prek lokalnega posrednika, poskuša prepoznati pravo omrežno lokacijo (iz obstoječih omrežnih virov) in ga predvaja neposredno. Poskusno.</string>
     <string name="ra_output">Izhod zvoka</string>
@@ -230,4 +225,24 @@
     <string name="dan_color_honey_yellow">Medeno rumena</string>
     <string name="dan_color_cafe_au_lait_beige">Bež bele kave</string>
     <string name="dan_color_cappuccino_brown">Kapučino rjava</string>
+    <string name="dan_subs_ignore_year">Prezri leto</string>
+    <string name="dan_pip_control_title">Zunanji nadzor PIP</string>
+    <string name="dan_pip_one_key_hint">Pritisnite %1$s</string>
+    <string name="dan_pip_fast_hint">Hitro pritisnite %1$s</string>
+    <string name="dan_pip_to_background">ozadje</string>
+    <string name="dan_pip_exit_background_title">Zunaj predvajalnika pojdi v ozadje</string>
+    <string name="dan_pip_background_bar_title">Vrstica v ozadju</string>
+    <string name="dan_pip_ask_title">Picture in Picture zunaj aplikacije</string>
+    <string name="dan_pip_ask_off">Zunanji PIP onemogočen</string>
+    <string name="dan_pip_ext_title">Zunanji PIP</string>
+    <string name="dan_pip_ext_full">Polno</string>
+    <string name="dan_pip_ext_control">Upravljanje</string>
+    <string name="dan_pip_system_card">Sistemska kartica</string>
+    <string name="dan_pip_system_card_hint">Odpri prek sistemske kartice</string>
+    <string name="dan_pip_ask_background">Zunanji PIP v ozadju</string>
+    <string name="dan_pip_ask_command">Upravljanje zunanjega Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Dvojni BACK - različica Google Store (prek dostopnosti)</string>
+    <string name="dan_pip_ask_volume_note">(priporočeno za TV ali naprave, katerih daljinec ni nastavljen za TV)</string>
+    <string name="dan_playlist_save_failure">Pri shranjevanju seznama predvajanja je šlo nekaj narobe</string>
+    <string name="dan_announce_playback">Obvesti sistem o predvajanju</string>
 </resources>

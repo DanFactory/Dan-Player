@@ -231,6 +231,8 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
                 binding.mediaList.layoutParams = it
             }
         }
+        danFixedRows()
+        DanTouchPlaylist.setup(binding)   // telefon/tableta: margini si marimi; pe TV nu face nimic
         // Dan (2026-09-24): lista si randul de comenzi coboara DOAR cat timp ruleaza fereastra
         // PIP, ca sa-i faca loc sus-stanga; cand nu ruleaza, stau sus ca inainte. Coborarea e o
         // valoare FIXA din resurse, nu citita din pozitia ferestrei - ea se aseaza animat si ar
@@ -365,7 +367,8 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
         }
 
         if (item.itemType != MediaLibraryItem.TYPE_PLAYLIST) {
-            binding.delete.visibility = View.GONE
+            // Dan (2026-12-30): locul butonului ramane, altfel butoanele nu mai cad pe coloanele pieselor (albumele n-au coloana de stergere)
+            binding.delete.visibility = if (item.itemType == MediaLibraryItem.TYPE_ALBUM) View.GONE else View.INVISIBLE
         }
 
         PlaylistManager.currentPlayedMedia.observe(this) { media ->
@@ -414,17 +417,10 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
             val idx = if (nowId != -1L) adapter.getItemPosition(nowId) else -1
             if (idx < 0) return@setOnClickListener
             adapter.focusItem(idx)
-            val itemPx = (48 * resources.displayMetrics.density).toInt()
             binding.mediaList.post {
                 val lm = binding.mediaList.layoutManager as? LinearLayoutManager ?: return@post
-                lm.scrollToPositionWithOffset(idx, (binding.mediaList.height - itemPx) / 2 - itemPx)
+                lm.scrollToPositionWithOffset(idx, danCenterOffset())
             }
-        }
-        // Dan (2026-11-24): butonul cu rezolutia miniaturilor -> direct ecranul "Rezolutie miniaturi".
-        // Textul se actualizeaza in onResume (la intoarcerea din Setari arata noua valoare).
-        binding.thumbWidth.setOnClickListener {
-            startActivity(Intent(this, org.videolan.television.ui.preferences.PreferencesActivity::class.java)
-                    .putExtra(org.videolan.television.ui.preferences.TvSettings.EXTRA_OPEN_THUMB_WIDTH, true))
         }
         // eticheta "Redare" sub buton, doar cat are focusul
         binding.nowPlaying.setOnFocusChangeListener { v, hasFocus ->
@@ -458,7 +454,6 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
         binding.albumTitle.setTextColor(danTitleColor)
         binding.albumSubtitle.setTextColor(danTitleColor)
         binding.albumTotalTime.setTextColor(danTimeColor)
-        binding.thumbWidth.setTextColor(danButtonsColor)
         binding.nowPlayingLabel.setTextColor(danButtonsColor)
         danTintHeaderButtons()
     }
@@ -695,17 +690,16 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
             if (nowIdx < 0 && danProvisionalFocus) return   // focus provizoriu deja pe prima piesa (nu-l mai mutam)
             if (nowIdx >= 0) {
                 adapter.focusItem(nowIdx)
-                val itemPx = (48 * resources.displayMetrics.density).toInt()
                 // Dan: cu un rand mai sus de centru (la cerere - lista cu numar par de piese
                 // nu se poate centra exact pe randul portocaliu).
                 // Dan (2026-12-08): pozitia se aplica ACUM, in acelasi pas cu lista (inainte de primul ei cadru) - cu
                 // post{} se aplica DUPA primul cadru: lista aparea de sus si sarea un rand (inregistrare Nokia, cadrele 20-25).
                 val lm = binding.mediaList.layoutManager as? LinearLayoutManager
                 if (lm != null && binding.mediaList.height > 0)
-                    lm.scrollToPositionWithOffset(nowIdx, (binding.mediaList.height - itemPx) / 2 - itemPx)
+                    lm.scrollToPositionWithOffset(nowIdx, danCenterOffset())
                 else binding.mediaList.post {
                     (binding.mediaList.layoutManager as? LinearLayoutManager)
-                            ?.scrollToPositionWithOffset(nowIdx, (binding.mediaList.height - itemPx) / 2 - itemPx)
+                            ?.scrollToPositionWithOffset(nowIdx, danCenterOffset())
                 }
             } else {
                 adapter.focusItem(0)
@@ -730,7 +724,7 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
         if (requestCode == REQUEST_DELETE_PLAYLIST) {
             if (resultCode == ConfirmationTvActivity.ACTION_ID_POSITIVE) {
                 if (!isRealPlaylist()) return
-                (viewModel.playlist as Playlist).delete()
+                (viewModel.playlist as Playlist).let { it.delete(); MediaUtils.danPlaylistDeleted(it.id) }
                 finish()
             }
         }
@@ -738,7 +732,6 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
 
     override fun onResume() {
         super.onResume()
-        binding.thumbWidth.text = "${org.videolan.vlc.util.ThumbnailsProvider.REST_THUMB_WIDTH}p"
         // Dan: la playlist, NU fundal dinamic din imaginile pieselor - ramane culoarea simpla de
         // fundal. Albumele raman neschimbate (fundal dinamic ca inainte).
         // Dan (2026-09-26): "media" e tot o lista de redare pentru utilizator, doar ca nu e una din
@@ -893,10 +886,60 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
      * Valoarea e fixa, din resurse. NU se citeste pozitia reala a ferestrei: ea se aseaza animat,
      * deci la prima deschidere ar fi citita cea veche.
      */
+    /** telefon/tableta: unde incepe lista fara locul facut pentru PIP = banda de sus din xml, fixa (nu pozitia de moment a listei) */
+    private fun danListTop() = binding.spacer.layoutParams.height
+
+    /**
+     * Dan (2026-12-30): numar FIX de randuri intregi pe ecran, la toate (TV, telefon, tableta), cu sau fara PIP, si la capatul
+     * listei. Inaltimea listei = multiplu de rand: ce nu ajunge pentru inca un rand ramane liber jos. Se verifica inaintea
+     * fiecarui cadru; daca locul s-a schimbat (PIP, rotire), cadrul vechi nu se mai deseneaza.
+     */
+    private fun danFixedRows() {
+        val list = binding.mediaList
+        list.setPadding(list.paddingLeft, 0, list.paddingRight, 0)
+        val row = DanTouchPlaylist.rowHeightPx(this).coerceAtLeast(1)
+        // Dan (2026-12-30): pe TV fara fasie goala jos - restul coboara lista (si butoanele, legate de ea), ultimul rand sta pe margine
+        val onTop = Settings.device.isTv
+        list.viewTreeObserver.addOnPreDrawListener {
+            val lp = list.layoutParams as ViewGroup.MarginLayoutParams
+            val now = if (onTop) lp.topMargin - danPipRoom else lp.bottomMargin
+            val room = list.height + now
+            val rest = if (list.isLayoutRequested || room < row) now else room % row
+            if (rest == now) {
+                // la pornirea PIP Android tine randul cu focus pe ecran si decaleaza lista cu cativa pixeli -> inapoi pe rand intreg
+                val top = list.getChildAt(0)?.top ?: 0
+                val off = ((top % row) + row) % row
+                if (off != 0 && !list.isLayoutRequested && list.scrollState == RecyclerView.SCROLL_STATE_IDLE)
+                    list.scrollBy(0, if (off <= row / 2) off else off - row)
+                true
+            }
+            else {
+                if (onTop) lp.topMargin = danPipRoom + rest else lp.bottomMargin = rest
+                list.layoutParams = lp
+                false
+            }
+        }
+        // cu degetul, lista se opreste mereu pe un rand intreg; pe TV sageata o muta deja rand cu rand
+        if (!Settings.device.isTv) org.videolan.television.ui.DanStartSnap().attachToRecyclerView(list)
+    }
+
+    /** locul piesei care se reda la centrare: un rand mai sus de mijloc, in randuri intregi */
+    private fun danCenterOffset(): Int {
+        val row = DanTouchPlaylist.rowHeightPx(this).coerceAtLeast(1)
+        return ((binding.mediaList.height / row - 1) / 2 - 1).coerceAtLeast(0) * row
+    }
+
+    private var danPipRoom = 0   // locul facut acum pentru PIP, fara restul de rand (danFixedRows)
+
     private fun applyPipRoom(pipOpen: Boolean) {
-        val room = if (pipOpen) resources.getDimensionPixelSize(R.dimen.dan_playlist_list_top_offset) else 0
+        val room = if (!pipOpen) 0
+                else if (Settings.device.isTv) resources.getDimensionPixelSize(R.dimen.dan_playlist_list_top_offset)
+                // Dan (2026-12-29): telefon/tableta - lista incepe sub fereastra PIP (rama + banda de text = 36dp cu tot cu gol)
+                else (org.videolan.television.ui.HistoryRowMetrics.cardImageTopPx(this) + org.videolan.television.ui.HistoryRowMetrics.cardHeightPx(this) +
+                        (36 * resources.displayMetrics.density).toInt() + DanTouchPlaylist.buttonsRoomPx(this) - danListTop()).coerceAtLeast(0)
         (binding.mediaList.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
-            if (it.topMargin == room) return
+            if (danPipRoom == room) return
+            danPipRoom = room
             it.topMargin = room
             binding.mediaList.layoutParams = it
         }
@@ -916,9 +959,8 @@ class MediaListActivity : BaseTvActivity(), ITVEventsHandler {
         val last = lm.findLastCompletelyVisibleItemPosition()
         if (first != RecyclerView.NO_POSITION && last != RecyclerView.NO_POSITION
                 && idx in first..last) return
-        val itemPx = (48 * resources.displayMetrics.density).toInt()
         binding.mediaList.post {
-            lm.scrollToPositionWithOffset(idx, (binding.mediaList.height - itemPx) / 2 - itemPx)
+            lm.scrollToPositionWithOffset(idx, danCenterOffset())
         }
     }
 

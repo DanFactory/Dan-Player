@@ -1,4 +1,4 @@
-# What Dan Player V1 is, and what it adds
+# What Dan Player V1.60 is, and what it adds
 
 *[Română](DESCRIERE.md)* · [README](README.md)
 

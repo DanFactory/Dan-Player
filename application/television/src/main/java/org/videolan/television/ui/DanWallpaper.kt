@@ -419,7 +419,13 @@ class DanWallpaperController(private val owner: LifecycleOwner, private val ctxO
         if (l != null && image.drawable == null) image.setImageDrawable(l)
         updateAnimation()
     }
-    override fun onPause(owner: LifecycleOwner) {
+    // Dan (2026-12-30): sub "Fluxuri" / "Adaugare server" / file manager-ul de la Wallpaper (transparente, DanScreenBehind)
+    // wallpaper-ul se vede in continuare -> animatia merge dupa aceleasi reguli; se opreste abia cand ecranul nu se mai vede
+    override fun onPause(owner: LifecycleOwner) { if (org.videolan.vlc.util.DanScreenBehind.content == null) pauseAnimation() }
+    override fun onStop(owner: LifecycleOwner) { if (resumed) pauseAnimation() }
+    override fun onStart(owner: LifecycleOwner) { if (org.videolan.vlc.util.DanScreenBehind.content != null) onResume(owner) }
+
+    private fun pauseAnimation() {
         resumed = false; updateAnimation()
         // Dan (2026-12-21): JSON (Lottie) - ecranul nu se mai vede -> animatia oprita si DESPRINSA de pe ecran. Lottie are
         // regula proprie "ascunsa in mers -> porneste singura cand se vede din nou", peste regulile noastre (film in PIP,

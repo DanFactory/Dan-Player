@@ -1,3 +1,15 @@
+/*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
 /**
  * @file display.c
  * @brief OpenGL video output module
@@ -140,6 +152,14 @@ static bool DanLightGeom(vout_display_t *vd, vout_display_sys_t *sys, const vout
          * ~4,5 ori mai lat decat fereastra: textura de 2,5 ori mai mare, apoi media punctelor. */
         if (sys->b_dan_tex && i_film > (uint64_t) w * h * 20)
             mult = 25;
+#ifdef __ANDROID__
+        /* Dan (2026-12-30): si filmele SDR de 1080p (de ~14 ori mai multe puncte decat fereastra): cu o singura citire pe punct
+         * contururile subtiri ale desenelor animate (Captain Fall) se rupeau. HDR (Open GL PIP) si 720p: ca inainte. */
+        else if (sys->b_dan_tex && i_film > (uint64_t) w * h * 10
+              && vd->fmt.transfer != TRANSFER_FUNC_SMPTE_ST2084 && vd->fmt.transfer != TRANSFER_FUNC_HLG
+              && !dan_hdr_kind_wide(dan_var_get_int(VLC_OBJECT(vd->obj.libvlc), DAN_HDR_KIND_VAR, DAN_HDR_SDR)))
+            mult = 25;
+#endif
     }
     else if (sys->i_dan_q_full < 100 && i_short >= 64)
         num = sys->i_dan_q_full, den = 100;
@@ -235,7 +255,7 @@ static int Open (vlc_object_t *obj)
         {
             const bool b_hdr_known = vd->fmt.transfer == TRANSFER_FUNC_SMPTE_ST2084
                                   || vd->fmt.transfer == TRANSFER_FUNC_HLG;
-            if (!b_hdr_known && dan_var_get_int(p_dan_lib, DAN_SRC_SDR_VAR, 0) == 1)
+            if (!b_hdr_known && dan_film_is_sdr(p_dan_lib))
             {
                 /* Dan (2026-12-23): Setari imagine / claritate HW (--dan-hw-adjust) cu film SDR -> si in PIP pe gles2 cu
                  * motorul de imagine (doar HDR ramane protejat, regula Nr.66) - mai jos, blocul motorului de imagine. */
@@ -267,7 +287,7 @@ static int Open (vlc_object_t *obj)
             || (vd->fmt.transfer == TRANSFER_FUNC_HLG)
             || (vd->fmt.transfer == TRANSFER_FUNC_UNDEF && vd->fmt.primaries == COLOR_PRIMARIES_BT2020)
             || (i_hdr_kind >= 0 && dan_hdr_kind_wide(i_hdr_kind));
-        const bool b_sure_sdr = !b_hdr && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1;
+        const bool b_sure_sdr = !b_hdr && dan_film_is_sdr(p_lib);
         dan_var_set_int(p_lib, DAN_VOUT_DIRECT_VAR, b_sure_sdr ? 1 : 0);
         if (!b_sure_sdr)
         {
@@ -303,7 +323,7 @@ static int Open (vlc_object_t *obj)
                 || (vd->fmt.transfer == TRANSFER_FUNC_HLG)
                 || (vd->fmt.transfer == TRANSFER_FUNC_UNDEF && vd->fmt.primaries == COLOR_PRIMARIES_BT2020)
                 || (i_hdr_kind >= 0 && dan_hdr_kind_wide(i_hdr_kind));
-            const bool b_sure_sdr = !b_hdr && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1;
+            const bool b_sure_sdr = !b_hdr && dan_film_is_sdr(p_lib);
             b_dan_709_hdr = !b_sure_sdr;
             dan_var_set_int(p_lib, "dan-709-hdr", b_dan_709_hdr ? 1 : 0);
             /* afisajul ramas de la filmul anterior se refoloseste doar pe acelasi drum (video_output.c) */
@@ -379,7 +399,7 @@ static int Open (vlc_object_t *obj)
         if (dan_over_1080p(VLC_OBJECT(vd), &vd->source) && var_InheritBool(vd, "dan-hw-max1080"))
         {
             const bool b_orig = !b_converting
-                || (!b_hdr && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1);
+                || (!b_hdr && dan_film_is_sdr(p_lib));
             dan_var_set_int(p_lib, DAN_VOUT_DIRECT_VAR, b_orig ? 1 : 0);
             if (b_orig)
             {
@@ -395,7 +415,7 @@ static int Open (vlc_object_t *obj)
         if (i_dan_pv == 0 && var_InheritBool(vd, "dan-tonemap-only"))
         {
             const bool b_direct = !b_hdr
-                && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1;
+                && dan_film_is_sdr(p_lib);
             dan_var_set_int(p_lib, DAN_VOUT_DIRECT_VAR, b_direct ? 1 : 0);
             if (b_direct)
             {
@@ -490,11 +510,14 @@ static int Open (vlc_object_t *obj)
     sys->i_dan_log = 0;
     sys->i_dan_num = sys->i_dan_den = 1;
 #ifdef __ANDROID__
-    const int64_t i_q_pip = var_InheritInteger(vd, "dan-gles-pip");
-    const int64_t i_q_full = var_InheritInteger(vd, "dan-gles-full-pct");
+    /* Dan (2026-12-30): "Incarcare usoara GLES" doar la filmele HW. Filmul SW se bloca in PIP la inceput cu ea pornita (Nokia):
+     * la el ca si cum bifa ar fi oprita (procentele raman 100, contextul nu ramane conectat). */
+    const bool b_dan_hw = vd->fmt.i_chroma == VLC_CODEC_ANDROID_OPAQUE;
+    const int64_t i_q_pip = b_dan_hw ? var_InheritInteger(vd, "dan-gles-pip") : 100;
+    const int64_t i_q_full = b_dan_hw ? var_InheritInteger(vd, "dan-gles-full-pct") : 100;
     if (i_q_pip >= 10 && i_q_pip < 100)
         sys->i_dan_q_pip = i_q_pip;
-    const int64_t i_q_low = var_InheritInteger(vd, "dan-gles-pip-low");
+    const int64_t i_q_low = b_dan_hw ? var_InheritInteger(vd, "dan-gles-pip-low") : 100;
     if (i_q_low >= 10 && i_q_low < 100)
         sys->i_dan_q_low = i_q_low;
     const int64_t i_q_min = var_InheritInteger(vd, "dan-gles-pip-min");
@@ -518,10 +541,10 @@ static int Open (vlc_object_t *obj)
     DanLightGeom(vd, sys, vd->cfg);
     /* fara munca in plus la fiecare cadru + contextul tinut conectat: cu bifa "Incarcare usoara GLES" (si la 100%) sau cand limita Full Screen chiar
      * micsoreaza imaginea (nu pe un ecran de 1080p) */
-    if (var_InheritBool(vd, "dan-gles-light") || sys->i_dan_q_pip < 100 || sys->i_dan_num != sys->i_dan_den)
+    if (!b_dan_hw || var_InheritBool(vd, "dan-gles-light") || sys->i_dan_q_pip < 100 || sys->i_dan_num != sys->i_dan_den)
     {
         var_Create(sys->gl, "dan-gles-light", VLC_VAR_BOOL);
-        var_SetBool(sys->gl, "dan-gles-light", true);
+        var_SetBool(sys->gl, "dan-gles-light", b_dan_hw);   /* SW: "nu" scris aici acopera optiunea si pentru vout_helper.c / egl.c */
     }
 #endif
 
@@ -538,7 +561,7 @@ static int Open (vlc_object_t *obj)
 #ifdef __ANDROID__
     msg_Dbg(vd, "dan gles light: " "film %ux%u deschis pe GLES, %s, usoara %d, ales %u%%",
                         vd->source.i_visible_width, vd->source.i_visible_height, sys->b_dan_up ? "PIP" : "ecran intreg",
-                        var_InheritBool(vd, "dan-gles-light"), sys->i_dan_q_pip);
+                        var_InheritBool(sys->gl, "dan-gles-light"), sys->i_dan_q_pip);
     /* Dan (2026-12-26): la deschidere nimeni nu pune viewportul (cel implicit = toata fereastra); marirea pe placa video are
      * nevoie de locul filmului de la primul cadru, altfel filmul ramanea desenat la 100% */
     if (sys->vgl != NULL && ((sys->b_dan_up && (sys->b_dan_tex || sys->i_dan_num != sys->i_dan_den)) || sys->i_dan_num > sys->i_dan_den))

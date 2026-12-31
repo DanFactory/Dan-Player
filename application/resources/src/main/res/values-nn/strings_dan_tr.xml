@@ -340,11 +340,6 @@
     <string name="dan_block_protection_msg">Krasjvernet stoppa mediet</string>
     <string name="dan_pip_center_msg_title">PIP-melding i Google Launcher</string>
     <string name="dan_pip_outside_title">PIP utanfor spelaren</string>
-    <string name="dan_pip_double_back_hint_enable">dobbelttrykk på Tilbake – slå på %1$s i %2$s</string>
-    <string name="dan_pip_enable_hint">slå på %1$s i %2$s</string>
-    <string name="dan_pip_accessibility_fallback">tilgjenge</string>
-    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
-    <string name="dan_pip_accessibility_description">Rask dobbel Tilbake opnar PIP-vindaugemenyen, også når du er i systemgrensesnittet eller i ein annan app</string>
     <string name="persistent_incognito_mode">Vedvarande inkognitomodus</string>
     <string name="persistent_incognito_mode_summary">Hald inkognitomodus slått på også om appen startar på nytt</string>
     <string name="display_in_list">Vis i liste</string>
@@ -759,4 +754,24 @@
     <string name="dan_color_honey_yellow">Honninggul</string>
     <string name="dan_color_cafe_au_lait_beige">Café au lait-beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccinobrun</string>
+    <string name="dan_subs_ignore_year">Ignorer år</string>
+    <string name="dan_pip_control_title">Ekstern PIP-styring</string>
+    <string name="dan_pip_one_key_hint">Trykk på %1$s</string>
+    <string name="dan_pip_fast_hint">Trykk raskt på %1$s</string>
+    <string name="dan_pip_to_background">bakgrunn</string>
+    <string name="dan_pip_exit_background_title">Gå til bakgrunnen utanfor spelaren</string>
+    <string name="dan_pip_background_bar_title">Bakgrunnslinje</string>
+    <string name="dan_pip_ask_title">Picture in Picture utanfor appen</string>
+    <string name="dan_pip_ask_off">Ekstern PIP deaktivert</string>
+    <string name="dan_pip_ext_title">Ekstern PIP</string>
+    <string name="dan_pip_ext_full">Full</string>
+    <string name="dan_pip_ext_control">Kontroll</string>
+    <string name="dan_pip_system_card">Systemkort</string>
+    <string name="dan_pip_system_card_hint">Opne frå systemkortet</string>
+    <string name="dan_pip_ask_background">Ekstern PIP i bakgrunnen</string>
+    <string name="dan_pip_ask_command">Styr ekstern Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Dobbel BACK - Google Store-versjon (via tilgjenge)</string>
+    <string name="dan_pip_ask_volume_note">(tilrådd for TV eller boksar der fjernkontrollen ikkje er sett opp for TV-en)</string>
+    <string name="dan_playlist_save_failure">Noko gjekk gale då spelelista skulle lagrast</string>
+    <string name="dan_announce_playback">Meld avspeling til systemet</string>
 </resources>

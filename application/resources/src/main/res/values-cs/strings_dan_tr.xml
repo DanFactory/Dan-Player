@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">Ochrana proti pádu zastavila médium</string>
     <string name="dan_pip_center_msg_title">Zpráva PIP v Google Launcheru</string>
     <string name="dan_pip_outside_title">PIP mimo přehrávač</string>
-    <string name="dan_pip_double_back_hint_enable">dvojitě stiskněte zpět – povolte %1$s v %2$s</string>
-    <string name="dan_pip_enable_hint">povolte %1$s v %2$s</string>
-    <string name="dan_pip_accessibility_fallback">přístupnost</string>
-    <string name="dan_pip_accessibility_label">PIP přehrávače Dan</string>
-    <string name="dan_pip_accessibility_description">Rychlé dvojité stisknutí tlačítka zpět otevře nabídku okna PIP, i když jste v systémovém rozhraní nebo v jiné aplikaci</string>
     <string name="direct_network_open">Přímé otevírání ze sítě</string>
     <string name="direct_network_open_warning">Když správce souborů otevře video přes místní proxy, pokusí se rozpoznat skutečné síťové umístění (z vašich stávajících síťových zdrojů) a přehrát ho přímo. Experimentální.</string>
     <string name="remove_wallpaper">Smazat tapetu</string>
@@ -219,4 +214,24 @@
     <string name="dan_color_honey_yellow">Medově žlutá</string>
     <string name="dan_color_cafe_au_lait_beige">Béžová bílá káva</string>
     <string name="dan_color_cappuccino_brown">Kapučínově hnědá</string>
+    <string name="dan_subs_ignore_year">Ignorovat rok</string>
+    <string name="dan_pip_control_title">Externí ovládání PIP</string>
+    <string name="dan_pip_one_key_hint">Stiskněte %1$s</string>
+    <string name="dan_pip_fast_hint">Rychle stiskněte %1$s</string>
+    <string name="dan_pip_to_background">pozadí</string>
+    <string name="dan_pip_exit_background_title">Mimo přehrávač přejít na pozadí</string>
+    <string name="dan_pip_background_bar_title">Lišta na pozadí</string>
+    <string name="dan_pip_ask_title">Picture in Picture mimo aplikaci</string>
+    <string name="dan_pip_ask_off">Externí PIP vypnuto</string>
+    <string name="dan_pip_ext_title">Externí PIP</string>
+    <string name="dan_pip_ext_full">Úplné</string>
+    <string name="dan_pip_ext_control">Ovládání</string>
+    <string name="dan_pip_system_card">Systémová karta</string>
+    <string name="dan_pip_system_card_hint">Otevřít přes systémovou kartu</string>
+    <string name="dan_pip_ask_background">Externí PIP na pozadí</string>
+    <string name="dan_pip_ask_command">Ovládání externího Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Dvojité BACK - verze pro Google Store (přes usnadnění přístupu)</string>
+    <string name="dan_pip_ask_volume_note">(doporučeno pro TV nebo boxy, jejichž ovladač není nastaven na TV)</string>
+    <string name="dan_playlist_save_failure">Při ukládání seznamu skladeb se něco pokazilo</string>
+    <string name="dan_announce_playback">Oznamovat přehrávání systému</string>
 </resources>

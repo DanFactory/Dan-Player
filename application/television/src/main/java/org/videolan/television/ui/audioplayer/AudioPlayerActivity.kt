@@ -125,6 +125,8 @@ class AudioPlayerActivity : BaseTvActivity(),KeycodeListener, PlaybackService.Ca
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Dan (2026-12-29): selectia alba transparenta, ca in playlist (tema TV o are portocalie)
+        theme.applyStyle(org.videolan.vlc.R.style.ThemeOverlay_Dan_PlayerSelection, true)
         danFromOutside = intent.getBooleanExtra(org.videolan.resources.EXTRA_DAN_FROM_OUTSIDE, false)
         binding = DataBindingUtil.setContentView(this, R.layout.tv_audio_player)
         settings = Settings.getInstance(this)

@@ -54,11 +54,6 @@
     <string name="dan_block_protection_msg">當機保護已停止播放媒體</string>
     <string name="dan_pip_center_msg_title">Google Launcher 中的 PIP 提示</string>
     <string name="dan_pip_outside_title">播放器外的子母畫面</string>
-    <string name="dan_pip_double_back_hint_enable">連按兩次返回 – 在 %2$s 中啟用 %1$s</string>
-    <string name="dan_pip_enable_hint">在 %2$s 中啟用 %1$s</string>
-    <string name="dan_pip_accessibility_fallback">無障礙</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">快速連按兩次返回鍵即可開啟 PIP 視窗選單，即使您位於系統介面或其他應用程式中</string>
     <string name="direct_network_open">直接開啟網路來源</string>
     <string name="direct_network_open_warning">當檔案管理器透過本機 Proxy 開啟影片時，嘗試辨識實際的網路位置（取自現有的網路來源），並改為直接播放。實驗性功能。</string>
     <string name="ra_output">音訊輸出</string>
@@ -222,4 +217,24 @@
     <string name="dan_color_honey_yellow">蜂蜜黃</string>
     <string name="dan_color_cafe_au_lait_beige">咖啡牛奶米色</string>
     <string name="dan_color_cappuccino_brown">卡布奇諾棕</string>
+    <string name="dan_subs_ignore_year">忽略年份</string>
+    <string name="dan_pip_control_title">外部子母畫面控制</string>
+    <string name="dan_pip_one_key_hint">按 %1$s</string>
+    <string name="dan_pip_fast_hint">快速按 %1$s</string>
+    <string name="dan_pip_to_background">背景</string>
+    <string name="dan_pip_exit_background_title">離開播放器時轉入背景</string>
+    <string name="dan_pip_background_bar_title">背景控制列</string>
+    <string name="dan_pip_ask_title">應用程式外的 Picture in Picture</string>
+    <string name="dan_pip_ask_off">外部子母畫面已停用</string>
+    <string name="dan_pip_ext_title">外部子母畫面</string>
+    <string name="dan_pip_ext_full">完整</string>
+    <string name="dan_pip_ext_control">控制</string>
+    <string name="dan_pip_system_card">系統卡片</string>
+    <string name="dan_pip_system_card_hint">從系統卡片開啟</string>
+    <string name="dan_pip_ask_background">外部子母畫面在背景</string>
+    <string name="dan_pip_ask_command">控制外部 Picture in Picture:</string>
+    <string name="dan_pip_ask_store">按兩下 BACK - Google Store 版本 (透過無障礙功能)</string>
+    <string name="dan_pip_ask_volume_note">(建議用於電視或遙控器未設定為控制電視的盒子)</string>
+    <string name="dan_playlist_save_failure">儲存播放清單時發生錯誤</string>
+    <string name="dan_announce_playback">向系統通告播放</string>
 </resources>

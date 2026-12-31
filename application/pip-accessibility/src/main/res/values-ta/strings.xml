@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">பின் பொத்தானை இருமுறை அழுத்தவும் – %2$s இல் %1$s ஐ இயக்கு</string>
+    <string name="dan_pip_enable_hint">%2$s இல் %1$s ஐ இயக்கு</string>
+    <string name="dan_pip_accessibility_fallback">அணுகல்தன்மை</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">கணினி இடைமுகத்திலோ அல்லது வேறொரு பயன்பாட்டிலோ இருந்தாலும், விரைவான இருமுறை பின் அழுத்தம் PIP சாளர மெனுவைத் திறக்கும்</string>
+</resources>

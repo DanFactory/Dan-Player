@@ -19,19 +19,18 @@
             android:key="popup_force_legacy"
             android:summary="@string/popup_force_legacy_summary"
             android:title="@string/popup_force_legacy_title"/>
-    <CheckBoxPreference
-            app:singleLineTitle="false"
-            android:defaultValue="true"
-            android:dependency="popup_force_legacy"
-            android:key="dan_pip_outside_player"
-            android:title="@string/dan_pip_outside_title"/>
-
+    <!-- Dan (2026-12-29): "PIP in afara playerului" mutata in "Control PIP extern" (preferences_pip_control.xml) -->
     <!-- Dan (2026-12-26): la HOME, cat e deschis meniul PIP, "Apasa BACK ca sa iesi" si in mijlocul ecranului (PopupManager.danCenterMessage) -->
     <CheckBoxPreference
             app:singleLineTitle="false"
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:key="dan_pip_center_msg"
             android:title="@string/dan_pip_center_msg_title"/>
+    <!-- Dan (2026-12-28): tasta pentru meniul PIP in afara playerului: VOLUME / MUTE / MUTE + HOME (PreferencesPipControl) -->
+    <Preference
+            app:singleLineTitle="false"
+            android:key="dan_pip_control_menu"
+            android:title="@string/dan_pip_control_title"/>
     <!-- Bifa ascunsa (2026-09-26, PIP doar pe SurfaceView) - mutata impreuna cu "popup_force_legacy", de care depinde. -->
     <CheckBoxPreference
             app:singleLineTitle="false"

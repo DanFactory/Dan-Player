@@ -263,11 +263,6 @@
     <string name="dan_block_protection_msg">ക്രാഷ് സംരക്ഷണം മീഡിയ നിർത്തി</string>
     <string name="dan_pip_center_msg_title">Google Launcher-ൽ PIP സന്ദേശം</string>
     <string name="dan_pip_outside_title">പ്ലെയറിന് പുറത്ത് PIP</string>
-    <string name="dan_pip_double_back_hint_enable">ബാക്ക് രണ്ടുതവണ അമർത്തുക – %2$s-ൽ %1$s പ്രവർത്തനക്ഷമമാക്കുക</string>
-    <string name="dan_pip_enable_hint">%2$s-ൽ %1$s പ്രവർത്തനക്ഷമമാക്കുക</string>
-    <string name="dan_pip_accessibility_fallback">ആക്സസിബിലിറ്റി</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">സിസ്റ്റം ഇന്റർഫേസിലോ മറ്റൊരു ആപ്പിലോ ആയിരിക്കുമ്പോഴും ബാക്ക് ദ്രുതമായി രണ്ടുതവണ അമർത്തിയാൽ PIP വിൻഡോ മെനു തുറക്കും</string>
     <string name="persistent_incognito_mode">സ്ഥിരമായ ഇൻകോഗ്നിറ്റോ മോഡ്</string>
     <string name="persistent_incognito_mode_summary">ആപ്പ് വീണ്ടും തുടങ്ങിയാലും ഇൻകോഗ്നിറ്റോ മോഡ് പ്രവർത്തനക്ഷമമായി നിലനിർത്തുക</string>
     <string name="include_logs">നിങ്ങളുടെ ലോഗുകൾ ഉൾപ്പെടുത്തുക</string>
@@ -640,4 +635,24 @@
     <string name="dan_color_honey_yellow">തേൻ മഞ്ഞ</string>
     <string name="dan_color_cafe_au_lait_beige">പാൽക്കാപ്പി ബീജ്</string>
     <string name="dan_color_cappuccino_brown">കപ്പുച്ചിനോ തവിട്ട്</string>
+    <string name="dan_subs_ignore_year">വർഷം അവഗണിക്കുക</string>
+    <string name="dan_pip_control_title">ബാഹ്യ PIP നിയന്ത്രണം</string>
+    <string name="dan_pip_one_key_hint">%1$s അമർത്തുക</string>
+    <string name="dan_pip_fast_hint">വേഗത്തിൽ %1$s അമർത്തുക</string>
+    <string name="dan_pip_to_background">പശ്ചാത്തലം</string>
+    <string name="dan_pip_exit_background_title">പ്ലെയറിന് പുറത്ത് പശ്ചാത്തലത്തിലേക്ക് പോകുക</string>
+    <string name="dan_pip_background_bar_title">പശ്ചാത്തല ബാർ</string>
+    <string name="dan_pip_ask_title">ആപ്പിന് പുറത്ത് Picture in Picture</string>
+    <string name="dan_pip_ask_off">ബാഹ്യ PIP പ്രവർത്തനരഹിതം</string>
+    <string name="dan_pip_ext_title">ബാഹ്യ PIP</string>
+    <string name="dan_pip_ext_full">പൂർണ്ണം</string>
+    <string name="dan_pip_ext_control">നിയന്ത്രണം</string>
+    <string name="dan_pip_system_card">സിസ്റ്റം കാർഡ്</string>
+    <string name="dan_pip_system_card_hint">സിസ്റ്റം കാർഡിൽ നിന്ന് തുറക്കുക</string>
+    <string name="dan_pip_ask_background">ബാഹ്യ PIP പശ്ചാത്തലത്തിൽ</string>
+    <string name="dan_pip_ask_command">ബാഹ്യ Picture in Picture നിയന്ത്രിക്കുക:</string>
+    <string name="dan_pip_ask_store">രണ്ടുതവണ BACK - Google Store പതിപ്പ് (ആക്‌സസിബിലിറ്റി വഴി)</string>
+    <string name="dan_pip_ask_volume_note">(ടിവിക്കോ, റിമോട്ട് ടിവിക്കായി സജ്ജമാക്കാത്ത ബോക്സുകൾക്കോ ശുപാർശ ചെയ്യുന്നു)</string>
+    <string name="dan_playlist_save_failure">പ്ലേലിസ്റ്റ് സംരക്ഷിക്കുമ്പോൾ എന്തോ തകരാർ സംഭവിച്ചു</string>
+    <string name="dan_announce_playback">പ്ലേബാക്ക് സിസ്റ്റത്തെ അറിയിക്കുക</string>
 </resources>

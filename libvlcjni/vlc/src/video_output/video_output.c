@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * video_output.c : video output thread
  *
  * This module describes the programming interface for video output threads.
@@ -1672,6 +1684,21 @@ static inline bool dan_vout_fmt_is_hdr( const video_format_t *v )
         || v->primaries == COLOR_PRIMARIES_BT2020;
 }
 
+/* regula, scrisa de 10 ori in librarie (se vede cu orice cititor de text) */
+__attribute__((used, visibility("default")))
+const char dan_regula_sdr_libvlc[] =
+    "1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    "10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.\n"
+    ;
+
 /* Dan (2026-11-22): pe --dan-tonemap-only, filmul sigur SDR merge pe drumul direct, iar cel
  * HDR/nesigur pe conversie (gles2). Afisarea ramasa de la filmul anterior se refoloseste
  * DOAR daca filmul nou cere acelasi drum; altfel se reface (HDR dupa SDR => conversie). */
@@ -1689,7 +1716,7 @@ static bool dan_vout_same_path(vout_thread_t *vout, const video_format_t *fmt)
             return true;
         const bool b_hdr_known = fmt->transfer == TRANSFER_FUNC_SMPTE_ST2084
                               || fmt->transfer == TRANSFER_FUNC_HLG;
-        const int i_want = (!b_hdr_known && dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1) ? 1 : 0;
+        const int i_want = (!b_hdr_known && dan_film_is_sdr(p_lib)) ? 1 : 0;
         if (i_want != i_have)
             msg_Dbg(vout, "dan pip sep: alt drum pentru filmul curent (%s) -> afisaj refacut",
                     i_want ? "sigur SDR" : "HDR / nesigur");
@@ -1700,7 +1727,7 @@ static bool dan_vout_same_path(vout_thread_t *vout, const video_format_t *fmt)
     if (fmt->i_chroma == VLC_CODEC_ANDROID_OPAQUE && dan_over_1080p(VLC_OBJECT(vout), fmt)
      && dan_var_get_int(p_lib, "dan-pip-view-win", 0) == 0
      && var_InheritBool(vout, "dan-hw-max1080") && var_InheritFloat(vout, "dan-tonemap") >= 0.5f)
-        return (dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1 ? 1 : 0)
+        return (dan_film_is_sdr(p_lib) ? 1 : 0)
             == dan_var_get_int(p_lib, DAN_VOUT_DIRECT_VAR, 0);
     /* Dan (2026-12-06): + optiunea HDR "709" (filmul HDR pe gles2 cu formula PIP SDR, cel SDR pe afisajul normal) */
     /* Dan (2026-12-23): + "Numai SDR" (sigur SDR pe gles2, HDR pe original) - si in ferestrele PIP View */
@@ -1710,7 +1737,7 @@ static bool dan_vout_same_path(vout_thread_t *vout, const video_format_t *fmt)
     /* Dan (2026-12-13): fereastra PIP View - ca fara setari (PIP-ul OpenGL e independent de SDR / 709) */
     if (!b_dan_sdr_only && dan_var_get_int(p_lib, "dan-pip-view-win", 0) != 0)
         return true;
-    const int i_want = dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1 ? 1 : 0;
+    const int i_want = dan_film_is_sdr(p_lib) ? 1 : 0;
     const int i_have = dan_var_get_int(p_lib, DAN_VOUT_DIRECT_VAR, 0);
     return i_want == i_have;
 }

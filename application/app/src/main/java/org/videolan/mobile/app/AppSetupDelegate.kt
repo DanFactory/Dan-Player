@@ -142,6 +142,7 @@ class AppSetupDelegate : AppDelegate,
             Dialog.setCallbacks(VLCInstance.getInstance(this@backgroundInit), DialogDelegate)
             VersionMigration.migrateVersionAfterLibVLC(this@backgroundInit)
         }
+        launch(Dispatchers.IO) { org.videolan.vlc.util.DanSubtitleCleanup.atStartup() }   // Dan (2026-12-28)
         if (!AndroidDevices.isAndroidTv) sendBroadcast(Intent(MiniPlayerAppWidgetProvider.ACTION_WIDGET_INIT).apply {
             component = ComponentName(appContextProvider.appContext, MiniPlayerAppWidgetProvider::class.java)
         })

@@ -89,6 +89,8 @@
     <color name="white_less_transparent">#ccffffff</color>
     <color name="ripple_white">#44ffffff</color>
     <color name="white_more_transparent">#33ffffff</color>
+    <!-- Dan (2026-12-29): Android arata doar 60% din culoare la focus pe ripple: 33% x 60% = 20%, ca white_more_transparent -->
+    <color name="dan_ripple_white">#55ffffff</color>
     <color name="white_audio_player_transparent">#aaffffff</color>
     <color name="black_audio_player_transparent">#ee2a2a2a</color>
     <color name="transparent">#00000000</color>

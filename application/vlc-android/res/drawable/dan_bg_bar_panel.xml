@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-31): comenzile redarii din fundal - dreptunghi alb, 30% transparent -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="6dp" />
+    <solid android:color="#B3FFFFFF" />
+</shape>

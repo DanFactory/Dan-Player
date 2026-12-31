@@ -54,11 +54,6 @@
     <string name="dan_block_protection_msg">A prutezzione contr’à i blucchimi hà piantatu u media</string>
     <string name="dan_pip_center_msg_title">Missaghju PIP in Google Launcher</string>
     <string name="dan_pip_outside_title">PIP fora di u lettore</string>
-    <string name="dan_pip_double_back_hint_enable">tocca dui volte indietro – attiva %1$s in %2$s</string>
-    <string name="dan_pip_enable_hint">attiva %1$s in %2$s</string>
-    <string name="dan_pip_accessibility_fallback">accessibilità</string>
-    <string name="dan_pip_accessibility_label">PIP di Dan player</string>
-    <string name="dan_pip_accessibility_description">Un doppiu tocca rapidu di INDIETRU apre u menu di a finestra PIP ancu quandu site in l’interfaccia di u sistema o in un’altra appiecazione</string>
     <string name="direct_network_open">Apertura direta di a reta</string>
     <string name="direct_network_open_warning">Quandu un gestore di schedarii apre una video per mezu di un proxy lucale, pruvà à ricunnosce a pusizione di reta reale (da e vostre fonti di reta esistenti) è a riproduce direttamente. Sperimentale.</string>
     <string name="ra_output">Uscita audio</string>
@@ -223,4 +218,24 @@
     <string name="dan_color_honey_yellow">Ghjallu meli</string>
     <string name="dan_color_cafe_au_lait_beige">Beige caffè à latte</string>
     <string name="dan_color_cappuccino_brown">Marrone cappuccinu</string>
+    <string name="dan_subs_ignore_year">Ignurà l\'annu</string>
+    <string name="dan_pip_control_title">Cuntrollu PIP esternu</string>
+    <string name="dan_pip_one_key_hint">Tocca %1$s</string>
+    <string name="dan_pip_fast_hint">Tocca prestu %1$s</string>
+    <string name="dan_pip_to_background">sfondu</string>
+    <string name="dan_pip_exit_background_title">Esce in sfondu fora di u lettore</string>
+    <string name="dan_pip_background_bar_title">Barra di sfondu</string>
+    <string name="dan_pip_ask_title">Picture in Picture fora di l\'appiecazione</string>
+    <string name="dan_pip_ask_off">PIP esternu disattivatu</string>
+    <string name="dan_pip_ext_title">PIP esternu</string>
+    <string name="dan_pip_ext_full">Cumpletu</string>
+    <string name="dan_pip_ext_control">Cuntrollu</string>
+    <string name="dan_pip_system_card">Carta di u sistema</string>
+    <string name="dan_pip_system_card_hint">Apre da a carta di u sistema</string>
+    <string name="dan_pip_ask_background">PIP esternu in sfondu</string>
+    <string name="dan_pip_ask_command">Cuntrullà u Picture in Picture esternu:</string>
+    <string name="dan_pip_ask_store">Doppiu BACK - versione Google Store (per via di l\'accessibilità)</string>
+    <string name="dan_pip_ask_volume_note">(ricumandatu per TV o scatule cù una telecumanda micca cunfigurata per a TV)</string>
+    <string name="dan_playlist_save_failure">Qualcosa hè andatu male arregistrendu a lista di lettura</string>
+    <string name="dan_announce_playback">Annunzià a lettura à u sistema</string>
 </resources>

@@ -986,13 +986,13 @@
     <string name="dan_hw_force_4k">Activează până la 4K (cu downscaling la 1080p pe majoritatea boxurilor, 4K pe Shield)</string>
     <string name="dan_max_res_title">Rezoluția maximă: %s</string>
     <string name="dan_no_direct_open">Sistemul nu permite deschiderea directă.\nVă rugăm deschideți manual.</string>
+    <string name="dan_announce_playback">Anunț către sistem redare</string>
     <string name="dan_block_protection">Protecție blocare interfață</string>
     <string name="dan_block_protection_msg">Protecția la crash a oprit media</string>
     <string name="dan_pip_center_msg_title">Mesaj PIP în Google Launcher</string>
     <string name="dan_pip_outside_title">PIP în afara playerului</string>
-    <string name="dan_pip_double_back_hint_enable">apasă dublu back – activează %1$s în %2$s</string>
-    <string name="dan_pip_enable_hint">activează %1$s în %2$s</string>
-    <string name="dan_pip_accessibility_fallback">accesibilitate</string>
+    <string name="dan_pip_exit_background_title">Ieșire extern în fundal</string>
+    <string name="dan_pip_background_bar_title">Bara fundal</string>
     <string name="persistent_incognito_mode">Modul incognito persistent</string>
     <string name="persistent_incognito_mode_summary">Păstrează modul incognito activat chiar dacă aplicația este repornită</string>
     <string name="display_in_list">Afișare sub formă de listă</string>
@@ -1635,7 +1635,6 @@
     <string name="pip_auto_short_title">Listă</string>
     <string name="pip_total_short_title">Total</string>
     <string name="play_pip_total_title">Redați totul direct în modul Imagine în imagine (Total)</string>
-    <string name="dan_pip_accessibility_description">Dublu-BACK rapid deschide meniul ferestrei PIP și atunci când ești în interfața sistemului sau în altă aplicație</string>
     <string name="dan_wallpaper_anim_with_pip">Wallpaper animat cu PIP deschis</string>
     <string name="dan_wallpaper_unsupported">Fișier nesuportat pentru wallpaper</string>
     <string name="dan_disable_home_animations">Dezactivare animații Home</string>
@@ -1685,4 +1684,20 @@
     <string name="dan_color_honey_yellow">Galben miere</string>
     <string name="dan_color_cafe_au_lait_beige">Bej cafea cu lapte</string>
     <string name="dan_color_cappuccino_brown">Maro cappuccino</string>
+    <string name="dan_subs_ignore_year">Ignoră anul</string>
+    <string name="dan_pip_ask_title">Picture in Picture în afara programului</string>
+    <string name="dan_pip_ask_off">PIP extern dezactivat</string>
+    <string name="dan_pip_ext_title">PIP extern</string>
+    <string name="dan_pip_ext_full">Complet</string>
+    <string name="dan_pip_ext_control">Control</string>
+    <string name="dan_pip_system_card">Card sistem</string>
+    <string name="dan_pip_system_card_hint">Deschide prin cardul de sistem</string>
+    <string name="dan_pip_ask_background">PIP extern în fundal</string>
+    <string name="dan_pip_ask_command">Controlează Picture in Picture extern:</string>
+    <string name="dan_pip_ask_store">Dublu BACK - versiunea Google Store (prin accesibilitate)</string>
+    <string name="dan_pip_ask_volume_note">(recomandat TV sau boxuri fără telecomenzi setate pe TV)</string>
+    <string name="dan_pip_control_title">Control PIP extern</string>
+    <string name="dan_pip_one_key_hint">Apasă %1$s</string>
+    <string name="dan_pip_fast_hint">Apasă rapid %1$s</string>
+    <string name="dan_pip_to_background">fundal</string>
 </resources>

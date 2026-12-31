@@ -742,11 +742,6 @@
     <string name="dan_block_protection_msg">Verjan móti hruni steðgaði miðlinum</string>
     <string name="dan_pip_center_msg_title">PIP-boð í Google Launcher</string>
     <string name="dan_pip_outside_title">PIP uttan fyri spælaran</string>
-    <string name="dan_pip_double_back_hint_enable">trýst aftur tvær ferðir – virkja %1$s í %2$s</string>
-    <string name="dan_pip_enable_hint">virkja %1$s í %2$s</string>
-    <string name="dan_pip_accessibility_fallback">atgongd</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Skjótt tvey BACK trýst opnar valmyndina hjá PIP-glugganum, eisini tá tú ert í systemsviðmótinum ella í einum øðrum forriti</string>
     <string name="persistent_incognito_mode">Varandi incognito-háttur</string>
     <string name="persistent_incognito_mode_summary">Hald incognito-hamin virkna, eisini tá forritið verður endurbyrjað</string>
     <string name="display_in_list">Vís í lista</string>
@@ -1372,4 +1367,24 @@
     <string name="dan_color_honey_yellow">Hunangsgult</string>
     <string name="dan_color_cafe_au_lait_beige">Mjólkarkaffi beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccino brúnt</string>
+    <string name="dan_subs_ignore_year">Lat árið vera</string>
+    <string name="dan_pip_control_title">Uttanhýsis PIP-stýring</string>
+    <string name="dan_pip_one_key_hint">Trýst á %1$s</string>
+    <string name="dan_pip_fast_hint">Trýst skjótt á %1$s</string>
+    <string name="dan_pip_to_background">bakgrund</string>
+    <string name="dan_pip_exit_background_title">Far í bakgrundina uttan fyri spælaran</string>
+    <string name="dan_pip_background_bar_title">Bakgrundsstong</string>
+    <string name="dan_pip_ask_title">Picture in Picture uttan fyri appina</string>
+    <string name="dan_pip_ask_off">Uttanhýsis PIP óvirkið</string>
+    <string name="dan_pip_ext_title">Uttanhýsis PIP</string>
+    <string name="dan_pip_ext_full">Fult</string>
+    <string name="dan_pip_ext_control">Stýring</string>
+    <string name="dan_pip_system_card">Kerviskort</string>
+    <string name="dan_pip_system_card_hint">Lat upp frá kerviskortinum</string>
+    <string name="dan_pip_ask_background">Uttanhýsis PIP í bakgrundini</string>
+    <string name="dan_pip_ask_command">Stýr uttanhýsis Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Tvífalt BACK - Google Store-útgáva (umvegis atkomuleika)</string>
+    <string name="dan_pip_ask_volume_note">(viðmælt til TV ella boksir, har fjarstýringin ikki er stillað til TV)</string>
+    <string name="dan_playlist_save_failure">Okkurt gekk galið, tá spælilistin varð goymdur</string>
+    <string name="dan_announce_playback">Boða kervinum frá avspæling</string>
 </resources>

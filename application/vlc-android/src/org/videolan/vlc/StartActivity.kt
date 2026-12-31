@@ -173,6 +173,18 @@ class StartActivity : FragmentActivity() {
         val intent = intent
         val action = intent?.action
 
+        // Dan (2026-12-30): TV, "Deschide" din panoul sistemului -> mereu ecran intreg
+        if (action == PlaybackService.DAN_ACTION_RESUME_FILM && PlaybackService.instance?.danOpenFullScreen() == true) {
+            finish()
+            return
+        }
+        // Dan (2026-12-29): telefon/tableta - atingerea notificarii de redare readuce filmul cu imagine; daca nu mai e film,
+        // se deschide programul ca de obicei
+        if (action == PlaybackService.DAN_ACTION_RESUME_FILM && PlaybackService.instance?.danResumeVideoFromBackground() == true) {
+            finish()
+            return
+        }
+
         // Dan (2026-11-29): orice deschis DIN AFARA (DNO / alta aplicatie: film, audio, poza, document) nu intra in
         // fereastra PIP existenta - fereastra se inchide, iar ce s-a deschis porneste normal. Din interfata sistemului
         // fereastra PIP poate sa nu fie controlabila.
@@ -331,6 +343,10 @@ class StartActivity : FragmentActivity() {
                     val startIntent = Intent(this, VideoPlayerActivity::class.java)
                     startIntent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
                     startActivity(startIntent)
+                } else if (service != null && danFromMediaPanel() && service.danOpenFullScreen()) {
+                    // Dan (2026-12-30): "Deschide" din panou fara fereastra PIP ("fundal", muzica) - tot pe ecran intreg
+                    finish()
+                    return
                 }
                 else
                     startApplication(tv, firstRun, upgrade, target, removeOldDevices)
@@ -357,7 +373,12 @@ class StartActivity : FragmentActivity() {
      *  la sistem) si nici playerul - adica panoul media al sistemului ("Deschide"). Fara nume de aplicatii in cod. */
     private fun danFromMediaPanel(): Boolean {
         if (!AndroidDevices.isTv) return false
-        val from = try { referrer?.host } catch (e: Exception) { null } ?: return false
+        // Dan (2026-12-30): iconita de pe ecranul TV = LEANBACK_LAUNCHER; panoul porneste cu LAUNCHER
+        if (intent?.hasCategory(Intent.CATEGORY_LEANBACK_LAUNCHER) == true) return false
+        // Android ascunde numele aplicatiilor nedeclarate in <queries>. Lansatoarele sunt declarate (HOME), deci pornirea cu
+        // LAUNCHER de la cineva ascuns nu e iconita, ci panoul (dovedit pe Nokia: com.google.android.tvrecommendations)
+        val from = try { referrer?.host } catch (e: Exception) { null }
+                ?: return intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
         if (from == packageName) return false
         val homes = try {
             packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)

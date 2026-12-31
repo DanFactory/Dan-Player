@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">ബാക്ക് രണ്ടുതവണ അമർത്തുക – %2$s-ൽ %1$s പ്രവർത്തനക്ഷമമാക്കുക</string>
+    <string name="dan_pip_enable_hint">%2$s-ൽ %1$s പ്രവർത്തനക്ഷമമാക്കുക</string>
+    <string name="dan_pip_accessibility_fallback">ആക്സസിബിലിറ്റി</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">സിസ്റ്റം ഇന്റർഫേസിലോ മറ്റൊരു ആപ്പിലോ ആയിരിക്കുമ്പോഴും ബാക്ക് ദ്രുതമായി രണ്ടുതവണ അമർത്തിയാൽ PIP വിൻഡോ മെനു തുറക്കും</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-09-20): sub simbolurile meniului PIP - intrare catre ecranul de Accesibilitate al sistemului. Textul vine
+     de la SISTEM, scris cu litere mici. Alb, cu selectie alb transparent. Pozitia vine din ViewStub (video_popup.xml). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:background="@drawable/dan_popup_menu_text_bg"
+        android:focusable="true"
+        android:singleLine="true"
+        android:textColor="#FFFFFFFF"
+        android:textSize="12sp"
+        android:visibility="gone" />

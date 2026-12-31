@@ -7,7 +7,10 @@ import org.videolan.vlc.gui.network.MRLPanelFragment
 import org.videolan.television.ui.MainTvActivity
 import org.videolan.resources.HEADER_STREAM
 
-class TVActivity : BaseTvActivity() {
+/** Dan (2026-12-30): "Fluxuri" pe Android TV - aceeasi pagina, cu fereastra transparenta (tema din manifest), peste Home / Plus */
+class DanStreamsOverHomeActivity : TVActivity()
+
+open class TVActivity : BaseTvActivity() {
 
     private lateinit var fragment: Fragment
 
@@ -16,13 +19,26 @@ class TVActivity : BaseTvActivity() {
         setContentView(R.layout.tv_vertical_grid)
         // Dan (2026-12-21): "Adaugare fluxuri" = fundalul din Home (culoare + wallpaper); panoul ramane, fara fundalul lui plin
         if (intent.getLongExtra(MainTvActivity.BROWSER_TYPE, -1) == HEADER_STREAM) {
-            org.videolan.television.ui.danAttachHomeBackground(this, findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.view.ViewGroup)
+            if (org.videolan.vlc.util.DanScreenBehind.isOver(this)) {
+                org.videolan.vlc.util.DanScreenBehind.prepare(this)
+                org.videolan.vlc.util.DanScreenBehind.transparentWindow(this)
+                // fundalul propriu al paginii (tv_bg, albastru-gri) - altfel acopera Home-ul din spate
+                findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0).background = null
+                org.videolan.vlc.util.DanScreenBehind.hideWhenDrawn(window.decorView)
+            } else
+                org.videolan.television.ui.danAttachHomeBackground(this, findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.view.ViewGroup)
             supportFragmentManager.registerFragmentLifecycleCallbacks(object : androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
                 override fun onFragmentViewCreated(fm: androidx.fragment.app.FragmentManager, f: Fragment, v: android.view.View, savedInstanceState: Bundle?) {
                     if (f is MRLPanelFragment) {
                         v.background = null
                         // Dan (2026-12-21): caseta de adresa cu linie si text negre (nu portocalii)
                         v.findViewById<com.google.android.material.textfield.TextInputLayout>(org.videolan.vlc.R.id.mrl_edit)?.let { t ->
+                            // Dan (2026-12-30): pe Android TV caseta are aceeasi margine in dreapta ca in stanga (butonul de trimitere, ascuns, tinea loc)
+                            if (org.videolan.tools.Settings.device.isTv) t.layoutParams = (t.layoutParams as androidx.constraintlayout.widget.ConstraintLayout.LayoutParams).apply {
+                                endToStart = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.UNSET
+                                endToEnd = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                                marginEnd = marginStart
+                            }
                             val black = android.content.res.ColorStateList.valueOf(android.graphics.Color.BLACK)
                             t.setBoxStrokeColorStateList(black)
                             t.defaultHintTextColor = black
@@ -62,6 +78,12 @@ class TVActivity : BaseTvActivity() {
                                 // jumatate deasupra liniei de sus, jumatate sub ea
                                 label.addOnLayoutChangeListener { lv, _, top, _, bottom, _, _, _, _ -> lv.translationY = -(bottom - top) / 2f }
                             }
+                            // Dan (2026-12-30): Android TV - randul casetei coborat cu jumatate din inaltimea lui (sub ceasul din Home)
+                            if (bar != null && org.videolan.tools.Settings.device.isTv) {
+                                bar.measure(android.view.View.MeasureSpec.makeMeasureSpec(resources.displayMetrics.widthPixels, android.view.View.MeasureSpec.EXACTLY),
+                                        android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED))
+                                bar.layoutParams = (bar.layoutParams as android.view.ViewGroup.MarginLayoutParams).apply { topMargin = bar.measuredHeight / 2 }
+                            }
                         }
                     }
                 }
@@ -81,11 +103,32 @@ class TVActivity : BaseTvActivity() {
         }
     }
 
-    // Dan (2026-12-21): PIP ascuns abia dupa ce ecranul a terminat de aparut (animatia de intrare gata) - primul cadru
-    // desenat venea la INCEPUTUL animatiei, deci PIP-ul disparea inainte sa se vada ecranul
+    // Dan (2026-12-29): PIP ascuns imediat ce ecranul e afisat (fereastra lui primeste focusul), nu inainte. Ecranul apare
+    // fara efectul de aparitie (PlusMenuController): cu el PIP-ul se ascundea la ~0,45 s dupa ce incepea sa se vada.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) danHidePip()
+    }
+
+    // rezerva, daca focusul nu vine
     override fun onEnterAnimationComplete() {
         super.onEnterAnimationComplete()
-        if (intent.getBooleanExtra(EXTRA_HIDE_PIP, false)) {
+        danHidePip()
+    }
+
+    override fun finish() {
+        super.finish()
+        if (org.videolan.vlc.util.DanScreenBehind.isOver(this)) {
+            overridePendingTransition(0, 0)
+            org.videolan.vlc.util.DanScreenBehind.show()
+            // PIP revine odata cu cardurile (ca la "Adaugare server"), nu abia in onResume-ul din Home
+            intent.removeExtra(EXTRA_HIDE_PIP)
+            org.videolan.vlc.PlaybackService.instance?.setPopupHiddenForMenu(false)
+        }
+    }
+
+    private fun danHidePip() {
+        if (!isFinishing && intent.getBooleanExtra(EXTRA_HIDE_PIP, false)) {
             intent.removeExtra(EXTRA_HIDE_PIP)
             org.videolan.vlc.PlaybackService.instance?.let { if (it.isPlayingPopup) it.setPopupHiddenForMenu(true) }
         }

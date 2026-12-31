@@ -99,6 +99,7 @@ class MediaListAdapter(private val type: Int, private val listener: ITVEventsHan
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MediaListViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ActivityMediaListTvItemBinding.inflate(inflater, parent, false)
+        DanTouchPlaylist.shrinkRow(binding)   // telefon/tableta; pe TV nu face nimic
         return MediaListViewHolder(binding, type)
     }
 
@@ -132,6 +133,10 @@ class MediaListAdapter(private val type: Int, private val listener: ITVEventsHan
         val moveVisibility = if (type == MediaLibraryItem.TYPE_ALBUM) View.GONE else View.VISIBLE
         holder.binding.itemMoveDown.visibility = if (moveVisibility == View.VISIBLE && position == itemCount - 1) View.INVISIBLE else moveVisibility
         holder.binding.itemMoveUp.visibility = if (moveVisibility == View.VISIBLE && position == 0) View.INVISIBLE else moveVisibility
+        if (DanTouchPlaylist.phonePortrait(holder.itemView.context)) {   // doar telefon, portret
+            holder.binding.itemMoveUp.visibility = View.GONE
+            holder.binding.itemMoveDown.visibility = View.GONE
+        }
         holder.binding.itemRemove.visibility = moveVisibility
         holder.binding.itemSelector.contentDescription = holder.binding.itemSelector.context.getString(R.string.play_media, item.title)
         if (type == MediaLibraryItem.TYPE_ALBUM) (holder.binding.itemAddPlaylist.layoutParams as ConstraintLayout.LayoutParams).marginEnd = 0

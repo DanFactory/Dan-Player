@@ -1448,4 +1448,6 @@
     <string name="dan_theme_frame_shape">Forma de sa cornice</string>
     <string name="dan_theme_focus_shape">Forma de su focu</string>
     <string name="dan_theme_bicolor">Bicolore</string>
+    <string name="dan_subs_ignore_year">Ignora s\'annu</string>
+    <string name="dan_pip_control_title">Controllu PIP esternu</string>
 </resources>

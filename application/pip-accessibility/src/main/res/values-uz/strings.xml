@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">orqaga ikki marta bosing – %2$s da %1$s ni yoqing</string>
+    <string name="dan_pip_enable_hint">%2$s da %1$s ni yoqing</string>
+    <string name="dan_pip_accessibility_fallback">maxsus imkoniyatlar</string>
+    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
+    <string name="dan_pip_accessibility_description">Tez ikki marta Orqaga bosish tizim interfeysida yoki boshqa ilovada bo‘lsangiz ham PIP oynasi menyusini ochadi</string>
+</resources>

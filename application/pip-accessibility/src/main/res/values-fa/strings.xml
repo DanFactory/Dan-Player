@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">دو بار فشار دادن بازگشت – فعال‌سازی %1$s در %2$s</string>
+    <string name="dan_pip_enable_hint">فعال‌سازی %1$s در %2$s</string>
+    <string name="dan_pip_accessibility_fallback">دسترس‌پذیری</string>
+    <string name="dan_pip_accessibility_label">PIP در Dan player</string>
+    <string name="dan_pip_accessibility_description">با دو بار فشار دادن سریع بازگشت، منوی پنجرهٔ PIP حتی وقتی در رابط سیستم یا برنامهٔ دیگری هستید باز می‌شود</string>
+</resources>

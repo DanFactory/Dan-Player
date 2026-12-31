@@ -313,6 +313,14 @@ struct opengl_tex_converter_t
      * desenarii ei (vout_helper.c). Calculele de culoare raman cele originale. */
     bool b_dan_light;
 
+    /* Dan (2026-12-29): modulul de imagine (converter_android_adjust.c) are doua programe: cel intreg si cel simplu, cu o singura
+     * citire pe punct, pentru filmul SDR peste 1080p cu claritatea pe 0, in PIP (aceeasi imagine). NULL = nu are.
+     * pf_dan_simple_ok(b_pip): se poate desena acum cu cel simplu? pf_dan_shader: shaderul unuia dintre ele (0 = esec).
+     * b_dan_simple: care e folosit acum. Schimbarea o face vout_helper.c (DanMainPrgm). */
+    bool (*pf_dan_simple_ok)(const opengl_tex_converter_t *, bool b_pip);
+    GLuint (*pf_dan_shader)(opengl_tex_converter_t *, bool b_simple);
+    bool b_dan_simple;
+
     /* Can only be changed from the module open function */
     video_format_t fmt;
 

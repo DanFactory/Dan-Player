@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">戻るを2回押す – %2$sで%1$sを有効にする</string>
+    <string name="dan_pip_enable_hint">%2$sで%1$sを有効にする</string>
+    <string name="dan_pip_accessibility_fallback">アクセシビリティ</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">戻るを素早く2回押すと、システム画面や他のアプリを使用中でもPIPウィンドウのメニューが開きます</string>
+</resources>

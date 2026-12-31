@@ -592,11 +592,6 @@
     <string name="dan_block_protection_msg">Aizsardzība pret avārijām apturēja multividi</string>
     <string name="dan_pip_center_msg_title">PIP ziņojums Google Launcher</string>
     <string name="dan_pip_outside_title">PIP ārpus atskaņotāja</string>
-    <string name="dan_pip_double_back_hint_enable">divreiz nospiediet atpakaļ – iespējot %1$s sadaļā %2$s</string>
-    <string name="dan_pip_enable_hint">iespējot %1$s sadaļā %2$s</string>
-    <string name="dan_pip_accessibility_fallback">pieejamība</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Ātri divreiz nospiežot Atpakaļ, tiek atvērta PIP loga izvēlne pat tad, ja atrodaties sistēmas saskarnē vai citā lietotnē</string>
     <string name="persistent_incognito_mode">Pastāvīgais inkognito režīms</string>
     <string name="persistent_incognito_mode_summary">Saglabāt inkognito režīmu ieslēgtu, pat ja lietotne tiek restartēta</string>
     <string name="display_in_list">Rādīt sarakstā</string>
@@ -1221,4 +1216,24 @@
     <string name="dan_color_honey_yellow">Medus dzeltena</string>
     <string name="dan_color_cafe_au_lait_beige">Kafijas ar pienu bēša</string>
     <string name="dan_color_cappuccino_brown">Kapučīno brūna</string>
+    <string name="dan_subs_ignore_year">Ignorēt gadu</string>
+    <string name="dan_pip_control_title">Ārējā PIP vadība</string>
+    <string name="dan_pip_one_key_hint">Nospiediet %1$s</string>
+    <string name="dan_pip_fast_hint">Ātri nospiediet %1$s</string>
+    <string name="dan_pip_to_background">fons</string>
+    <string name="dan_pip_exit_background_title">Ārpus atskaņotāja iziet uz fonu</string>
+    <string name="dan_pip_background_bar_title">Fona josla</string>
+    <string name="dan_pip_ask_title">Picture in Picture ārpus lietotnes</string>
+    <string name="dan_pip_ask_off">Ārējais PIP atspējots</string>
+    <string name="dan_pip_ext_title">Ārējais PIP</string>
+    <string name="dan_pip_ext_full">Pilns</string>
+    <string name="dan_pip_ext_control">Vadība</string>
+    <string name="dan_pip_system_card">Sistēmas kartīte</string>
+    <string name="dan_pip_system_card_hint">Atvērt no sistēmas kartītes</string>
+    <string name="dan_pip_ask_background">Ārējais PIP fonā</string>
+    <string name="dan_pip_ask_command">Ārējā Picture in Picture vadība:</string>
+    <string name="dan_pip_ask_store">Dubults BACK - Google Store versija (ar pieejamības funkciju)</string>
+    <string name="dan_pip_ask_volume_note">(ieteicams TV vai kastēm, kuru pults nav iestatīta TV vadībai)</string>
+    <string name="dan_playlist_save_failure">Saglabājot atskaņošanas sarakstu, radās kļūda</string>
+    <string name="dan_announce_playback">Paziņot sistēmai par atskaņošanu</string>
 </resources>

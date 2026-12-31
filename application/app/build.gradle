@@ -173,6 +173,11 @@ dependencies {
     implementation project(':application:vlc-android')
     implementation project(':application:television')
     implementation project(':application:remote-access-server')
+    // Dan (2026-12-28): accesibilitatea pentru meniul PIP intra in pachet DOAR cu danPipAccessibility=true (gradle.properties
+    // sau -PdanPipAccessibility=true). Implicit false: Play Protect blocheaza instalarea din fisier. application/pip-accessibility/README.md
+    if (project.findProperty('danPipAccessibility')?.toString() == 'true') {
+        implementation project(':application:pip-accessibility')
+    }
     testImplementation project(':application:television')
     testImplementation project(':application:remote-access-server')
 

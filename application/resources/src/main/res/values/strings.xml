@@ -1008,6 +1008,7 @@
     <string name="dan_add_to_history">Add to history</string>
     <!-- Dan (2026-09-20): indiciul scris pe banda de sub imaginea ferestrei PIP -->
     <string name="dan_pip_double_back_hint">double press back</string>
+    <string name="dan_pip_touch_hint" translatable="false">Picture in Picture</string>
     <string name="dan_pip_home_hint">Press HOME or MUTE</string>
     <string name="dan_pip_press_again_hint">Press %1$s or %2$s again</string>
     <string name="dan_pip_back_exit_hint">Press %1$s to exit</string>
@@ -1017,21 +1018,14 @@
     <string name="dan_hw_force_4k">Enable up to 4K (with downscaling to 1080p on most boxes, 4K on Shield)</string>
     <string name="dan_max_res_title">Maximum resolution: %s</string>
     <string name="dan_no_direct_open">The system does not allow opening it directly.\nPlease open it manually.</string>
+    <string name="dan_announce_playback">Announce playback to the system</string>
     <string name="dan_block_protection">Interface freeze protection</string>
     <string name="dan_block_protection_msg">Crash protection stopped the media</string>
     <string name="dan_pip_center_msg_title">PIP message in Google Launcher</string>
     <string name="dan_pip_outside_title">PIP outside the player</string>
-    <!-- Dan (2026-11-21): acelasi indiciu, cand serviciul "Dan player PIP" NU e activat in Accesibilitate. %1$s = numele serviciului (ca in Setari), %2$s = cuvantul Accesibilitate din Setarile sistemului, cu litera mica (colorat albastru) -->
-    <string name="dan_pip_double_back_hint_enable">double press back – enable %1$s in %2$s</string>
-    <string name="dan_pip_enable_hint">enable %1$s in %2$s</string>
-    <!-- Dan (2026-09-20): folosit DOAR cand pachetul de Setari al televizorului nu ne da propriul
-         lui cuvant pentru Accesibilitate (ex. Xiaomi MiTV) -->
-    <string name="dan_pip_accessibility_fallback">accessibility</string>
+    <string name="dan_pip_exit_background_title">Exit to background outside the player</string>
+    <string name="dan_pip_background_bar_title">Background bar</string>
     <!-- Dan (2026-09-20): bifa din Setari -> Istoric -->
-    <!-- Dan (2026-09-20): serviciul de accesibilitate care prinde dublu-BACK in afara aplicatiei -
-         numele si descrierea apar in Setari -> Accesibilitate -->
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Quick double BACK opens the PIP window menu even when you are in the system interface or in another app</string>
     <string name="persistent_incognito_mode">Persistent incognito mode</string>
     <string name="persistent_incognito_mode_summary">Keep the incognito mode enabled even if the app is restarted</string>
     <string name="display_in_list">Display in list</string>
@@ -1705,4 +1699,20 @@
     <string name="dan_color_honey_yellow">Honey yellow</string>
     <string name="dan_color_cafe_au_lait_beige">Café au lait beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccino brown</string>
+    <string name="dan_subs_ignore_year">Ignore year</string>
+    <string name="dan_pip_ask_title">Picture in Picture outside the app</string>
+    <string name="dan_pip_ask_off">External PIP disabled</string>
+    <string name="dan_pip_ext_title">External PIP</string>
+    <string name="dan_pip_ext_full">Full</string>
+    <string name="dan_pip_ext_control">Control</string>
+    <string name="dan_pip_system_card">System card</string>
+    <string name="dan_pip_system_card_hint">Open from the system card</string>
+    <string name="dan_pip_ask_background">External PIP in background</string>
+    <string name="dan_pip_ask_command">Control external Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Double BACK - Google Store version (through accessibility)</string>
+    <string name="dan_pip_ask_volume_note">(recommended for TV or boxes whose remote is not set to control the TV)</string>
+    <string name="dan_pip_control_title">External PIP control</string>
+    <string name="dan_pip_one_key_hint">Press %1$s</string>
+    <string name="dan_pip_fast_hint">Quickly press %1$s</string>
+    <string name="dan_pip_to_background">background</string>
 </resources>

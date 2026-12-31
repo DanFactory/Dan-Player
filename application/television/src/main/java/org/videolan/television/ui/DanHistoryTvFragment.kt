@@ -117,6 +117,8 @@ abstract class DanHistoryTvFragment : Fragment() {
      * lui = latimea celor 3 carduri History centrate (marginea primului -> marginea celui de-al treilea).
      */
     protected fun danLimitNowPlayingWidth(title: TextView) {
+        DanTouchGrid.limitNowPlayingPortrait(title)   // Dan (2026-12-29): telefon/tableta, portret
+        DanTouchGrid.placeNowPlayingPortrait(title)
         if (resources.configuration.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE) return
         val ctx = requireContext()
         val span = 2 * HistoryRowMetrics.cellWidthPx(ctx) + HistoryRowMetrics.cardWidthPx(ctx)
@@ -229,6 +231,10 @@ abstract class DanHistoryTvFragment : Fragment() {
     }
 
     protected fun applyPipGap(historyList: RecyclerView, pipOpenOverride: Boolean? = null) {
+        danPipSlot?.let {   // Dan (2026-12-29): telefon/tableta, portret; pe TV null
+            DanTouchGrid.pipSlot(historyList, it, pipOpenOverride ?: (PlaybackService.instance?.isPlayingPopup == true))
+            return
+        }
         if (resources.configuration.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE) return
         val basePadding = HistoryRowMetrics.listStartPaddingPx(requireContext())
         if (basePadding <= 0) return
@@ -253,6 +259,9 @@ abstract class DanHistoryTvFragment : Fragment() {
         }
     }
 
+    /** Dan (2026-12-29): DOAR telefon/tableta in portret - locul ferestrei PIP din lista; pe TV null */
+    private var danPipSlot: DanPipSlotAdapter? = null
+
     data class HistoryEntry(val media: MediaWrapper, val playlistId: Long, val playlistName: String, val thumbMedia: MediaWrapper? = null)
 
     /** Dan (2026-12-01): identitatea unui card History (playlist dupa id, altfel media dupa id / adresa). */
@@ -262,6 +271,7 @@ abstract class DanHistoryTvFragment : Fragment() {
     inner class HistoryAdapter(private val onClick: (MediaWrapper) -> Unit) : ListAdapter<HistoryEntry, HistoryAdapter.ViewHolder>(HistoryDiffCallback()) {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val view = LayoutInflater.from(parent.context).inflate(R.layout.dan_card_history, parent, false)
+            if (DanTouchGrid.isGrid(parent.context)) DanTouchGrid.shrinkCard(view)   // Dan (2026-12-29): telefon/tableta, cate 2 pe rand
             return ViewHolder(view)
         }
 
@@ -339,9 +349,15 @@ abstract class DanHistoryTvFragment : Fragment() {
             val title: TextView = view.findViewById(R.id.history_title)
             val thumbnail: ImageView = view.findViewById(R.id.history_thumbnail)
             val focusBorder: View = view.findViewById(R.id.focus_border)
+            val playlistMark: View = view.findViewById(R.id.playlist_mark)
             // Dan (2026-11-23): cheia elementului a carui POZA (nu pictograma generica) e afisata
             // acum pe card - la o noua legare a ACELUIASI card, poza ramane pana vine una mai buna.
+            // Dan (2026-12-30): poza unui playlist ("p:") -> semnul auriu din colt; cardul generic il are deja desenat
             var shownKey: String? = null
+                set(value) {
+                    field = value
+                    playlistMark.visibility = if (Settings.device.isTv && value?.startsWith("p:") == true) View.VISIBLE else View.GONE
+                }
         }
     }
 
@@ -433,13 +449,14 @@ abstract class DanHistoryTvFragment : Fragment() {
         if (first == RecyclerView.NO_POSITION || last < first) return
         var changed = false
         for (pos in first..last) {
-            val entry = historyAdapter.currentList.getOrNull(pos) ?: continue
+            val index = pos - (danPipSlot?.itemCount ?: 0)
+            val entry = historyAdapter.currentList.getOrNull(index) ?: continue
             val finalBmp = if (entry.playlistId > 0L) DanHistoryThumbs.cachedPlaylist(entry.playlistId)
                            else DanHistoryThumbs.cachedMedia(entry.media.id)
             val holder = list.findViewHolderForAdapterPosition(pos) as? HistoryAdapter.ViewHolder
             val shown = (holder?.thumbnail?.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
             if (finalBmp != null && shown === finalBmp) continue   // arata deja poza finala
-            historyAdapter.notifyItemChanged(pos)
+            historyAdapter.notifyItemChanged(index)
             changed = true
         }
         if (changed) list.post { updateHistoryCoveredCards(list) }
@@ -556,7 +573,14 @@ abstract class DanHistoryTvFragment : Fragment() {
                 return true
             }
         }
-        historyList.adapter = historyAdapter
+        if (DanTouchGrid.isGrid(requireContext())) {   // Dan (2026-12-29): telefon/tableta, portret
+            danPipSlot = DanPipSlotAdapter { historyAdapter.onCreateViewHolder(it, 0) }
+            DanTouchGrid.setupList(historyList, danPipSlot!!, historyAdapter)
+        } else {
+            danPipSlot = null
+            historyList.adapter = historyAdapter
+        }
+        if (!org.videolan.tools.Settings.device.isTv) DanStartSnap().attachToRecyclerView(historyList)
         // Dan: fara animatie de "change" pe carduri - ex. tranzitia nume fisier -> "Playlist \"...\""
         // cand markerul de playlist izolat apare la reimprospatarea istoricului (acelasi item, alt text).
         // Dan (2026-09-26): initial doar animatia de "change" era oprita (ex. tranzitia nume fisier
@@ -652,17 +676,36 @@ abstract class DanHistoryTvFragment : Fragment() {
                     // Cand randul e la capatul din stanga, golul il impinge la dreapta ferestrei;
                     // fara asta, primul card ramanea chiar sub ea.
                     if (DanFocusDiag.ON) DanFocusDiag.d("PIP_OBS +${delay}ms dupa gap: canL=${list.canScrollHorizontally(-1)} -> scrollToPosition(0)=${pipOpen && !list.canScrollHorizontally(-1)}")   // DAN_FOCUSDIAG
-                    if (pipOpen && !list.canScrollHorizontally(-1)) list.scrollToPosition(0)
+                    if (pipOpen && !list.canScrollHorizontally(-1) && danPipSlot == null) list.scrollToPosition(0)
                     if (DanFocusDiag.ON) list.post { DanFocusDiag.row("PIP_OBS +${delay}ms DUPA (cadru urmator)", list) }   // DAN_FOCUSDIAG
                 }.also { danPipPending.add(it) }, delay)
             }
         }.launchIn(viewLifecycleOwner.lifecycleScope)
     }
 
+    /* Dan (2026-12-29, "focusul sta unde e pus"): true = focusul a plecat din randul History pentru ca a fost MUTAT
+     * (tasta utilizatorului / alt ecran), nu pentru ca a disparut cardul. La o mutare Android da si elementul vechi;
+     * cand cardul cu focus dispare, elementul vechi e null si focusul e pus de Android singur (ex. "Acum se reda"). */
+    private var danFocusMovedOut = false
+
+    private fun danWatchFocusLeavingRow(list: RecyclerView) {
+        val listener = android.view.ViewTreeObserver.OnGlobalFocusChangeListener { old, new ->
+            if (new == null) return@OnGlobalFocusChangeListener
+            if (list.hasFocus()) danFocusMovedOut = false
+            else if (old != null) danFocusMovedOut = true
+        }
+        list.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) { v.viewTreeObserver.addOnGlobalFocusChangeListener(listener) }
+            override fun onViewDetachedFromWindow(v: View) { v.viewTreeObserver.removeOnGlobalFocusChangeListener(listener) }
+        })
+        if (list.isAttachedToWindow) list.viewTreeObserver.addOnGlobalFocusChangeListener(listener)
+    }
+
     /** Legarea la date - se cheama dupa setupHistoryRow(). */
     protected fun observeHistory() {
         observePipForHistoryRow()
         val historyList = this.historyList ?: return
+        danWatchFocusLeavingRow(historyList)
         // Dan (2026-11-23): poza unui card care o astepta de la biblioteca e gata (sau a esuat).
         EventTools.getInstance().thumbReady.observe(viewLifecycleOwner) { refreshPendingHistoryThumbs(); scheduleCardsRefresh() }
         // Dan (2026-11-24): Reset / piesa-sursa noua la un playlist - cardul deja desenat se redeseneaza.
@@ -697,6 +740,7 @@ abstract class DanHistoryTvFragment : Fragment() {
                 // Dan (2026-12-01): se retine si CARDUL cu focus (nu doar pozitia). Un card nou aparut in fata muta
                 // cardurile la dreapta; refacerea pe POZITIE dadea focusul cardului nou ("fura focusul"). Regula Dan:
                 // focusul se muta doar daca cardul lui a disparut (Reset / Elimina din istoric) - atunci pe vecin.
+                val wasAtStart = !historyList.canScrollHorizontally(-1)
                 var focusedKey = historyAdapter.currentList.getOrNull(focusedPos)?.let { e -> danHistoryKey(e) }
                 // Dan (2026-12-12): cardul cu focus e cel resetat (pe drum spre disparitie) -> focusul trece pe vecinul din
                 // dreapta (sau stanga, la capat), din lista VECHE; cand cardul dispare vecinul aluneca pe pozitia veche.
@@ -719,13 +763,26 @@ abstract class DanHistoryTvFragment : Fragment() {
                     scheduleCardsRefresh()
                     if (focusedPos != RecyclerView.NO_POSITION && entries.isNotEmpty()) historyList.post {
                         if (DanFocusDiag.ON) DanFocusDiag.d("HIST_SUBMIT post: rowHasFocus=${historyList.hasFocus()} reset=$danResetMove")   // DAN_FOCUSDIAG
+                        // Dan (2026-12-29): utilizatorul a coborat intre timp pe un buton -> focusul ramane acolo; randul care
+                        // era la inceput ramane la inceput (cardul redat sa nu ajunga sub PIP), fara focus.
+                        if (danFocusMovedOut) {
+                            if (DanFocusDiag.ON) DanFocusDiag.row("HIST_SUBMIT BLOCAT (1) - focus lasat pe ${DanFocusDiag.view(activity?.currentFocus)}", historyList)   // DAN_FOCUSDIAG
+                            if (wasAtStart) historyList.scrollToPosition(0)
+                            return@post
+                        }
                         if (historyList.hasFocus() && !danResetMove) return@post   // Dan (2026-12-12): la Reset focusul e inca pe cardul mutat in fata
                         // cardul cu focus mai exista -> focusul ramane pe el, oriunde s-a mutat; altfel pe vecin
                         val kept = focusedKey?.let { k -> entries.indexOfFirst { e -> danHistoryKey(e) == k } } ?: -1
                         val target = if (kept >= 0) kept else focusedPos.coerceAtMost(entries.size - 1)
                         if (DanFocusDiag.ON) DanFocusDiag.d("HIST_SUBMIT refac focus: kept=$kept target=$target")   // DAN_FOCUSDIAG
                         historyList.scrollToPosition(target)
-                        historyList.post { historyList.layoutManager?.findViewByPosition(target)?.requestFocus() }
+                        historyList.post {
+                            if (danFocusMovedOut) {   // Dan (2026-12-29): verificat din nou, chiar inainte de mutare
+                                if (DanFocusDiag.ON) DanFocusDiag.row("HIST_SUBMIT BLOCAT (2) - focus lasat pe ${DanFocusDiag.view(activity?.currentFocus)}", historyList)   // DAN_FOCUSDIAG
+                                return@post
+                            }
+                            historyList.layoutManager?.findViewByPosition(target)?.requestFocus()
+                        }
                     }
                     if (!initialHistoryFocusApplied && it.isNotEmpty()) {
                         initialHistoryFocusApplied = true
@@ -752,6 +809,9 @@ abstract class DanHistoryTvFragment : Fragment() {
         view?.findViewById<RecyclerView>(R.id.history_list)?.let { list ->
             if (DanFocusDiag.ON) DanFocusDiag.row("RESUME_ROW (inainte de gap)", list)   // DAN_FOCUSDIAG
             applyPipGap(list)
+            // Dan (2026-12-29): telefon/tableta - la intrare fereastra vine din alt loc; dupa ce s-a asezat, cardul de sub
+            // locul VECHI trebuie sa reapara
+            if (!org.videolan.tools.Settings.device.isTv) list.postDelayed({ updateHistoryCoveredCards(list) }, 400)
             // Dan (2026-11-23): "Rezolutie carduri" schimbata in Setari se aplica la revenire,
             // fara repornire - cardurile se leaga din nou pe loc (focusul ramane pe card).
             val w = DanHistoryThumbs.width()

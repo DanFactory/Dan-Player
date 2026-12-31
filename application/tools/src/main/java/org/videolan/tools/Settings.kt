@@ -278,6 +278,32 @@ const val POPUP_FORCE_LEGACY = "popup_force_legacy"
 const val KEY_DAN_PIP_CENTER_MSG = "dan_pip_center_msg"   // Dan (2026-12-26): "Mesaj PIP in Google Launcher"
 // Dan (2026-12-25): bifat (implicit) = fereastra PIP ramane si dupa iesirea din program; debifat = se inchide
 const val KEY_DAN_PIP_OUTSIDE = "dan_pip_outside_player"
+/** Dan (2026-12-31): "Iesire extern in fundal" - la iesirea din program ramane doar sunetul (ca butonul "fundal"); implicit oprita. */
+const val KEY_DAN_PIP_EXIT_BACKGROUND = "dan_pip_exit_background"
+/** Dan (2026-12-31): "Bara fundal" - banda de sus cat redarea merge in fundal in afara programului (DanBackgroundBar); implicit pornita.
+ *  Oprita: tasta aleasa aduce direct PIP-ul. */
+const val KEY_DAN_PIP_BACKGROUND_BAR = "dan_pip_bar"   // Dan (2026-12-31): bifa "Bara fundal"; implicit dupa box (DanBackgroundBar.onByDefault). Cheia din V1.56 - V1.58 se scria singura la deschiderea paginii
+/** Dan (2026-12-29): instalare noua -> fereastra cu alegerea pentru PIP in afara programului, o singura data (DanPipFirstAsk). */
+const val KEY_DAN_PIP_ASK_PENDING = "dan_pip_ask_pending"
+/** Dan (2026-12-28): "Control PIP extern" - tasta care deschide / inchide meniul PIP in afara playerului, fara accesibilitate. */
+const val KEY_DAN_PIP_CONTROL = "dan_pip_control"
+const val DAN_PIP_CONTROL_VOLUME_2 = "two_volume"   // Dan (2026-12-29): VOLUME x2 adaptiv - doua apasari rapide, cu pauza inainte si dupa
+// Dan (2026-12-31): VOLUME+VOLUME- : doua apasari rapide in directii OPUSE, oricare prima (nu incepe cu "volume": vezi danPipControlValue)
+const val DAN_PIP_CONTROL_VOLUME_OPPOSITE = "opposite_volume"
+/** numele ei pe ecran (nu se traduce), acelasi peste tot */
+const val DAN_PIP_LABEL_VOLUME_OPPOSITE = "VOLUME+VOLUME-"
+const val DAN_PIP_CONTROL_VOLUME_1 = "one_volume"   // Dan (2026-12-29): VOLUME x1 - o singura apasare, cu pauza inainte si dupa (nu incepe cu "volume": vezi danPipControlValue)
+
+/** Dan (2026-12-30): VOLUME x3 scoasa; orice varianta veche salvata (volume, volume_3c ...) = VOLUME x2. Nimic ales (Dan 2026-12-29):
+ *  pe televizor [tv] = VOLUME+VOLUME- (Dan 2026-12-31, era VOLUME x2), pe box = HOME. "mute_home" (HOME/MUTE, scoasa de Dan 2026-12-30) = HOME. */
+fun danPipControlValue(saved: String?, tv: Boolean): String =
+        if (saved == null) { if (tv) DAN_PIP_CONTROL_VOLUME_OPPOSITE else DAN_PIP_CONTROL_HOME }
+        else if (saved.startsWith("volume")) DAN_PIP_CONTROL_VOLUME_2 else if (saved == "mute_home") DAN_PIP_CONTROL_HOME else saved
+
+const val DAN_PIP_CONTROL_MUTE = "mute"
+/** Dan (2026-12-31): "Card sistem" - nicio tasta; banda PIP spune "Deschide prin cardul de sistem". Implicit doar pe ecranul clasic Google (DanBackgroundBar.pipControl) */
+const val DAN_PIP_CONTROL_CARD = "system_card"
+const val DAN_PIP_CONTROL_HOME = "home"   // Dan (2026-12-30): doar HOME, in locul HOME/MUTE
 // Dan (2026-11-20): "Suprafata (Surface)" - imaginea VLC intr-un strat video propriu (Android 10+)
 const val DAN_SURFACE_LAYER = "dan_surface_layer"
 const val SHOW_ORIENTATION_BUTTON = "show_orientation_button"
@@ -333,6 +359,8 @@ const val KEY_DAN_THUMB_WIDTH = "dan_thumb_width"
 /* Dan (2026-11-24): "Miniaturi la deschidere" - pornita, file manager-ul si playlistul NU mai fac
  * miniaturi la rasfoire; miniatura unui film se face doar cand e redat, imediat. */
 const val KEY_DAN_THUMBS_ON_OPEN = "dan_thumbs_on_open"
+/** Dan (2026-12-28): Descarcare subtitrari -> "Ignora anul" (implicit pornita) */
+const val KEY_DAN_SUBS_IGNORE_YEAR = "dan_subs_ignore_year"
 /* Dan (2026-11-30): cartonasele generice (vectori) - bifat = vectorul direct, debifat = desenat o data intr-o poza la
  * latimea setata, tinuta in cache. Prima: tot programul in afara de History; a doua: randul History. */
 const val KEY_DAN_VECTOR_THUMBS = "dan_vector_thumbs"
@@ -342,6 +370,9 @@ const val KEY_DAN_VECTOR_HISTORY_CARDS = "dan_vector_history_cards"
 const val KEY_DAN_THUMBS_DISABLED = "dan_thumbs_disabled"
 // Dan (2026-12-27): "Protectie blocare interfata" (Setari avansate -> Video) - vezi DanBlockProtection; implicit OPRITA
 const val KEY_DAN_BLOCK_PROTECTION = "dan_block_protection"
+/** Dan (2026-12-29): "Anunt catre sistem redare" (implicit PORNITA, doar TV). Debifata = sistemul nu afla ca se reda ceva: ecranul principal nu mai arata
+ *  cartonasul "Se reda acum", ale carui barulete il redeseneaza de ~43 ori pe secunda (masurat pe Nokia, cu film in PIP). */
+const val KEY_DAN_ANNOUNCE_PLAYBACK = "dan_announce_playback"
 /* Dan (2026-11-27): "HDR psihovizual" (Setari -> Video, doar pe box) - cat e HDR, culorile interfetei
  * se inchid cu 30%. Vezi DanHdrUi. */
 const val KEY_DAN_HDR_PSIHOVIZUAL = "dan_hdr_psihovizual"
@@ -536,7 +567,7 @@ const val KEY_OPENGL = "opengl"
 const val KEY_HW_IMAGE_ENGINE = "hw_image_engine"
 const val KEY_HW_FORCE_4K = "hw_force_4k"   // Dan (2026-12-27): Setari imagine HW - "Activeaza pana la 4K"
 const val KEY_SW_FORCE_4K = "sw_force_4k"   // Dan (2026-12-27): aceeasi bifa la Setari imagine SW
-// Dan (2026-12-27): glisorul de sub bifa - treapta din DAN_MAX_RES (implicit ultima = pana la 4K, ca inainte)
+// Dan (2026-12-27): glisorul de sub bifa - treapta din DAN_MAX_RES (implicit prima = 1080p, Dan 2026-12-29; din 27.12 era ultima)
 const val KEY_HW_MAX_RES = "hw_max_res"
 const val KEY_SW_MAX_RES = "sw_max_res"
 val DAN_MAX_RES = intArrayOf(1080, 1200, 1300, 1440, 1600, 1800, 2160)
@@ -544,7 +575,7 @@ val DAN_MAX_RES = intArrayOf(1080, 1200, 1300, 1440, 1600, 1800, 2160)
 /** Limita functiilor de imagine, in linii: 1080 cu bifa oprita, altfel treapta glisorului. */
 fun danMaxRes(pref: SharedPreferences, hw: Boolean): Int =
         if (!pref.getBoolean(if (hw) KEY_HW_FORCE_4K else KEY_SW_FORCE_4K, false)) 1080
-        else DAN_MAX_RES[pref.getInt(if (hw) KEY_HW_MAX_RES else KEY_SW_MAX_RES, DAN_MAX_RES.lastIndex).coerceIn(0, DAN_MAX_RES.lastIndex)]
+        else DAN_MAX_RES[pref.getInt(if (hw) KEY_HW_MAX_RES else KEY_SW_MAX_RES, 0).coerceIn(0, DAN_MAX_RES.lastIndex)]
 
 //Control settings
 const val KEY_BLURRED_COVER_BACKGROUND = "blurred_cover_background"

@@ -97,6 +97,19 @@ Java_org_videolan_libvlc_LibVLC_nativeDanSetGopReplay(JNIEnv *env, jobject thiz,
     var_SetInteger(p_vlc, "dan-gop-replay", on ? 1 : 0);
 }
 
+/* Dan (2026-12-30): TV, "fundal" din meniul PIP - imaginea de la ultimul cadru-cheie pastrata cat merge doar sunetul (es_out.c). */
+void
+Java_org_videolan_libvlc_LibVLC_nativeDanSetGopBg(JNIEnv *env, jobject thiz, jboolean on)
+{
+    vlcjni_object *p_obj = VLCJniObject_getInstance(env, thiz);
+    if (!p_obj || !p_obj->u.p_libvlc || !p_obj->u.p_libvlc->p_libvlc_int)
+        return;
+    vlc_object_t *p_vlc = VLC_OBJECT(p_obj->u.p_libvlc->p_libvlc_int);
+    if (var_Type(p_vlc, "dan-gop-bg") == 0)
+        var_Create(p_vlc, "dan-gop-bg", VLC_VAR_INTEGER);
+    var_SetInteger(p_vlc, "dan-gop-bg", on ? 1 : 0);
+}
+
 /* Dan (2026-12-05, H264): memoria "profil nedeclarat = se incearca pe hardware"
  * (modules/codec/omxil/dan_hw_profile_mem.h) - data motorului din setari si citita inapoi. */
 void
@@ -159,6 +172,17 @@ Java_org_videolan_libvlc_LibVLC_nativeDanGetVoutGen(JNIEnv *env, jobject thiz)
     if (var_Type(p_vlc, "dan-vout-gen") == 0)
         return 0;
     return (jint)var_GetInteger(p_vlc, "dan-vout-gen");
+}
+
+/* Dan (2026-12-29): film dovedit SDR peste 1080p desenat acum prin modulul de imagine (GLES)? (converter_android_adjust.c) */
+jboolean
+Java_org_videolan_libvlc_LibVLC_nativeDanIsGlesSdrBig(JNIEnv *env, jobject thiz)
+{
+    vlcjni_object *p_obj = VLCJniObject_getInstance(env, thiz);
+    if (!p_obj || !p_obj->u.p_libvlc || !p_obj->u.p_libvlc->p_libvlc_int)
+        return JNI_FALSE;
+    vlc_object_t *p_vlc = VLC_OBJECT(p_obj->u.p_libvlc->p_libvlc_int);
+    return var_Type(p_vlc, "dan-gles-sdr-big") != 0 && var_GetInteger(p_vlc, "dan-gles-sdr-big") > 0 ? JNI_TRUE : JNI_FALSE;
 }
 
 jint

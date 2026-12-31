@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">Kaatumissuoja pysäytti median</string>
     <string name="dan_pip_center_msg_title">PIP-viesti Google Launcherissa</string>
     <string name="dan_pip_outside_title">PIP soittimen ulkopuolella</string>
-    <string name="dan_pip_double_back_hint_enable">paina takaisin kahdesti – ota %1$s käyttöön kohdassa %2$s</string>
-    <string name="dan_pip_enable_hint">ota %1$s käyttöön kohdassa %2$s</string>
-    <string name="dan_pip_accessibility_fallback">saavutettavuus</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Nopea kaksoispainallus TAKAISIN avaa PIP-ikkunan valikon, vaikka olet järjestelmän käyttöliittymässä tai toisessa sovelluksessa</string>
     <string name="direct_network_open">Suora verkkoavaus</string>
     <string name="direct_network_open_warning">Kun tiedostonhallinta avaa videon paikallisen välityspalvelimen kautta, yritä tunnistaa todellinen verkkosijainti (olemassa olevista verkkolähteistäsi) ja toista se suoraan sen sijaan. Kokeellinen.</string>
     <string name="remove_wallpaper">Poista taustakuva</string>
@@ -217,4 +212,24 @@
     <string name="dan_color_honey_yellow">Hunajankeltainen</string>
     <string name="dan_color_cafe_au_lait_beige">Maitokahvinbeige</string>
     <string name="dan_color_cappuccino_brown">Cappuccinonruskea</string>
+    <string name="dan_subs_ignore_year">Ohita vuosi</string>
+    <string name="dan_pip_control_title">Ulkoinen PIP-ohjaus</string>
+    <string name="dan_pip_one_key_hint">Paina %1$s</string>
+    <string name="dan_pip_fast_hint">Paina nopeasti %1$s</string>
+    <string name="dan_pip_to_background">tausta</string>
+    <string name="dan_pip_exit_background_title">Siirry taustalle soittimen ulkopuolella</string>
+    <string name="dan_pip_background_bar_title">Taustapalkki</string>
+    <string name="dan_pip_ask_title">Picture in Picture sovelluksen ulkopuolella</string>
+    <string name="dan_pip_ask_off">Ulkoinen PIP poistettu käytöstä</string>
+    <string name="dan_pip_ext_title">Ulkoinen PIP</string>
+    <string name="dan_pip_ext_full">Täysi</string>
+    <string name="dan_pip_ext_control">Ohjaus</string>
+    <string name="dan_pip_system_card">Järjestelmäkortti</string>
+    <string name="dan_pip_system_card_hint">Avaa järjestelmäkortista</string>
+    <string name="dan_pip_ask_background">Ulkoinen PIP taustalla</string>
+    <string name="dan_pip_ask_command">Ulkoisen Picture in Picturen ohjaus:</string>
+    <string name="dan_pip_ask_store">Kaksi kertaa BACK - Google Store -versio (esteettömyyden kautta)</string>
+    <string name="dan_pip_ask_volume_note">(suositellaan TV:lle tai laitteille, joiden kaukosäädintä ei ole asetettu TV:lle)</string>
+    <string name="dan_playlist_save_failure">Soittolistan tallennuksessa meni jotain vikaan</string>
+    <string name="dan_announce_playback">Ilmoita toistosta järjestelmälle</string>
 </resources>

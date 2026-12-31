@@ -726,11 +726,6 @@
     <string name="dan_block_protection_msg">ပျက်စီးမှု ကာကွယ်ရေးက မီဒီယာကို ရပ်လိုက်သည်</string>
     <string name="dan_pip_center_msg_title">Google Launcher တွင် PIP မက်ဆေ့ချ်</string>
     <string name="dan_pip_outside_title">ပလေယာ ပြင်ပတွင် PIP</string>
-    <string name="dan_pip_double_back_hint_enable">Back ကို နှစ်ကြိမ် နှိပ်ပါ – %2$s တွင် %1$s ကို ဖွင့်ပါ</string>
-    <string name="dan_pip_enable_hint">%2$s တွင် %1$s ကို ဖွင့်ပါ</string>
-    <string name="dan_pip_accessibility_fallback">အများသုံးနိုင်မှု</string>
-    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
-    <string name="dan_pip_accessibility_description">Back ကို အမြန် နှစ်ကြိမ် နှိပ်ခြင်းဖြင့် စနစ် အင်တာဖေ့စ် သို့မဟုတ် အခြားအက်ပ်တွင်ပင် ရှိနေစဉ် PIP ဝင်းဒိုး မီနူးကို ဖွင့်သည်</string>
     <string name="persistent_incognito_mode">အမြဲတမ်း Incognito မုဒ်</string>
     <string name="persistent_incognito_mode_summary">အက်ပ် ပြန်စတင်သော်လည်း Incognito မုဒ်ကို ဖွင့်ထားရန်</string>
     <string name="display_in_list">စာရင်းအဖြစ် ပြရန်</string>
@@ -1318,4 +1313,24 @@
     <string name="dan_color_honey_yellow">ပျားရည် အဝါ</string>
     <string name="dan_color_cafe_au_lait_beige">နို့ကော်ဖီ ဘေ့ချ်</string>
     <string name="dan_color_cappuccino_brown">ကပ်ပူချီနို အညို</string>
+    <string name="dan_subs_ignore_year">ခုနှစ်ကို လျစ်လျူရှုရန်</string>
+    <string name="dan_pip_control_title">ပြင်ပ PIP ထိန်းချုပ်မှု</string>
+    <string name="dan_pip_one_key_hint">%1$s ကို နှိပ်ပါ</string>
+    <string name="dan_pip_fast_hint">%1$s ကို မြန်မြန် နှိပ်ပါ</string>
+    <string name="dan_pip_to_background">နောက်ခံ</string>
+    <string name="dan_pip_exit_background_title">ပလေယာ ပြင်ပတွင် နောက်ခံသို့ ထွက်ရန်</string>
+    <string name="dan_pip_background_bar_title">နောက်ခံ ဘား</string>
+    <string name="dan_pip_ask_title">အက်ပ် ပြင်ပတွင် Picture in Picture</string>
+    <string name="dan_pip_ask_off">ပြင်ပ PIP ပိတ်ထားသည်</string>
+    <string name="dan_pip_ext_title">ပြင်ပ PIP</string>
+    <string name="dan_pip_ext_full">အပြည့်</string>
+    <string name="dan_pip_ext_control">ထိန်းချုပ်မှု</string>
+    <string name="dan_pip_system_card">စနစ်ကတ်</string>
+    <string name="dan_pip_system_card_hint">စနစ်ကတ်မှ ဖွင့်ပါ</string>
+    <string name="dan_pip_ask_background">ပြင်ပ PIP နောက်ခံတွင်</string>
+    <string name="dan_pip_ask_command">ပြင်ပ Picture in Picture ကို ထိန်းချုပ်ရန်:</string>
+    <string name="dan_pip_ask_store">BACK နှစ်ချက် - Google Store ဗားရှင်း (အများသုံးစွဲနိုင်မှုမှတစ်ဆင့်)</string>
+    <string name="dan_pip_ask_volume_note">(TV သို့မဟုတ် ရီမုတ်ကို TV အတွက် မသတ်မှတ်ထားသော ဘောက်စ်များအတွက် အကြံပြုသည်)</string>
+    <string name="dan_playlist_save_failure">ဖွင့်စာရင်း သိမ်းဆည်းစဉ် တစ်ခုခု မှားယွင်းသွားသည်</string>
+    <string name="dan_announce_playback">ဖွင့်နေမှုကို စနစ်သို့ အသိပေးရန်</string>
 </resources>

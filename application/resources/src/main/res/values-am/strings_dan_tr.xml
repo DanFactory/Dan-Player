@@ -669,11 +669,6 @@
     <string name="dan_block_protection_msg">የብልሽት ጥበቃ ሚዲያውን አቁሞታል</string>
     <string name="dan_pip_center_msg_title">የPIP መልእክት በGoogle Launcher ውስጥ</string>
     <string name="dan_pip_outside_title">PIP ከማጫወቻው ውጭ</string>
-    <string name="dan_pip_double_back_hint_enable">ሁለት ጊዜ ወደ ኋላ ይጫኑ – %1$s ን በ%2$s ያንቁ</string>
-    <string name="dan_pip_enable_hint">%1$s ን በ%2$s ያንቁ</string>
-    <string name="dan_pip_accessibility_fallback">ተደራሽነት</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">ፈጣን ድርብ BACK በስርዓቱ በይነገጽ ወይም በሌላ መተግበሪያ ውስጥ ቢሆኑም የPIP መስኮት ምናሌን ይከፍታል</string>
     <string name="persistent_incognito_mode">ዘላቂ Incognito ሁነታ</string>
     <string name="persistent_incognito_mode_summary">መተግበሪያው ቢጀመርም Incognito ሁነታ እንደበራ ይቆይ</string>
     <string name="display_in_list">በዝርዝር አሳይ</string>
@@ -1299,4 +1294,24 @@
     <string name="dan_color_honey_yellow">የማር ቢጫ</string>
     <string name="dan_color_cafe_au_lait_beige">የቡና በወተት ቢዥ</string>
     <string name="dan_color_cappuccino_brown">የካፑቺኖ ቡናማ</string>
+    <string name="dan_subs_ignore_year">ዓመቱን ችላ በል</string>
+    <string name="dan_pip_control_title">የውጭ PIP መቆጣጠሪያ</string>
+    <string name="dan_pip_one_key_hint">%1$s ን ይጫኑ</string>
+    <string name="dan_pip_fast_hint">%1$s በፍጥነት ይጫኑ</string>
+    <string name="dan_pip_to_background">ዳራ</string>
+    <string name="dan_pip_exit_background_title">ከማጫወቻው ውጭ ወደ ዳራ ውጣ</string>
+    <string name="dan_pip_background_bar_title">የዳራ አሞሌ</string>
+    <string name="dan_pip_ask_title">Picture in Picture ከመተግበሪያው ውጭ</string>
+    <string name="dan_pip_ask_off">ውጫዊ PIP ተሰናክሏል</string>
+    <string name="dan_pip_ext_title">ውጫዊ PIP</string>
+    <string name="dan_pip_ext_full">ሙሉ</string>
+    <string name="dan_pip_ext_control">ቁጥጥር</string>
+    <string name="dan_pip_system_card">የስርዓት ካርድ</string>
+    <string name="dan_pip_system_card_hint">ከስርዓቱ ካርድ ይክፈቱ</string>
+    <string name="dan_pip_ask_background">ውጫዊ PIP በዳራ</string>
+    <string name="dan_pip_ask_command">ውጫዊውን Picture in Picture ይቆጣጠሩ:</string>
+    <string name="dan_pip_ask_store">ድርብ BACK - የGoogle Store ስሪት (በተደራሽነት በኩል)</string>
+    <string name="dan_pip_ask_volume_note">(ለቲቪ ወይም ሪሞታቸው ቲቪውን ለመቆጣጠር ላልተዘጋጀ ቦክሶች ይመከራል)</string>
+    <string name="dan_playlist_save_failure">አጫዋች ዝርዝሩን በማስቀመጥ ላይ ችግር ተፈጥሯል</string>
+    <string name="dan_announce_playback">መልሶ ማጫወትን ለስርዓቱ አሳውቅ</string>
 </resources>

@@ -228,6 +228,7 @@ class MainTvModel(app: Application) : AndroidViewModel(app), Medialibrary.OnMedi
 
     fun deletePlaylist(playlist: Playlist) = viewModelScope.launch {
         withContext(Dispatchers.IO) { playlist.delete() }
+        org.videolan.vlc.media.MediaUtils.danPlaylistDeleted(playlist.id)
         updatePlaylists()
     }
     // LiveData

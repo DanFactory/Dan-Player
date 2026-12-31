@@ -1,6 +1,6 @@
 # Termeni și condiții
 
-*[English](TERMS.md)* · Dan Player V1 · Actualizat: 26 decembrie 2026
+*[English](TERMS.md)* · Dan Player V1.60 · Actualizat: 31 decembrie 2026
 
 Pagina explică simplu cum poate fi folosit Dan Player. **Nu adaugă restricții la licență.** Dacă ceva de aici contrazice
 GNU GPL sau LGPL, se aplică licența.
@@ -48,7 +48,6 @@ folosi acel conținut. Conținutul protejat DRM nu e suportat, iar aplicația nu
 | Pornire odată cu dispozitivul | moștenită din VLC, pentru recomandările de pe TV |
 | Microfon | moștenită din VLC, pentru căutarea vocală pe TV |
 | Bluetooth | sunet în căști și boxe |
-| Serviciul de accesibilitate „Dan player PIP” | la alegere, oprit implicit: deschide meniul PIP din telecomandă |
 
 ## 7. Fără garanție
 

@@ -40,4 +40,8 @@ interface SlaveDao {
     // Dan (2026-09-28): Reset complet pe film/audio - subtitrarile memorate ale filmului.
     @Query("DELETE from SLAVES_table where slave_media_mrl = :mrl")
     fun deleteForMedia(mrl: String)
+
+    // Dan (2026-12-28): curatarea subtitrarilor descarcate (DanSubtitleCleanup).
+    @Query("SELECT slave_uri from SLAVES_table")
+    fun getAllUris(): List<String>
 }

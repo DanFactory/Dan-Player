@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">dvojité stlačenie Späť – zapnite %1$s v %2$s</string>
+    <string name="dan_pip_enable_hint">zapnite %1$s v %2$s</string>
+    <string name="dan_pip_accessibility_fallback">prístupnosť</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Rýchle dvojité stlačenie Späť otvorí ponuku okna PIP aj vtedy, keď ste v systémovom rozhraní alebo v inej aplikácii</string>
+</resources>

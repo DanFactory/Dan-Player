@@ -34,6 +34,7 @@ import org.videolan.resources.util.parcelable
 import org.videolan.vlc.R
 import org.videolan.vlc.gui.BaseActivity
 import org.videolan.vlc.gui.video.VideoPlayerActivity
+import org.videolan.vlc.util.DanScreenBehind
 import kotlin.reflect.jvm.jvmName
 
 class FilePickerActivity : BaseActivity() {
@@ -60,11 +61,16 @@ class FilePickerActivity : BaseActivity() {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Dan (2026-12-29): deschis din player avea selectia alba, din celelalte ecrane portocalie (tema TV) - acum alba peste tot
+        theme.applyStyle(R.style.ThemeOverlay_Dan_PickerSelection, true)
+        if (org.videolan.tools.Settings.device.isTv && callingActivity?.className != VideoPlayerActivity::class.jvmName)
+            theme.applyStyle(R.style.ThemeOverlay_Dan_PickerGray, true)
         setContentView(R.layout.file_picker_activity)
         val ft = supportFragmentManager.beginTransaction()
         ft.replace(R.id.fragment_placeholder, FilePickerFragment().apply { arguments = bundleOf(KEY_MEDIA to intent.parcelable<MediaWrapper>(KEY_MEDIA), KEY_PICKER_TYPE to intent.getIntExtra(KEY_PICKER_TYPE, 0)) }, "picker")
         ft.commit()
         window.attributes.gravity = Gravity.CENTER
+        danHomeBehind()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val fpf = supportFragmentManager.findFragmentById(R.id.fragment_placeholder) as FilePickerFragment
@@ -76,18 +82,42 @@ class FilePickerActivity : BaseActivity() {
         })
     }
 
+    private val danWallpaperOnTv by lazy {
+        intent.getIntExtra(KEY_PICKER_TYPE, 0) == org.videolan.vlc.providers.PickerType.WALLPAPER.ordinal && org.videolan.tools.Settings.device.isTv
+    }
+
     /**
-     * Dan (2026-12-15): selectia de wallpaper = file manager -> fereastra PIP in coltul dreapta-jos (pozitia standard a
-     * ecranelor care nu au una proprie, ca in BaseTvActivity.applyPopupAnchor). La inchidere, pagina din care s-a venit
-     * (Home / Plus) o readuce singura la locul ei, in onResume-ul ei. Doar wallpaper, doar TV, doar cu PIP deschis
-     * (altfel pozitia ar ramane retinuta pentru o fereastra creata mai tarziu).
+     * Dan (2026-12-30): DOAR Android TV, selectia de wallpaper - in spate doar wallpaper-ul din Home / Plus (DanScreenBehind), iar
+     * PIP-ul ascuns (filmul merge cu sunet). Inainte (15.12) PIP-ul pleca in dreapta-jos si lasa un gol in randul de carduri.
      */
+    private fun danHomeBehind() {
+        if (!DanScreenBehind.isOver(this)) return
+        DanScreenBehind.prepare(this)
+        DanScreenBehind.hideWhenDrawn(window.decorView)
+    }
+
+    // Dan (2026-12-30): PIP-ul se stinge cu ~0,1 s inainte sa apara fereastra (la desenare parea intarziat). NU la apasarea OK:
+    // acolo mai sunt ~0,5 s pana apare fereastra si ramanea un gol intre carduri.
     override fun onResume() {
         super.onResume()
-        if (intent.getIntExtra(KEY_PICKER_TYPE, 0) == org.videolan.vlc.providers.PickerType.WALLPAPER.ordinal
-                && org.videolan.tools.Settings.device.isTv) {
-            val service = org.videolan.vlc.PlaybackService.instance
-            if (service?.isPlayingPopup == true) service.setPopupAnchor(org.videolan.vlc.gui.view.PopupLayout.ANCHOR_BOTTOM_RIGHT, 0)
+        if (danWallpaperOnTv && !isFinishing && DanScreenBehind.isOver(this))
+            org.videolan.vlc.PlaybackService.instance?.let { if (it.isPlayingPopup) it.setPopupHiddenForMenu(true) }
+    }
+
+    // PIP ascuns imediat ce fereastra e afisata, nu inainte
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && danWallpaperOnTv && !isFinishing)
+            org.videolan.vlc.PlaybackService.instance?.let { if (it.isPlayingPopup) it.setPopupHiddenForMenu(true) }
+    }
+
+    // revin cand incepe inchiderea (ca la "Adaugare server")
+    override fun finish() {
+        super.finish()
+        if (danWallpaperOnTv) {
+            overridePendingTransition(0, 0)
+            if (DanScreenBehind.isOver(this)) DanScreenBehind.show()
+            org.videolan.vlc.PlaybackService.instance?.setPopupHiddenForMenu(false)
         }
     }
 

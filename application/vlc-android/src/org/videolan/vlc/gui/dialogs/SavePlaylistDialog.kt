@@ -495,6 +495,7 @@ class SavePlaylistDialog : VLCBottomSheetDialogFragment(), View.OnClickListener,
                 if (confirmed) {
                     val name = playlist.title
                     playlist.delete()
+                    org.videolan.vlc.media.MediaUtils.danPlaylistDeleted(playlist.id)
                     val newPlaylist = medialibrary.createPlaylist(name, Settings.includeMissing, false)
                     newPlaylist.append(ids)
                 } else {

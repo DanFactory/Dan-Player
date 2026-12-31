@@ -534,11 +534,6 @@
     <string name="dan_block_protection_msg">Ватылудан саклау медианы туктатты</string>
     <string name="dan_pip_center_msg_title">Google Launcher\'да PIP хәбәре</string>
     <string name="dan_pip_outside_title">Плеердан тыш PIP</string>
-    <string name="dan_pip_double_back_hint_enable">артка ике тапкыр басу - %2$s бүлегендә %1$s кабызу</string>
-    <string name="dan_pip_enable_hint">%2$s бүлегендә %1$s кабызу</string>
-    <string name="dan_pip_accessibility_fallback">керү мөмкинлеге</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Артка ике тапкыр тиз басу PIP тәрәзәсе менюсын ача, хәтта системада яки башка кушымтада булганда да</string>
     <string name="persistent_incognito_mode">Саклана торган инкогнито режимы</string>
     <string name="persistent_incognito_mode_summary">Кушымта яңадан башланса да инкогнито режимын кабызып тоту</string>
     <string name="display_in_list">Исемлек рәвешендә күрсәтү</string>
@@ -1163,4 +1158,24 @@
     <string name="dan_color_honey_yellow">Бал сары</string>
     <string name="dan_color_cafe_au_lait_beige">Сөтле кофе беж</string>
     <string name="dan_color_cappuccino_brown">Капучино көрән</string>
+    <string name="dan_subs_ignore_year">Елны исәпкә алмау</string>
+    <string name="dan_pip_control_title">PIP белән тышкы идарә</string>
+    <string name="dan_pip_one_key_hint">%1$s басыгыз</string>
+    <string name="dan_pip_fast_hint">Тиз генә %1$s басыгыз</string>
+    <string name="dan_pip_to_background">фон</string>
+    <string name="dan_pip_exit_background_title">Плеердан тыш фонга чыгу</string>
+    <string name="dan_pip_background_bar_title">Фон панеле</string>
+    <string name="dan_pip_ask_title">Кушымтадан тыш Picture in Picture</string>
+    <string name="dan_pip_ask_off">Тышкы PIP сүндерелгән</string>
+    <string name="dan_pip_ext_title">Тышкы PIP</string>
+    <string name="dan_pip_ext_full">Тулы</string>
+    <string name="dan_pip_ext_control">Идарә</string>
+    <string name="dan_pip_system_card">Система карточкасы</string>
+    <string name="dan_pip_system_card_hint">Система карточкасыннан ачыгыз</string>
+    <string name="dan_pip_ask_background">Тышкы PIP фонда</string>
+    <string name="dan_pip_ask_command">Тышкы Picture in Picture белән идарә итү:</string>
+    <string name="dan_pip_ask_store">Икеләтә BACK - Google Store версиясе (махсус мөмкинлекләр аша)</string>
+    <string name="dan_pip_ask_volume_note">(ТВ яки пульты ТВ өчен көйләнмәгән приставкалар өчен тәкъдим ителә)</string>
+    <string name="dan_playlist_save_failure">Уйнату исемлеген саклаганда хата килеп чыкты</string>
+    <string name="dan_announce_playback">Уйнату турында системага хәбәр итү</string>
 </resources>

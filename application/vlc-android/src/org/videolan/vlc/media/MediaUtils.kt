@@ -508,7 +508,31 @@ object MediaUtils {
         Log.e(TAG, "retrieveMediaTitle: e: $e")
     }
 
-    fun deletePlaylist(playlist: Playlist) = AppScope.launch(Dispatchers.IO) { playlist.delete() }
+    fun deletePlaylist(playlist: Playlist) = AppScope.launch(Dispatchers.IO) {
+        playlist.delete()
+        danPlaylistDeleted(playlist.id)
+    }
+
+    /** Dan (2026-12-30): playlist sters -> dispare si cardul lui din History, cu poza si locul ramas. Piesele nu se ating. */
+    fun danPlaylistDeleted(playlistId: Long) {
+        if (playlistId <= 0L) return
+        PlaylistManager.invalidateIsolatedCard(playlistId)
+        AppScope.launch(Dispatchers.IO) {
+            PlaylistManager.withIsolatedCardLock {
+                val ml = Medialibrary.getInstance()
+                val mrl = PlaylistManager.syntheticPlaylistMrl(playlistId)
+                ml.getMedia(mrl)?.takeIf { it.id > 0L }?.let { card ->
+                    card.setStringMeta(MediaWrapper.META_APPLICATION_SPECIFIC, "")
+                    // Dan (2026-12-30): randul NU se sterge din baza (removeExternalMedia): stergerea da eroare si firul se invarte la
+                    // nesfarsit cu baza incuiata -> folderele raman la "Se incarca..." (dovedit pe Streamer). Gol si in afara istoricului ajunge.
+                    card.removeFromHistory()
+                }
+                PlaylistManager.clearSyntheticPlaylistThumbnail(playlistId)
+                PlaylistManager.danPlResumeForget(playlistId)
+                mrl.toUri().path?.let { runCatching { java.io.File(it).delete() } }
+            }
+        }
+    }
 
     // Dan (2026-09-28): Reset COMPLET pe film/audio individual - filmul arata ca si cum n-ar fi
     // fost deschis niciodata. Pe langa timp/pozitie/redari/poza/istoric (ce facea inainte) uita
@@ -544,6 +568,7 @@ object MediaUtils {
         mw.setLongMeta(MediaWrapper.META_FORCE_SW, 0L)
         mw.setStringMeta(MediaWrapper.META_SPEED, "1.0")
         SlaveRepository.getInstance(AppContextProvider.appContext).deleteSlaves(mw.location)
+        org.videolan.vlc.util.DanSubtitleCleanup.mediaLeft(mw.uri?.path)   // Dan (2026-12-28): si subtitrarea descarcata
     }
 
     // Dan: "Reseteaza" de pe cardul de playlist "izolat" din istoric - aduce playlistul la starea

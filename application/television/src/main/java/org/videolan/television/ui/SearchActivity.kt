@@ -56,6 +56,16 @@ class SearchActivity : BaseTvActivity() {
     }
     override fun onDestroy() { org.videolan.vlc.gui.video.DanSurfaceLayer.danPipProtect(false); super.onDestroy() }
 
+    // Dan (2026-12-30): iesirea din Cautare inchidea programul (tableta, Android 10): dictarea se elibereaza la onPause,
+    // dar serviciul ei nu mai era legat -> IllegalArgumentException "Service not registered". Nu mai e nimic de dezlegat.
+    override fun unbindService(conn: android.content.ServiceConnection) {
+        try {
+            super.unbindService(conn)
+        } catch (e: IllegalArgumentException) {
+            android.util.Log.w(TAG, "unbindService: ${e.message}")
+        }
+    }
+
     fun updateEmptyView(empty: Boolean) {
         emptyView!!.visibility = if (empty) View.VISIBLE else View.GONE
     }

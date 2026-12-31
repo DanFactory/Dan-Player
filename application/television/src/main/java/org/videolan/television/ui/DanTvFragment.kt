@@ -101,6 +101,9 @@ class DanTvFragment : DanHistoryTvFragment() {
     // Poziționare inițială spre dreapta a browse_list - o singură dată, doar după stabilizarea
     // surselor async. Independent de focusul din History (mai jos).
     private var initialBrowseGateOpened = false
+    // Dan (2026-12-30): telefon/tableta in LANDSCAPE - 6 butoane pe rand in prima pagina (cate incap); portret si TV raman 5
+    private val maxVisibleBrowse get() = if (!Settings.device.isTv &&
+            resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) 6 else MAX_VISIBLE_BROWSE_ITEMS
 
     // Dan (2026-09-26): true cat timp randul de butoane arata listele de redare in loc de
     // butoanele obisnuite. Nu e alt ecran - restul din Home (ceas, data, History) ramane.
@@ -278,6 +281,10 @@ class DanTvFragment : DanHistoryTvFragment() {
             override fun onItemRangeMoved(fromPosition: Int, toPosition: Int, itemCount: Int) { browseList.post { updateBrowseArrows() } }
         })
 
+        // telefon/tableta: butoanele se taie inaintea sagetilor (pe TV nu face nimic)
+        DanTouchGrid.setupButtonRow(browseList, browseArrowLeft, browseArrowRight)
+        DanTouchGrid.setupButtonRow(view.findViewById(R.id.plus_row_list), view.findViewById(R.id.plus_arrow_left), view.findViewById(R.id.plus_arrow_right))
+        DanTouchGrid.setupButtonRow(view.findViewById(R.id.playlists_row_list), view.findViewById(R.id.playlists_arrow_left), view.findViewById(R.id.playlists_arrow_right))
         // Dan (2026-11-17): randul Plus, construit acum, ascuns (vezi PlusRow).
         plusMode = false
         plusRow = if (PLUS_IN_HOME) PlusRow(this, view.findViewById(R.id.plus_row_list),
@@ -485,7 +492,8 @@ class DanTvFragment : DanHistoryTvFragment() {
             }
         }
         // Dan (2026-11-17): "media" mereu ULTIMUL - primul din dreapta, unde cade focusul la intrare.
-        if (!Settings.getInstance(requireContext()).getBoolean(KEY_MEDIA_ITEM_HIDDEN, false)) {
+        // Dan (2026-12-29): pe telefon/tableta nu se poate sterge, deci e mereu aici
+        if (!Settings.device.isTv || !Settings.getInstance(requireContext()).getBoolean(KEY_MEDIA_ITEM_HIDDEN, false)) {
             items.add(DanBrowseItem(ID_MEDIA_AUTO, -1, R.drawable.ic_playlist_big, MEDIA_ITEM_TITLE,
                     DanInternalMediaItem(MEDIA_ITEM_TITLE)))
         }
@@ -573,7 +581,7 @@ class DanTvFragment : DanHistoryTvFragment() {
                 recyclerView.post { updatePlaylistsArrows() }
             }
         })
-        androidx.recyclerview.widget.LinearSnapHelper().attachToRecyclerView(list)
+        danRowSnap().attachToRecyclerView(list)
         updatePlaylistsRow()
     }
 
@@ -585,7 +593,7 @@ class DanTvFragment : DanHistoryTvFragment() {
         addPlaylistItems(items)
         if (browseItemWidthPx > 0) {
             val fit = (resources.displayMetrics.widthPixels / browseItemWidthPx).coerceAtLeast(1)
-            playlistsVisibleCount = minOf(MAX_VISIBLE_BROWSE_ITEMS, items.size.coerceAtLeast(1), fit)
+            playlistsVisibleCount = minOf(maxVisibleBrowse, items.size.coerceAtLeast(1), fit)
             val targetWidthPx = playlistsVisibleCount * browseItemWidthPx
             if (list.layoutParams.width != targetWidthPx) list.layoutParams = list.layoutParams.apply { width = targetWidthPx }
         }
@@ -686,6 +694,10 @@ class DanTvFragment : DanHistoryTvFragment() {
         // împingea Memorie internă/Rețea/Plus dincolo de cele 5 carduri vizibile.
         items.add(DanBrowseItem(ID_PLAYLISTS, org.videolan.resources.R.string.playlists, R.drawable.ic_playlist_big))
 
+        // Dan (2026-12-29): telefon/tableta - "media", singurul playlist cu buton propriu pe prima pagina; nu se poate sterge
+        if (!Settings.device.isTv) items.add(DanBrowseItem(ID_MEDIA_AUTO, -1, R.drawable.ic_playlist_big, MEDIA_ITEM_TITLE,
+                DanInternalMediaItem(MEDIA_ITEM_TITLE)))
+
         // 4. Static Base Items
         items.add(DanBrowseItem(ID_INTERNAL, org.videolan.resources.R.string.internal_memory, R.drawable.ic_folder_big))
         items.add(DanBrowseItem(ID_NETWORK, org.videolan.resources.R.string.network_browsing, R.drawable.ic_network_big))
@@ -709,7 +721,7 @@ class DanTvFragment : DanHistoryTvFragment() {
         if (browseItemWidthPx > 0) {
             val availableWidthPx = resources.displayMetrics.widthPixels
             val fit = (availableWidthPx / browseItemWidthPx).coerceAtLeast(1)
-            browseVisibleCount = minOf(MAX_VISIBLE_BROWSE_ITEMS, items.size.coerceAtLeast(1), fit)
+            browseVisibleCount = minOf(maxVisibleBrowse, items.size.coerceAtLeast(1), fit)
             val targetWidthPx = browseVisibleCount * browseItemWidthPx
             if (browseList.layoutParams.width != targetWidthPx) {
                 browseList.layoutParams = browseList.layoutParams.apply { width = targetWidthPx }
@@ -775,7 +787,7 @@ class DanTvFragment : DanHistoryTvFragment() {
                 // Restaurează focusabilitatea normală a descendenților din browse_list, imediat
                 // ce poziția s-a așezat.
                 browseList.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
-                androidx.recyclerview.widget.LinearSnapHelper().attachToRecyclerView(browseList)
+                danRowSnap().attachToRecyclerView(browseList)
                 updateBrowseArrows()
             }
         }
@@ -789,6 +801,12 @@ class DanTvFragment : DanHistoryTvFragment() {
             browseList.post { updateBrowseArrows() }
         }
     }
+
+    /** Dan (2026-12-29): telefon/tableta - randul se opreste cu primul buton intreg la stanga (centrarea il tragea inapoi de la
+     *  capat cand incap un numar par de butoane, ex. 4 in portret). TV: neschimbat. */
+    private fun danRowSnap(): androidx.recyclerview.widget.LinearSnapHelper =
+            if (Settings.device.isTv) androidx.recyclerview.widget.LinearSnapHelper()
+            else DanStartSnap()
 
     // Arată/ascunde săgețile indicator de lângă browse_list, în funcție de poziția curentă de
     // scroll - stânga vizibilă dacă mai există carduri înainte de fereastra vizibilă, dreapta
@@ -928,7 +946,7 @@ class DanTvFragment : DanHistoryTvFragment() {
             
             holder.itemView.setOnLongClickListener { v ->
                 val itemData = item.item
-                if (item.isFavorite || itemData is Playlist || itemData is DanInternalMediaItem) {
+                if (item.isFavorite || itemData is Playlist || (itemData is DanInternalMediaItem && Settings.device.isTv)) {
                     val inflater = LayoutInflater.from(v.context)
                     // Container real (la fel ca showOptionsMenu() din PLUS) - un TextView "gol",
                     // fără părinte, dat direct la PopupWindow, își pierde lățimea cerută la
@@ -1067,14 +1085,18 @@ internal object HistoryRowMetrics {
 
     /** latimea unei CELULE din lista (include rama de focus, care e mai lata decat cardul) */
     fun cellWidthPx(context: Context): Int {
+        if (DanTouchGrid.isGrid(context)) return DanTouchGrid.cellWidthPx(context)
         val probe = LayoutInflater.from(context).inflate(R.layout.dan_card_history, null, false)
         probe.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
         return probe.measuredWidth
     }
 
-    fun cardWidthPx(context: Context) = context.resources.getDimensionPixelSize(R.dimen.dan_history_card_width)
+    /** Dan (2026-12-29): in PORTRET pe telefon/tableta marimile vin din DanTouchGrid; pe TV isGrid = false */
+    fun cardWidthPx(context: Context) = if (DanTouchGrid.isGrid(context)) DanTouchGrid.cardWidthPx(context)
+            else context.resources.getDimensionPixelSize(R.dimen.dan_history_card_width)
 
-    fun cardHeightPx(context: Context) = context.resources.getDimensionPixelSize(R.dimen.dan_history_card_height)
+    fun cardHeightPx(context: Context) = if (DanTouchGrid.isGrid(context)) DanTouchGrid.cardHeightPx(context)
+            else context.resources.getDimensionPixelSize(R.dimen.dan_history_card_height)
 
     /** decalajul cardului fata de marginea din stanga a celulei (padding + margine) */
     fun cardOffsetXPx(context: Context) =
@@ -1090,6 +1112,7 @@ internal object HistoryRowMetrics {
         val cardWidth = cardWidthPx(context)
         if (cellWidth <= 0 || cardWidth <= 0) return 0
         val screenWidth = context.resources.displayMetrics.widthPixels
+        if (DanTouchGrid.isGrid(context)) return DanTouchGrid.listStartPaddingPx(context)
         var visibleCards = screenWidth / cellWidth
         if (visibleCards % 2 == 0) visibleCards -= 1
         if (visibleCards < 1) return 0
@@ -1113,7 +1136,7 @@ internal object HistoryRowMetrics {
 
     /** marginea de SUS a selectiei cardurilor (masurat pe TV: 200 + 16 = 216px) */
     fun selectionTopPx(context: Context) =
-            context.resources.getDimensionPixelSize(R.dimen.dan_home_history_margin_top) +
+            (if (DanTouchGrid.isGrid(context)) DanTouchGrid.gridTopPx(context) else context.resources.getDimensionPixelSize(R.dimen.dan_home_history_margin_top)) +
                     context.resources.getDimensionPixelSize(R.dimen.dan_history_card_padding_top)
 }
 

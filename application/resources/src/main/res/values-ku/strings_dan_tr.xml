@@ -549,11 +549,6 @@
     <string name="dan_block_protection_msg">Parastina li dijî têkçûnê medya rawestand</string>
     <string name="dan_pip_center_msg_title">Peyama PIP di Google Launcher de</string>
     <string name="dan_pip_outside_title">PIP li derveyî lêderê</string>
-    <string name="dan_pip_double_back_hint_enable">du caran paş bike – %1$s di %2$s de çalak bike</string>
-    <string name="dan_pip_enable_hint">%1$s di %2$s de çalak bike</string>
-    <string name="dan_pip_accessibility_fallback">gihîştin</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Bi du caran BACK ya zû menuya pencereya PIP vedike, di heman demê de dema tu di navrûya pergalê an di sepaneke din de be</string>
     <string name="persistent_incognito_mode">Moda incognito ya domdar</string>
     <string name="persistent_incognito_mode_summary">Moda incognito çalak bihêle, tewra eger sepan ji nû ve were destpêkirin</string>
     <string name="display_in_list">Di lîsteyê de nîşan bide</string>
@@ -1120,4 +1115,24 @@
     <string name="dan_color_honey_yellow">Zera hingivînî</string>
     <string name="dan_color_cafe_au_lait_beige">Bejeya qehweya bi şîr</string>
     <string name="dan_color_cappuccino_brown">Qehweyiya kapuçîno</string>
+    <string name="dan_subs_ignore_year">Salê paşguh bike</string>
+    <string name="dan_pip_control_title">Kontrola PIP a derve</string>
+    <string name="dan_pip_one_key_hint">%1$s bike</string>
+    <string name="dan_pip_fast_hint">Zû %1$s bike</string>
+    <string name="dan_pip_to_background">paşxane</string>
+    <string name="dan_pip_exit_background_title">Li derveyî lêderê derbasî paşperdeyê bibe</string>
+    <string name="dan_pip_background_bar_title">Darikê paşperdeyê</string>
+    <string name="dan_pip_ask_title">Picture in Picture li derveyî sepanê</string>
+    <string name="dan_pip_ask_off">PIP ya derveyî neçalak e</string>
+    <string name="dan_pip_ext_title">PIP ya derveyî</string>
+    <string name="dan_pip_ext_full">Tevahî</string>
+    <string name="dan_pip_ext_control">Kontrol</string>
+    <string name="dan_pip_system_card">Karta pergalê</string>
+    <string name="dan_pip_system_card_hint">Ji karta pergalê veke</string>
+    <string name="dan_pip_ask_background">PIP ya derveyî li paşperdeyê</string>
+    <string name="dan_pip_ask_command">Kontrola Picture in Picture ya derveyî:</string>
+    <string name="dan_pip_ask_store">Du caran BACK - guhertoya Google Store (bi rêya gihîştinê)</string>
+    <string name="dan_pip_ask_volume_note">(ji bo TV an qutiyên ku kontrola wan ji bo TV nehatiye mîhengkirin tê pêşniyarkirin)</string>
+    <string name="dan_playlist_save_failure">Di tomarkirina lîsteya lêdanê de tiştek xelet çû</string>
+    <string name="dan_announce_playback">Lêdanê ji pergalê re ragihîne</string>
 </resources>

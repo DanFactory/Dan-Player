@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * display.c: Android video output module
  *****************************************************************************
  * Copyright (C) 2014 VLC authors and VideoLAN
@@ -730,7 +742,7 @@ static bool DanPipSepDecide(vout_display_t *vd)
         return false;
     const bool b_hdr_known = vd->source.transfer == TRANSFER_FUNC_SMPTE_ST2084
                           || vd->source.transfer == TRANSFER_FUNC_HLG;
-    const bool b_sure_sdr = dan_var_get_int(VLC_OBJECT(vd->obj.libvlc), DAN_SRC_SDR_VAR, 0) == 1;
+    const bool b_sure_sdr = dan_film_is_sdr(VLC_OBJECT(vd->obj.libvlc));
     if (!b_hdr_known && b_sure_sdr)
     {
         msg_Dbg(vd, "dan pip sep: film sigur SDR -> afisaj normal");
@@ -1113,7 +1125,7 @@ static picture_pool_t *PoolAlloc(vout_display_t *vd, unsigned requested_count)
          * (aceeasi verificare ca "dan SDR direct", publicata de decodor inainte de crearea afisarii). */
         const bool b_hdr_known = vd->source.transfer == TRANSFER_FUNC_SMPTE_ST2084
                               || vd->source.transfer == TRANSFER_FUNC_HLG;
-        const bool b_sure_sdr = dan_var_get_int(VLC_OBJECT(vd->obj.libvlc), DAN_SRC_SDR_VAR, 0) == 1;
+        const bool b_sure_sdr = dan_film_is_sdr(VLC_OBJECT(vd->obj.libvlc));
         sys->b_dan_tex_prep = false;
         if (sys->pp_dan_picsys
          && (b_hdr_known || !b_sure_sdr)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">Back ကို နှစ်ကြိမ် နှိပ်ပါ – %2$s တွင် %1$s ကို ဖွင့်ပါ</string>
+    <string name="dan_pip_enable_hint">%2$s တွင် %1$s ကို ဖွင့်ပါ</string>
+    <string name="dan_pip_accessibility_fallback">အများသုံးနိုင်မှု</string>
+    <string name="dan_pip_accessibility_label">Dan Player PIP</string>
+    <string name="dan_pip_accessibility_description">Back ကို အမြန် နှစ်ကြိမ် နှိပ်ခြင်းဖြင့် စနစ် အင်တာဖေ့စ် သို့မဟုတ် အခြားအက်ပ်တွင်ပင် ရှိနေစဉ် PIP ဝင်းဒိုး မီနူးကို ဖွင့်သည်</string>
+</resources>

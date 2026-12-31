@@ -704,11 +704,6 @@
     <string name="dan_block_protection_msg">ការការពារការគាំងបានបញ្ឈប់មេឌៀ</string>
     <string name="dan_pip_center_msg_title">សារ PIP ក្នុង Google Launcher</string>
     <string name="dan_pip_outside_title">PIP នៅក្រៅកម្មវិធីចាក់</string>
-    <string name="dan_pip_double_back_hint_enable">ចុចថយក្រោយពីរដង – បើក %1$s នៅ %2$s</string>
-    <string name="dan_pip_enable_hint">បើក %1$s នៅ %2$s</string>
-    <string name="dan_pip_accessibility_fallback">ភាពងាយស្រួលប្រើ</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">ការចុចថយក្រោយពីរដងយ៉ាងរហ័សបើកម៉ឺនុយបង្អួច PIP សូម្បីតែនៅពេលអ្នកស្ថិតនៅក្នុងចំណុចប្រទាក់ប្រព័ន្ធ ឬក្នុងកម្មវិធីផ្សេង</string>
     <string name="persistent_incognito_mode">របៀប Incognito អចិន្ត្រៃយ៍</string>
     <string name="persistent_incognito_mode_summary">រក្សារបៀប Incognito ឱ្យដំណើរការ ទោះបីកម្មវិធីត្រូវបានចាប់ផ្ដើមឡើងវិញក៏ដោយ</string>
     <string name="display_in_list">បង្ហាញជាបញ្ជី</string>
@@ -1333,4 +1328,24 @@
     <string name="dan_color_honey_yellow">ពណ៌លឿងទឹកឃ្មុំ</string>
     <string name="dan_color_cafe_au_lait_beige">ពណ៌បេកាហ្វេទឹកដោះគោ</string>
     <string name="dan_color_cappuccino_brown">ពណ៌ត្នោតកាពូឈីណូ</string>
+    <string name="dan_subs_ignore_year">មិនអើពើឆ្នាំ</string>
+    <string name="dan_pip_control_title">ការគ្រប់គ្រង PIP ខាងក្រៅ</string>
+    <string name="dan_pip_one_key_hint">ចុច %1$s</string>
+    <string name="dan_pip_fast_hint">ចុច %1$s យ៉ាងលឿន</string>
+    <string name="dan_pip_to_background">ផ្ទៃខាងក្រោយ</string>
+    <string name="dan_pip_exit_background_title">ចេញទៅផ្ទៃខាងក្រោយនៅក្រៅកម្មវិធីចាក់</string>
+    <string name="dan_pip_background_bar_title">របារផ្ទៃខាងក្រោយ</string>
+    <string name="dan_pip_ask_title">Picture in Picture នៅក្រៅកម្មវិធី</string>
+    <string name="dan_pip_ask_off">PIP ខាងក្រៅត្រូវបានបិទ</string>
+    <string name="dan_pip_ext_title">PIP ខាងក្រៅ</string>
+    <string name="dan_pip_ext_full">ពេញលេញ</string>
+    <string name="dan_pip_ext_control">ការគ្រប់គ្រង</string>
+    <string name="dan_pip_system_card">កាតប្រព័ន្ធ</string>
+    <string name="dan_pip_system_card_hint">បើកពីកាតប្រព័ន្ធ</string>
+    <string name="dan_pip_ask_background">PIP ខាងក្រៅនៅផ្ទៃខាងក្រោយ</string>
+    <string name="dan_pip_ask_command">គ្រប់គ្រង Picture in Picture ខាងក្រៅ:</string>
+    <string name="dan_pip_ask_store">BACK ពីរដង - កំណែ Google Store (តាមរយៈភាពងាយស្រួល)</string>
+    <string name="dan_pip_ask_volume_note">(ណែនាំសម្រាប់ទូរទស្សន៍ ឬប្រអប់ដែលតេឡេបញ្ជាមិនបានកំណត់សម្រាប់ទូរទស្សន៍)</string>
+    <string name="dan_playlist_save_failure">មានបញ្ហាពេលរក្សាទុកបញ្ជីចាក់</string>
+    <string name="dan_announce_playback">ជូនដំណឹងអំពីការចាក់ទៅប្រព័ន្ធ</string>
 </resources>

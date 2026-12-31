@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">ចុចថយក្រោយពីរដង – បើក %1$s នៅ %2$s</string>
+    <string name="dan_pip_enable_hint">បើក %1$s នៅ %2$s</string>
+    <string name="dan_pip_accessibility_fallback">ភាពងាយស្រួលប្រើ</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">ការចុចថយក្រោយពីរដងយ៉ាងរហ័សបើកម៉ឺនុយបង្អួច PIP សូម្បីតែនៅពេលអ្នកស្ថិតនៅក្នុងចំណុចប្រទាក់ប្រព័ន្ធ ឬក្នុងកម្មវិធីផ្សេង</string>
+</resources>

@@ -136,6 +136,26 @@
         <item name="fontFamily">sans-serif-black</item>
     </style>
 
+    <!-- Dan (2026-12-29): file manager-ul mic - selectia (X, calea folderului) cu albul transparent, de oriunde e deschis -->
+    <style name="ThemeOverlay.Dan.PickerSelection" parent="">
+        <item name="colorControlHighlight">@color/white_more_transparent</item>
+        <item name="android:colorControlHighlight" tools:targetApi="lollipop">@color/white_more_transparent</item>
+    </style>
+    <!-- Dan (2026-12-30): ecran peste Home, transparent in jur (DanScreenBehind) -->
+    <style name="Theme.VLC.Black.DanOverHome">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/DanNoWindowAnimation</item>
+    </style>
+    <!-- Dan (2026-12-30): file manager-ul mic pe Android TV - griul celui care alege subtitrari (tema TV punea #131313) -->
+    <style name="ThemeOverlay.Dan.PickerGray" parent="">
+        <item name="background_default">@color/grey850</item>
+    </style>
+    <!-- Dan (2026-12-29): playerele video / audio si meniurile lor - alb 80% transparent pe ecran -->
+    <style name="ThemeOverlay.Dan.PlayerSelection" parent="">
+        <item name="colorControlHighlight">@color/dan_ripple_white</item>
+        <item name="android:colorControlHighlight" tools:targetApi="lollipop">@color/dan_ripple_white</item>
+    </style>
     <style name="Theme.VLC.PickerDialog" parent="Theme.VLC.PickerDialog.Light"/>
     <style name="Theme.VLC.PickerDialog.Dark" parent="Theme.VLC.PickerDialog.Dark.7"/>
     <style name="Theme.VLC.PickerDialog.Light" parent="Theme.VLC.PickerDialog.Light.7"/>
@@ -591,9 +611,9 @@
 
         <item name="list_subtitle">@color/grey400</item>
         <item name="list_title">@color/white</item>
-        <item name="android:colorControlHighlight" tools:targetApi="lollipop">@color/orange500
-        </item>
-        <item name="colorControlHighlight">@color/orange500</item>
+        <!-- Dan (2026-12-29): selectia din player = albul transparent din playlist (era portocalie) -->
+        <item name="android:colorControlHighlight" tools:targetApi="lollipop">@color/dan_ripple_white</item>
+        <item name="colorControlHighlight">@color/dan_ripple_white</item>
         <item name="player_icon_color">@color/grey50</item>
         <item name="background_audio_tips">@color/white_transparent_95</item>
         <item name="audio_seek_bar">@drawable/audio_seekbar_black</item>

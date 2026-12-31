@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">اضغط زر الرجوع مرتين – فعّل %1$s في %2$s</string>
+    <string name="dan_pip_enable_hint">فعّل %1$s في %2$s</string>
+    <string name="dan_pip_accessibility_fallback">إمكانية الوصول</string>
+    <string name="dan_pip_accessibility_label">نافذة PIP لـ Dan player</string>
+    <string name="dan_pip_accessibility_description">الضغط المزدوج السريع على زر الرجوع يفتح قائمة نافذة PIP حتى عندما تكون في واجهة النظام أو في تطبيق آخر</string>
+</resources>

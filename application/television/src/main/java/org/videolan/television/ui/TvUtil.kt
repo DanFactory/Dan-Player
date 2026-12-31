@@ -248,7 +248,7 @@ object TvUtil {
                 }
                 else -> {
                     model.run {
-                        if (!Settings.getInstance(activity).getBoolean(PLAYLIST_MODE_VIDEO, Settings.tvUI)) {
+                        if (!Settings.getInstance(activity).getBoolean(PLAYLIST_MODE_VIDEO, Settings.tvUI || !Settings.device.isTv)) {
                             MediaUtils.openMedia(activity, item)
                         } else {
                             // Dan (2026-11-27): pornind un FILM din file manager, lista de redare = doar filmele din folder (VLC original:

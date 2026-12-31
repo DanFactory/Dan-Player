@@ -716,4 +716,6 @@
     <string name="dan_reset_settings_confirm_title">Reset all settings</string>
     <string name="dan_reset_settings_confirm">All player settings return to their default values. History, playlists and the wallpaper are kept. This cannot be undone.</string>
     <string name="dan_reset_settings_done">Settings were reset to their default values</string>
+    <string name="dan_subs_ignore_year">ᱥᱮᱨᱢᱟ ᱵᱟᱹᱜᱤ ᱢᱮ</string>
+    <string name="dan_pip_control_title">External PIP control</string>
 </resources>

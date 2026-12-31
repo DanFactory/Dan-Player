@@ -223,6 +223,10 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
                     .getString("pl_$playlistId", null)?.substringBefore(':')?.toLongOrNull() ?: -1L
         } catch (e: Exception) { -1L }
 
+        fun danPlResumeForget(playlistId: Long) =
+                AppContextProvider.appContext.getSharedPreferences("dan_playlist_resume", android.content.Context.MODE_PRIVATE)
+                        .edit { remove("pl_$playlistId") }
+
         fun armPlaylistContext(id: Long, title: String?) {
             pendingPlaylistContext = if (id > 0L) id to (title ?: "") else null
         }
@@ -363,7 +367,37 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
             }
         }
     var videoBackground = false
+        private set(value) {
+            field = value
+            if (!value) {
+                danPipMinimized = false
+                service.danStopBackgroundKeys()   // Dan (2026-12-30)
+                danMinimizedAsSound.forEach { it.removeFlags(MediaWrapper.MEDIA_FORCE_AUDIO) }
+                danMinimizedAsSound.clear()
+            }
+        }
+    /** Dan (2026-12-29): telefon/tableta - fereastra PIP ascunsa cu linia: nu reapare la piesa urmatoare. */
+    var danPipMinimized = false
         private set
+
+    fun danMinimizePip() {
+        videoBackground = true
+        danPipMinimized = true
+        getCurrentMedia()?.let { danMarkMinimized(it) }
+    }
+
+    /* Dan (2026-12-30): DOAR TV, "fundal" din meniul PIP - piesele trecute pe "doar sunet" din cauza asta (nu cele alese de
+     * utilizator ca audio); la revenire redevin filme, altfel "anterior" / repetarea le-ar reda fara imagine. */
+    private val danMinimizedAsSound = ArrayList<MediaWrapper>()
+    private fun danMarkMinimized(mw: MediaWrapper) {
+        if (AndroidDevices.isTv && danPipMinimized && !mw.hasFlag(MediaWrapper.MEDIA_FORCE_AUDIO)) danMinimizedAsSound.add(mw)
+    }
+
+    /** Dan (2026-12-30): gata cu "fundal" din PIP -> din nou dupa setarea "Mod fundal/PIP" */
+    fun danEndMinimized() { videoBackground = false }
+
+    // Dan (2026-12-30): TV, alta piesa aleasa cat merge "fundal" -> porneste dupa setare, nu tot doar cu sunet (playIndex)
+    private var danFreshAfterMinimized = false
     var isBenchmark = false
     var isHardware = false
     var browserAudioActive = false
@@ -520,6 +554,7 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
         savePosition()
         mediaList.removeEventListener(this@PlaylistManager)
         previous.clear()
+        danFreshAfterMinimized = AndroidDevices.isTv && danPipMinimized
         videoBackground = false
         if (BuildConfig.BETA) {
             Log.d(TAG, "load with values: ", Exception("Call stack"))
@@ -920,7 +955,8 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
     suspend fun playIndex(index: Int, flags: Int = 0, forceResume:Boolean = false, forceRestart:Boolean = false) {
         org.videolan.vlc.util.DanMediaOpen.onOpen()   // Dan (2026-12-25): wallpaper - efortul deschiderii nu se numara
         if (org.videolan.tools.DanDiag.ENABLED) Log.i(TAG, "DIAG playIndex: entry index=$index uri=${mediaList.getMedia(index)?.uri} size=${mediaList.size()}")
-        videoBackground = videoBackground || (!player.isVideoPlaying() && player.canSwitchToVideo())
+        if (danFreshAfterMinimized) danFreshAfterMinimized = false
+        else videoBackground = videoBackground || (!player.isVideoPlaying() && player.canSwitchToVideo())
         if (mediaList.size() == 0) {
             Log.w(TAG, "Warning: empty media list, nothing to play !")
             return
@@ -1017,7 +1053,10 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
         // modul dupa tipul piesei curente si stergand "repeat lista" pus manual. Citirea unica
         // s-a mutat in load(), la incarcarea unei liste NOI (vezi acolo).
         if (!videoBackground && (isVideoPlaying || danStaysInPip)) mw.addFlags(MediaWrapper.MEDIA_VIDEO)
-        if (videoBackground) mw.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
+        if (videoBackground) {
+            danMarkMinimized(mw)
+            mw.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
+        }
         if (isBenchmark) mw.addFlags(MediaWrapper.MEDIA_BENCHMARK)
         parsed = false
         player.switchToVideo = false
@@ -1147,6 +1186,7 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
             // Dan (2026-12-12): PIP - negrul din rama pus INAINTE ca imaginea veche sa fie scoasa (film nou / repetare): pana acum
             // venea abia la "Opening", ~90 ms dupa (dovedit Streamer .253) -> rama goala, se vedea prin ea. Fara PIP / audio = nimic.
             service.danPipVideoStopping()
+            danPlResumeStart(mw)
             player.startPlayback(media, mediaplayerEventListener, start)
             player.setSlaves(media, mw)
             if (browserAudioActive) player.setVolume(0)
@@ -1165,7 +1205,7 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
             // Dan (2026-11-20): si NU peste un ecran intreg - nici cand playerul video tine deja
             // suprafata (crash "Can't set view when already attached"), nici peste playerul audio
             // (piesa schimbata din el ramane in el).
-            if (mw.type != MediaWrapper.TYPE_VIDEO && autoPiPPlaylistSession
+            if (mw.type != MediaWrapper.TYPE_VIDEO && autoPiPPlaylistSession && !danPipMinimized
                     && !service.isPlayingPopup && !isInCustomPiP && !player.isVideoPlaying()
                     && !service.fullscreenAudioPlayerVisible
                     && settings.getBoolean(POPUP_FORCE_LEGACY, true)
@@ -1450,7 +1490,8 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
             // Dan (2026-12-09): playlist izolat - ultima piesa video redata isi tine pozitia in fisierul propriu
             // (danPlResume), separat de biblioteca si de istoric. Una pe playlist.
             // Dan (2026-12-12): si piesele AUDIO (inainte doar video) - cardul playlistului reia ultima piesa redata.
-            if (curPlaylistId > 0L && !incognitoSuppressed(currentMedia) && !danImagesSuppressed(currentMedia))
+            // Dan (2026-12-30): locul 0 = piesa n-a apucat sa porneasca (server oprit) -> nu se atinge nimic; se sterge doar la capat.
+            if ((end || time > 0L) && curPlaylistId > 0L && !incognitoSuppressed(currentMedia) && !danImagesSuppressed(currentMedia))
                 danPlResumeSave(curPlaylistId, media.id, if (end) 0L else time)
             if (isolatedSuppressed(media.id) || incognitoSuppressed(currentMedia) || danImagesSuppressed(currentMedia) || danFileListSuppressed(currentMedia)) return@innerLaunch
             if (titleIdx > 0) media.setLongMeta(MediaWrapper.META_TITLE, titleIdx.toLong())
@@ -1912,9 +1953,22 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
     private fun danPlResumeSave(playlistId: Long, mediaId: Long, timeMs: Long) {
         try {
             val p = danPlResumePrefs()
-            if (timeMs > 0L) p.edit { putString("pl_$playlistId", "$mediaId:$timeMs") }
+            // la capat cu "repeta piesa" aceeasi piesa porneste din nou -> ramane tinuta minte, de la inceput
+            if (timeMs > 0L || repeating.value == PlaybackStateCompat.REPEAT_MODE_ONE) p.edit { putString("pl_$playlistId", "$mediaId:$timeMs") }
             else if (p.getString("pl_$playlistId", null)?.substringBefore(':') == mediaId.toString()) p.edit { remove("pl_$playlistId") }
         } catch (e: Exception) { Log.w(TAG, "danPlResumeSave", e) }
+    }
+
+    /** Dan (2026-12-30): piesa dinainte s-a terminat (locul ei e sters) -> playlistul tine minte piesa asta, de la inceput,
+     *  chiar daca nu apuca sa porneasca. Un loc deja salvat nu se atinge. */
+    private fun danPlResumeStart(mw: MediaWrapper) {
+        if (curPlaylistId <= 0L || mw.id <= 0L || incognitoSuppressed(mw) || danImagesSuppressed(mw)) return
+        if (Settings.getInstance(AppContextProvider.appContext).getBoolean(KEY_INCOGNITO, false)) return
+        val p = danPlResumePrefs()
+        val old = p.getString("pl_$curPlaylistId", null)
+        // endReachedFor: stergerea piesei terminate vine de pe alt fir, poate dupa momentul asta (sterge doar piesa ei)
+        if (old == null || (endReachedFor != null && old.substringBefore(':') != mw.id.toString()))
+            p.edit { putString("pl_$curPlaylistId", "${mw.id}:0") }
     }
 
     private fun danPlResumeGet(playlistId: Long, mediaId: Long): Long {
@@ -2159,6 +2213,9 @@ class PlaylistManager(val service: PlaybackService) : MediaWrapperList.EventList
                         savePosition()
                         saveCurrentMedia()
                         newMedia = false
+                        // Dan (2026-12-30): piesa a pornit din nou dupa ce ajunsese la capat (repeta piesa) -> locul ei se salveaza iar.
+                        // Marcajul de capat ramanea pus: playlistul uita piesa si pornea de la prima.
+                        endReachedFor = null
                         // Dan: throttle-ul saveMediaMeta e per-sesiune, nu per-media. La o piesa noua
                         // il resetam ca primul TimeChanged (~250 ms) sa scrie last_played_date imediat
                         // -> cardul din istoric apare la ~1 s (deschidere), nu dupa <=5 s.

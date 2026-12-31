@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">לחיצה כפולה על חזרה – הפעלת %1$s ב-%2$s</string>
+    <string name="dan_pip_enable_hint">הפעלת %1$s ב-%2$s</string>
+    <string name="dan_pip_accessibility_fallback">נגישות</string>
+    <string name="dan_pip_accessibility_label">PIP של Dan player</string>
+    <string name="dan_pip_accessibility_description">לחיצה כפולה מהירה על חזרה פותחת את תפריט חלון ה-PIP גם כשנמצאים בממשק המערכת או באפליקציה אחרת</string>
+</resources>

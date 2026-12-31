@@ -116,7 +116,8 @@ class VLCAudioFocusHelper(private val service: PlaybackService) {
                         // cu fereastra PIP deschisa -> PIP se inchide (pozitia salvata), nu pauza.
                         // Pierderile temporare (notificari, asistent) raman neatinse; telefon/tableta
                         // si playerul pe ecran intreg - pauza, ca inainte.
-                        if (AndroidDevices.isTv && service.isPlayingPopup) service.closePopup()
+                        // Dan (2026-12-31): la fel si redarea in fundal (Nokia 31.12 17:59:46, YouTube: ramanea pe pauza)
+                        if (service.danPlaysBehind()) service.danCloseBehind()
                         else service.pause()
                     }
 

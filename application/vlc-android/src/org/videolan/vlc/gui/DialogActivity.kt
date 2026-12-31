@@ -72,10 +72,15 @@ class DialogActivity : BaseActivity() {
     }
 
 
-    // Dan (2026-12-21): PIP ascuns abia dupa ce ecranul "Adaugare server" a terminat de aparut (animatia de intrare gata)
+    // Dan (2026-12-21): PIP ascuns abia dupa ce ecranul "Adaugare server" a aparut; (2026-12-29): imediat ce fereastra lui e
+    // afisata (vezi setupServerDialog), aici doar rezerva
     override fun onEnterAnimationComplete() {
         super.onEnterAnimationComplete()
-        if (intent.getBooleanExtra(EXTRA_HIDE_PIP, false)) {
+        danHidePip()
+    }
+
+    private fun danHidePip() {
+        if (!isFinishing && intent.getBooleanExtra(EXTRA_HIDE_PIP, false)) {
             intent.removeExtra(EXTRA_HIDE_PIP)
             org.videolan.vlc.PlaybackService.instance?.let { if (it.isPlayingPopup) it.setPopupHiddenForMenu(true) }
         }
@@ -86,10 +91,24 @@ class DialogActivity : BaseActivity() {
         intent.parcelable<MediaWrapper>(EXTRA_MEDIA)?.let {
             networkServerDialog.setServer(it)
         }
+        // Dan (2026-12-30): Android TV - in spate chiar Home / Plus, doar cu wallpaper-ul (nu se mai incarca inca o data)
+        val over = org.videolan.vlc.util.DanScreenBehind.isOver(this)
+        // Dan (2026-12-29): focusul il primeste fereastra dialogului, nu a activitatii -> atunci ecranul e afisat
+        networkServerDialog.lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onStart(owner: androidx.lifecycle.LifecycleOwner) {
+                networkServerDialog.dialog?.window?.decorView?.viewTreeObserver?.addOnWindowFocusChangeListener { if (it) danHidePip() }
+                if (over) networkServerDialog.dialog?.window?.decorView?.let { org.videolan.vlc.util.DanScreenBehind.hideWhenDrawn(it) }
+            }
+        })
         networkServerDialog.show(supportFragmentManager, "fragment_edit_network")
         // Dan (2026-12-21): in spate fundalul din Home (culoare + wallpaper), ca la "Adaugare fluxuri"
         // Fereastra activitatii e de tip dialog plutitor (cat continutul ei, gol) -> intinsa pe tot ecranul si opaca, altfel
         // fundalul nu are unde sa se vada si in spate ramane Plus. Randul de titlu gol (90 px sus) scos din tema (styles.xml).
+        if (over) {
+            org.videolan.vlc.util.DanScreenBehind.prepare(this)
+            org.videolan.vlc.util.DanScreenBehind.transparentWindow(this)
+            return
+        }
         val danRoot = findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.view.ViewGroup
         homeBackground?.let {
             window.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
@@ -114,6 +133,13 @@ class DialogActivity : BaseActivity() {
             return
         }
         super.finish()
+        // Dan (2026-12-29): "Adaugare server" - PIP revine cand incepe inchiderea, nu dupa ce Home e activ (Home e deja in
+        // spate, s-ar vedea intai el si apoi PIP-ul)
+        if (intent.action == KEY_SERVER) {
+            intent.removeExtra(EXTRA_HIDE_PIP)
+            if (org.videolan.vlc.util.DanScreenBehind.isOver(this)) org.videolan.vlc.util.DanScreenBehind.show()
+            org.videolan.vlc.PlaybackService.instance?.setPopupHiddenForMenu(false)
+        }
     }
 
     fun preventFinish() {

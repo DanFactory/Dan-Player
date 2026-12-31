@@ -33,6 +33,12 @@
 
     <PreferenceCategory android:title="@string/video_prefs_category">
         <!-- Dan (2026-12-13): "Suprafata (Surface)" mutata in Setari avansate -> Video (preferences_video.xml) -->
+        <!-- Dan (2026-12-29): "Anunt catre sistem redare" - cartonasul "Se reda acum" din ecranul principal (PlaybackService.publishState) -->
+        <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="dan_announce_playback"
+            android:title="@string/dan_announce_playback"/>
         <!-- Dan (2026-12-27): "Protectie blocare interfata" - film care practic nu se poate reda -> filmul pe pauza pana la inchidere (DanBlockProtection) -->
         <CheckBoxPreference
             app:singleLineTitle="false"

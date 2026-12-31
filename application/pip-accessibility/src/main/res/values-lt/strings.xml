@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">du kartus paspauskite Atgal – įjunkite %1$s skiltyje %2$s</string>
+    <string name="dan_pip_enable_hint">įjunkite %1$s skiltyje %2$s</string>
+    <string name="dan_pip_accessibility_fallback">pritaikymas neįgaliesiems</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Greitas dvigubas BACK paspaudimas atveria PIP lango meniu net tada, kai esate sistemos sąsajoje ar kitoje programoje</string>
+</resources>

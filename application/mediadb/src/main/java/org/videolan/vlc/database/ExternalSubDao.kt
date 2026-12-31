@@ -37,4 +37,8 @@ interface ExternalSubDao {
 
     @Query("SELECT * from external_subtitles_table where mediaPath = :mediaPath")
     operator fun get(mediaPath: String): LiveData<List<ExternalSub>>
+
+    // Dan (2026-12-28): curatarea subtitrarilor descarcate (DanSubtitleCleanup).
+    @Query("SELECT * from external_subtitles_table")
+    fun getAll(): List<ExternalSub>
 }

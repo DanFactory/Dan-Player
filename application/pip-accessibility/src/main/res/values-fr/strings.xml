@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">appuyer deux fois sur Retour – activer %1$s dans %2$s</string>
+    <string name="dan_pip_enable_hint">activer %1$s dans %2$s</string>
+    <string name="dan_pip_accessibility_fallback">accessibilité</string>
+    <string name="dan_pip_accessibility_label">PIP du lecteur Dan</string>
+    <string name="dan_pip_accessibility_description">Un double Retour rapide ouvre le menu de la fenêtre PIP même lorsque vous êtes dans l’interface système ou dans une autre application</string>
+</resources>

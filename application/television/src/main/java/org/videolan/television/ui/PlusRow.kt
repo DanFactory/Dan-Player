@@ -71,6 +71,8 @@ class PlusRow(
         list.layoutManager = LinearLayoutManager(fragment.requireContext(), LinearLayoutManager.HORIZONTAL, false)
         list.adapter = adapter
         list.itemAnimator = null
+        // Dan (2026-12-30): telefon/tableta - randul Setari se opreste cu un buton intreg, ca randul Home
+        if (!org.videolan.tools.Settings.device.isTv) DanStartSnap().attachToRecyclerView(list)
         // Navigare simetrica, un buton deodata - ca in randul din Plus / Home.
         list.offScreenScrollOverride = { _, forward ->
             val lm = list.layoutManager as? LinearLayoutManager

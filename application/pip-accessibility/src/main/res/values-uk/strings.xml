@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">двічі натисніть «Назад» – увімкніть %1$s у %2$s</string>
+    <string name="dan_pip_enable_hint">увімкніть %1$s у %2$s</string>
+    <string name="dan_pip_accessibility_fallback">доступність</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Швидке подвійне натискання «Назад» відкриває меню вікна PIP навіть тоді, коли ви в системному інтерфейсі або в іншому застосунку</string>
+</resources>

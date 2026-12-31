@@ -198,11 +198,6 @@
     <string name="dan_block_protection_msg">Perlindungan kerusakan menghentikan media</string>
     <string name="dan_pip_center_msg_title">Pesan PIP di Google Launcher</string>
     <string name="dan_pip_outside_title">PIP di luar pemutar</string>
-    <string name="dan_pip_double_back_hint_enable">tekan kembali dua kali – aktifkan %1$s di %2$s</string>
-    <string name="dan_pip_enable_hint">aktifkan %1$s di %2$s</string>
-    <string name="dan_pip_accessibility_fallback">aksesibilitas</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Tekan BACK dua kali dengan cepat untuk membuka menu jendela PIP, bahkan saat Anda berada di antarmuka sistem atau di aplikasi lain</string>
     <string name="persistent_incognito_mode">Mode incognito permanen</string>
     <string name="persistent_incognito_mode_summary">Tetap aktifkan mode incognito meskipun aplikasi dimulai ulang</string>
     <string name="include_logs">Sertakan log Anda</string>
@@ -537,4 +532,24 @@
     <string name="dan_color_honey_yellow">Kuning madu</string>
     <string name="dan_color_cafe_au_lait_beige">Krem kopi susu</string>
     <string name="dan_color_cappuccino_brown">Cokelat cappuccino</string>
+    <string name="dan_subs_ignore_year">Abaikan tahun</string>
+    <string name="dan_pip_control_title">Kontrol PIP eksternal</string>
+    <string name="dan_pip_one_key_hint">Tekan %1$s</string>
+    <string name="dan_pip_fast_hint">Tekan cepat %1$s</string>
+    <string name="dan_pip_to_background">latar belakang</string>
+    <string name="dan_pip_exit_background_title">Keluar ke latar belakang di luar pemutar</string>
+    <string name="dan_pip_background_bar_title">Bilah latar belakang</string>
+    <string name="dan_pip_ask_title">Picture in Picture di luar aplikasi</string>
+    <string name="dan_pip_ask_off">PIP eksternal dinonaktifkan</string>
+    <string name="dan_pip_ext_title">PIP eksternal</string>
+    <string name="dan_pip_ext_full">Penuh</string>
+    <string name="dan_pip_ext_control">Kontrol</string>
+    <string name="dan_pip_system_card">Kartu sistem</string>
+    <string name="dan_pip_system_card_hint">Buka dari kartu sistem</string>
+    <string name="dan_pip_ask_background">PIP eksternal di latar belakang</string>
+    <string name="dan_pip_ask_command">Kontrol Picture in Picture eksternal:</string>
+    <string name="dan_pip_ask_store">BACK dua kali - versi Google Store (melalui aksesibilitas)</string>
+    <string name="dan_pip_ask_volume_note">(disarankan untuk TV atau box yang remotenya tidak diatur untuk TV)</string>
+    <string name="dan_playlist_save_failure">Terjadi kesalahan saat menyimpan daftar putar</string>
+    <string name="dan_announce_playback">Umumkan pemutaran ke sistem</string>
 </resources>

@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * mediacodec.c: Video decoder module using the Android MediaCodec API
  *****************************************************************************
  * Copyright (C) 2012 Martin Storsjo
@@ -136,12 +148,10 @@ struct decoder_sys_t
             bool b_dan_kf_enabled; /* bifa "PIP SDR" (:dan-kf-wait) */
             bool b_dan_wait_kf;
             unsigned i_dan_kf_dropped;
-            /* Dan (2026-12-16, varianta E): VP9 fara culori in container, in fereastra PIP OpenGL - primul cadru-cheie
-             * citit (dan_vp9_hdr.h); b_dan_vp9_sdr = fluxul spune SIGUR SDR; b_dan_vp9_redecided = cererea de
-             * redecizie a afisajului facuta (o singura data / decodor) */
+            /* Dan (2026-12-30): VP9 - primul cadru-cheie citit; HDR gasit dupa deschidere; afisajul cerut din nou */
             bool b_dan_vp9_checked;
-            bool b_dan_vp9_sdr;
-            bool b_dan_vp9_redecided;
+            bool b_dan_late_hdr;
+            bool b_dan_late_redecided;
             /* Dan (2026-12-23, G3): VP9 fara culori in container + Setari imagine HW - primul cadru-cheie citit si pentru
              * dovada de HDR, pe orice drum (in afara ferestrei PIP OpenGL) */
             bool b_dan_hdr_note;        /* Dan (2026-12-27): film VP9 cu "hdr-static-info" in container */
@@ -307,6 +317,8 @@ static void HXXXInitSize(decoder_t *p_dec, bool *p_size_changed)
  * MediaCodec, fmt_out, dan-hdr-kind sau alegerea vout-ului. Resetata la fiecare deschidere. */
 #define DAN_BS_TRANSFER_VAR "dan-bs-transfer"
 
+static void DanFilmHdrFound(decoder_t *p_dec, const char *psz_from);
+
 static void DanBsTransferPublish(decoder_t *p_dec, video_transfer_func_t xfer)
 {
     const int i_val = (xfer == TRANSFER_FUNC_SMPTE_ST2084 || xfer == TRANSFER_FUNC_HLG)
@@ -316,7 +328,10 @@ static void DanBsTransferPublish(decoder_t *p_dec, video_transfer_func_t xfer)
         var_Create(p_root, DAN_BS_TRANSFER_VAR, VLC_VAR_INTEGER);
     var_SetInteger(p_root, DAN_BS_TRANSFER_VAR, i_val);
     if (i_val != 0)
+    {
         msg_Dbg(p_dec, "dan HDR: transfer din flux = %d", i_val);
+        DanFilmHdrFound(p_dec, "flux");   /* Dan (2026-12-30): HDR scris in flux dupa deschidere = HDR */
+    }
 }
 
 static void DanBsTransferFromHxxx(decoder_t *p_dec)
@@ -358,13 +373,7 @@ static void DanBsTransferFromAV1Extra(decoder_t *p_dec)
     }
 }
 
-/* Dan Player Universal (2026-11-22, 1B) - e filmul SIGUR SDR? Citit la deschidere, INAINTE de
- * crearea afisarii (opengl/display.c alege calea pe baza lui). Sigur SDR =
- *  - codec care nu poate purta HDR (MPEG-1/2, MPEG-4 part 2, H.263, VC-1/WMV3), sau
- *  - H.264/HEVC/AV1 cu parametrii fluxului cititi din extradata si fara PQ/HLG/BT.2020
- *    (HDR10/HLG sunt semnalate obligatoriu in parametrii fluxului).
- * Containerul care spune HDR => niciodata sigur SDR. Orice altceva (VP9, flux fara
- * parametri in container, citire esuata) => nesigur => gles2, exact ca inainte. */
+/* Culorile din container / flux sunt SDR? (BT.2020 = gama larga, tratata separat) */
 static bool DanXpsIsSdr(video_color_primaries_t prim, video_transfer_func_t xfer)
 {
     return !dan_hdr_kind_wide(dan_hdr_classify(xfer, prim));
@@ -382,18 +391,16 @@ static void DanStreamHdrKeep(video_color_primaries_t prim, video_transfer_func_t
     }
 }
 
-static int DanSrcSdrFromHxxx(decoder_t *p_dec, video_color_primaries_t *p_prim,
-                             video_transfer_func_t *p_xfer)
+static void DanFluxHdrFromHxxx(decoder_t *p_dec, video_color_primaries_t *p_prim,
+                               video_transfer_func_t *p_xfer)
 {
     if (p_dec->fmt_in.i_extra <= 0 || !p_dec->fmt_in.p_extra)
-        return 0;
+        return;
     struct hxxx_helper hh;
     hxxx_helper_init(&hh, VLC_OBJECT(p_dec), p_dec->fmt_in.i_codec, false);
-    int i_sure = 0;
     if (hxxx_helper_set_extra(&hh, p_dec->fmt_in.p_extra, p_dec->fmt_in.i_extra)
         == VLC_SUCCESS)
     {
-        bool b_any_sps = false, b_any_hdr = false;
         video_color_primaries_t prim;
         video_transfer_func_t xfer;
         video_color_space_t space;
@@ -405,13 +412,9 @@ static int DanSrcSdrFromHxxx(decoder_t *p_dec, video_color_primaries_t *p_prim,
                 const h264_sequence_parameter_set_t *p_sps = hh.h264.sps_list[i].h264_sps;
                 if (!p_sps)
                     continue;
-                b_any_sps = true;
                 if (h264_get_colorimetry(p_sps, &prim, &xfer, &space, &b_full)
                  && !DanXpsIsSdr(prim, xfer))
-                {
-                    b_any_hdr = true;
                     DanStreamHdrKeep(prim, xfer, p_prim, p_xfer);
-                }
             }
         }
         else
@@ -421,26 +424,20 @@ static int DanSrcSdrFromHxxx(decoder_t *p_dec, video_color_primaries_t *p_prim,
                 const hevc_sequence_parameter_set_t *p_sps = hh.hevc.sps_list[i].hevc_sps;
                 if (!p_sps)
                     continue;
-                b_any_sps = true;
                 if (hevc_get_colorimetry(p_sps, &prim, &xfer, &space, &b_full)
                  && !DanXpsIsSdr(prim, xfer))
-                {
-                    b_any_hdr = true;
                     DanStreamHdrKeep(prim, xfer, p_prim, p_xfer);
-                }
             }
         }
-        i_sure = (b_any_sps && !b_any_hdr) ? 1 : 0;
     }
     hxxx_helper_clean(&hh);
-    return i_sure;
 }
 
-static int DanSrcSdrFromAV1Extra(decoder_t *p_dec, video_color_primaries_t *p_prim,
-                                 video_transfer_func_t *p_xfer)
+static void DanFluxHdrFromAV1Extra(decoder_t *p_dec, video_color_primaries_t *p_prim,
+                                   video_transfer_func_t *p_xfer)
 {
     if (p_dec->fmt_in.i_extra <= 4 || !p_dec->fmt_in.p_extra)
-        return 0;
+        return;
     AV1_OBU_iterator_ctx_t it;
     AV1_OBU_iterator_init(&it, (const uint8_t *)p_dec->fmt_in.p_extra + 4,
                           p_dec->fmt_in.i_extra - 4);
@@ -452,22 +449,17 @@ static int DanSrcSdrFromAV1Extra(decoder_t *p_dec, video_color_primaries_t *p_pr
             continue;
         av1_OBU_sequence_header_t *p_seq = AV1_OBU_parse_sequence_header(p_obu, i_obu);
         if (!p_seq)
-            return 0;
+            return;
         video_color_primaries_t prim;
         video_transfer_func_t xfer;
         video_color_space_t space;
         bool b_full;
-        int i_sure = 1; /* sequence header citit, fara descriere de culoare => SDR */
         if (AV1_get_colorimetry(p_seq, &prim, &xfer, &space, &b_full)
          && !DanXpsIsSdr(prim, xfer))
-        {
-            i_sure = 0;
             DanStreamHdrKeep(prim, xfer, p_prim, p_xfer);
-        }
         AV1_release_sequence_header(p_seq);
-        return i_sure;
+        return;
     }
-    return 0;
 }
 
 /*
@@ -642,41 +634,34 @@ static void DanSrcSdrPublish(decoder_t *p_dec, video_color_primaries_t *p_prim,
 {
     *p_prim = COLOR_PRIMARIES_UNDEF;
     *p_xfer = TRANSFER_FUNC_UNDEF;
-    int i_sure = 0;
+    /* Dan (2026-12-30): HDR scris in container sau in flux = HDR; orice altceva = SDR, oricare ar fi codecul. */
     const video_format_t *v = &p_dec->fmt_in.video;
-    if (DanXpsIsSdr(v->primaries, v->transfer))
+    bool b_hdr = dan_color_is_hdr(v->transfer, v->primaries);
+    if (!b_hdr)
     {
-        switch (p_dec->fmt_in.i_codec)
+        switch (p_dec->fmt_in.i_codec)   /* doar locul din flux unde e scrisa culoarea */
         {
-        case VLC_CODEC_MPGV:
-        case VLC_CODEC_MP2V:
-        case VLC_CODEC_MP4V:
-        case VLC_CODEC_H263:
-        case VLC_CODEC_VC1:
-        case VLC_CODEC_WMV3:
-            i_sure = 1;
-            break;
         case VLC_CODEC_H264:
-        case VLC_CODEC_HEVC:
-            i_sure = DanSrcSdrFromHxxx(p_dec, p_prim, p_xfer);
-            break;
-        case VLC_CODEC_AV1:
-            i_sure = DanSrcSdrFromAV1Extra(p_dec, p_prim, p_xfer);
-            break;
-        case VLC_CODEC_VP9:
-            /* Dan (2026-11-22): la VP9 fluxul NU poarta transferul (PQ/HLG); singura sursa e
-             * containerul (vpcC / Colour) - aceeasi pe care o foloseste si recunoasterea HDR.
-             * Container care spune EXPLICIT un transfer SDR (si nu BT.2020, verificat mai sus)
-             * => sigur SDR. Fara informatie in container => nesigur => conversie, ca inainte. */
-            if (v->transfer != TRANSFER_FUNC_UNDEF)
-                i_sure = 1;
-            break;
-        default:
-            break;
+        case VLC_CODEC_HEVC: DanFluxHdrFromHxxx(p_dec, p_prim, p_xfer); break;
+        case VLC_CODEC_AV1:  DanFluxHdrFromAV1Extra(p_dec, p_prim, p_xfer); break;
+        default: break;      /* VP9: primul cadru-cheie, in DecodeBlock (DanFilmHdrFound) */
         }
+        b_hdr = dan_color_is_hdr(*p_xfer, *p_prim);
     }
-    dan_var_set_int(VLC_OBJECT(p_dec->obj.libvlc), DAN_SRC_SDR_VAR, i_sure);
-    msg_Dbg(p_dec, "dan SDR direct: sursa sigur SDR = %d", i_sure);
+    dan_var_set_int(VLC_OBJECT(p_dec->obj.libvlc), DAN_SRC_SDR_VAR, b_hdr ? 0 : 1);
+    msg_Dbg(p_dec, "dan regula: filmul e %s", b_hdr ? "HDR" : "SDR");
+}
+
+/* Dan (2026-12-30): HDR-ul gasit abia dupa deschidere (primul cadru-cheie VP9 / raportat PQ sau HLG de decodor): filmul
+ * trece din SDR in HDR, iar afisajul e cerut din nou o singura data (Video_ProcessOutput), inainte de prima imagine. */
+static void DanFilmHdrFound(decoder_t *p_dec, const char *psz_from)
+{
+    vlc_object_t *p_lib = VLC_OBJECT(p_dec->obj.libvlc);
+    if (!dan_film_is_sdr(p_lib))
+        return;
+    dan_var_set_int(p_lib, DAN_SRC_SDR_VAR, 0);
+    p_dec->p_sys->video.b_dan_late_hdr = true;
+    msg_Warn(p_dec, "dan regula: HDR gasit in film (%s) -> HDR", psz_from);
 }
 
 static int H264SetCSD(decoder_t *p_dec, bool *p_size_changed)
@@ -1872,6 +1857,8 @@ static int Video_ProcessOutput(decoder_t *p_dec, mc_api_out *p_out,
                 const int mc_kind = dan_hdr_classify(mc_xfer, mc_prim);
                 if (var_Type(p_root, DAN_HDR_KIND_VAR) == 0)
                     var_Create(p_root, DAN_HDR_KIND_VAR, VLC_VAR_INTEGER);
+                if (dan_hdr_kind_tonemappable(mc_kind))
+                    DanFilmHdrFound(p_dec, "decodor");
                 const int cur_kind = var_GetInteger(p_root, DAN_HDR_KIND_VAR);
                 if (mc_kind > cur_kind)
                 {
@@ -1914,17 +1901,23 @@ static int Video_ProcessOutput(decoder_t *p_dec, mc_api_out *p_out,
             }
         }
 
-        /* Dan (2026-12-16, varianta E): VP9 sigur SDR aflat din primul cadru-cheie, dar afisajul ferestrei PIP OpenGL s-a
-         * deschis pe gles2 ("poate HDR") -> cerere de redecizie, O SINGURA DATA, consumata de decoder.c chiar in
-         * UpdateVout de mai jos -> afisajul normal; suprafata noua e legata de MediaCodec mai jos (Grup 2, Pas 4). */
-        if (p_sys->video.b_dan_vp9_sdr && !p_sys->video.b_dan_vp9_redecided
-         && p_dec->fmt_out.i_codec == VLC_CODEC_ANDROID_OPAQUE
-         && dan_var_get_int(VLC_OBJECT(p_dec->obj.libvlc), "dan-pip-view-win", 0) == 2
-         && dan_var_get_int(VLC_OBJECT(p_dec->obj.libvlc), DAN_PIP_SEP_DIRECT_VAR, -1) == 0)
+        /* Dan (2026-12-30): HDR gasit dupa ce afisajul s-a deschis pentru SDR -> afisajul cerut din nou, o singura data, doar
+         * unde drumul SDR difera de cel HDR (fereastra PIP OpenGL si setarile cu drum separat); decoder.c consuma cererea. */
+        if (p_sys->video.b_dan_late_hdr && !p_sys->video.b_dan_late_redecided
+         && p_dec->fmt_out.i_codec == VLC_CODEC_ANDROID_OPAQUE)
         {
-            p_sys->video.b_dan_vp9_redecided = true;
-            dan_var_set_int(VLC_OBJECT(p_dec->obj.libvlc), DAN_PIP_SEP_REDECIDE_VAR, 1);
-            msg_Warn(p_dec, "dan pip sep: VP9 sigur SDR pe PIP OpenGL -> afisajul cerut din nou (drumul normal)");
+            vlc_object_t *p_lib = VLC_OBJECT(p_dec->obj.libvlc);
+            const bool b_other = dan_var_get_int(p_lib, "dan-pip-view-win", 0) == 2
+                ? dan_var_get_int(p_lib, DAN_PIP_SEP_DIRECT_VAR, -1) == 1
+                : dan_var_get_int(p_lib, DAN_VOUT_DIRECT_VAR, 0) == 1
+                  && (var_InheritBool(p_dec, "dan-gles-sdr-only") || var_InheritBool(p_dec, "dan-709")
+                   || var_InheritBool(p_dec, "dan-tonemap-only") || var_InheritBool(p_dec, "dan-hw-max1080"));
+            p_sys->video.b_dan_late_redecided = true;
+            if (b_other)
+            {
+                dan_var_set_int(p_lib, DAN_PIP_SEP_REDECIDE_VAR, 1);
+                msg_Warn(p_dec, "dan regula: film HDR pe afisajul SDR -> afisajul cerut din nou");
+            }
         }
 
         void *dan_prev_surface = p_sys->video.p_surface;
@@ -2453,34 +2446,21 @@ static int DecodeBlock(decoder_t *p_dec, block_t *p_in_block)
         p_sys->video.i_dan_kf_dropped = 0;
     }
 
-    /* Dan (2026-12-16, varianta E): fereastra PIP OpenGL decide la deschiderea afisajului, inainte de orice cadru. La VP9
-     * fara culori in container decizia e "poate HDR" (PIP OpenGL). Primul cadru-cheie spune sigur (aceeasi regula ca
-     * Nr.99, dan_vp9_hdr.h): 8 biti sau alt spatiu decat BT.2020 = SIGUR SDR -> semnalul "sigur SDR" se aprinde, iar la
-     * formatul de iesire (Video_ProcessOutput) afisajul e cerut din nou -> afisajul normal, ca la orice film SDR.
-     * DOAR in fereastra PIP OpenGL ("dan-pip-view-win" = 2); ecranul intreg si celelalte moduri neatinse. */
+    /* Dan (2026-12-30): VP9 fara culori in container = SDR, pana cand primul cadru-cheie scrie HDR in flux (10/12 biti +
+     * BT.2020, dan_vp9_hdr.h). Atunci e HDR, pe orice ecran. */
     if (p_dec->fmt_in.i_cat == VIDEO_ES && p_dec->fmt_in.i_codec == VLC_CODEC_VP9
-     && !p_sys->video.b_dan_vp9_checked
-     && dan_var_get_int(VLC_OBJECT(p_dec->obj.libvlc), "dan-pip-view-win", 0) == 2)
+     && !p_sys->video.b_dan_vp9_checked)
     {
-        vlc_object_t *p_lib = VLC_OBJECT(p_dec->obj.libvlc);
         const video_format_t *v = &p_dec->fmt_in.video;
-        if (!DanXpsIsSdr(v->primaries, v->transfer) || dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1)
-            p_sys->video.b_dan_vp9_checked = true;   /* containerul a spus deja (HDR sau sigur SDR) */
+        if (v->transfer != TRANSFER_FUNC_UNDEF || v->primaries == COLOR_PRIMARIES_BT2020)
+            p_sys->video.b_dan_vp9_checked = true;   /* containerul a spus deja */
         else
         {
             const int i_hdr = dan_vp9_keyframe_hdr(p_in_block->p_buffer, p_in_block->i_buffer);
             if (i_hdr >= 0)
-            {
                 p_sys->video.b_dan_vp9_checked = true;
-                if (i_hdr == 0)
-                {
-                    p_sys->video.b_dan_vp9_sdr = true;
-                    dan_var_set_int(p_lib, DAN_SRC_SDR_VAR, 1);
-                    msg_Warn(p_dec, "dan pip sep: VP9 sigur SDR din flux (primul cadru-cheie)");
-                }
-                else
-                    msg_Dbg(p_dec, "dan pip sep: VP9 HDR posibil din flux (10 biti + BT.2020 / necunoscut)");
-            }
+            if (i_hdr == 1)
+                DanFilmHdrFound(p_dec, "primul cadru-cheie VP9");
         }
     }
 
@@ -2498,7 +2478,7 @@ static int DecodeBlock(decoder_t *p_dec, block_t *p_in_block)
                              || (var_InheritFloat(p_dec, "dan-tonemap") >= 0.5f);
         if (!var_InheritBool(p_dec, "dan-hw-adjust") || converting
          || dan_var_get_int(p_lib, "dan-pip-view-win", 0) == 2
-         || !DanXpsIsSdr(v->primaries, v->transfer) || dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 0) == 1)
+         || !DanXpsIsSdr(v->primaries, v->transfer) || v->transfer != TRANSFER_FUNC_UNDEF)
             p_sys->video.b_dan_vp9_hdr_checked = true;   /* nu e cazul / containerul a spus deja */
         else
         {

@@ -373,11 +373,6 @@
     <string name="dan_block_protection_msg">La protección contra fallos ha detenido el contenido</string>
     <string name="dan_pip_center_msg_title">Mensaje PIP en Google Launcher</string>
     <string name="dan_pip_outside_title">PIP fuera del reproductor</string>
-    <string name="dan_pip_double_back_hint_enable">pulsa Atrás dos veces: activa %1$s en %2$s</string>
-    <string name="dan_pip_enable_hint">activa %1$s en %2$s</string>
-    <string name="dan_pip_accessibility_fallback">accesibilidad</string>
-    <string name="dan_pip_accessibility_label">PIP de Dan player</string>
-    <string name="dan_pip_accessibility_description">Pulsar Atrás dos veces rápidamente abre el menú de la ventana PIP, incluso cuando estás en la interfaz del sistema o en otra aplicación</string>
     <string name="persistent_incognito_mode">Modo incógnito persistente</string>
     <string name="persistent_incognito_mode_summary">Mantener el modo incógnito activado incluso si la aplicación se reinicia</string>
     <string name="include_logs">Incluir tus registros</string>
@@ -839,4 +834,24 @@
     <string name="dan_color_honey_yellow">Amarillo miel</string>
     <string name="dan_color_cafe_au_lait_beige">Beige café con leche</string>
     <string name="dan_color_cappuccino_brown">Marrón capuchino</string>
+    <string name="dan_subs_ignore_year">Ignorar el año</string>
+    <string name="dan_pip_control_title">Control PIP externo</string>
+    <string name="dan_pip_one_key_hint">Pulsa %1$s</string>
+    <string name="dan_pip_fast_hint">Pulsa rápido %1$s</string>
+    <string name="dan_pip_to_background">segundo plano</string>
+    <string name="dan_pip_exit_background_title">Salir a segundo plano fuera del reproductor</string>
+    <string name="dan_pip_background_bar_title">Barra de segundo plano</string>
+    <string name="dan_pip_ask_title">Picture in Picture fuera de la aplicación</string>
+    <string name="dan_pip_ask_off">PIP externo desactivado</string>
+    <string name="dan_pip_ext_title">PIP externo</string>
+    <string name="dan_pip_ext_full">Completo</string>
+    <string name="dan_pip_ext_control">Control</string>
+    <string name="dan_pip_system_card">Tarjeta del sistema</string>
+    <string name="dan_pip_system_card_hint">Abrir desde la tarjeta del sistema</string>
+    <string name="dan_pip_ask_background">PIP externo en segundo plano</string>
+    <string name="dan_pip_ask_command">Controla el Picture in Picture externo:</string>
+    <string name="dan_pip_ask_store">Doble BACK - versión de Google Store (mediante accesibilidad)</string>
+    <string name="dan_pip_ask_volume_note">(recomendado para TV o dispositivos cuyo mando no está configurado para la TV)</string>
+    <string name="dan_playlist_save_failure">Algo salió mal al guardar la lista de reproducción</string>
+    <string name="dan_announce_playback">Anunciar la reproducción al sistema</string>
 </resources>

@@ -62,7 +62,7 @@ class FileTvItemAdapter(private val eventsHandler: IEventsHandler<MediaLibraryIt
 
     /*
      * Dan (2026-11-27): SELECTIA (carduri mari SI lista) = PATA de culoare PESTE card, de forma cardului
-     * (colturi 3 dp), culoarea de acum (dan_green - se va schimba din teme), transparenta 80% (se vede 20%).
+     * (colturi 3 dp), alb, transparenta 85% (Dan 2026-12-29: nu din tema; cu 25% mai transparent decat in file manager-ul mic).
      * Fara contur, fara marire, fara animatie: apare/dispare instant.
      */
     private fun danFocusOutline(container: FocusableConstraintLayout, hasFocus: Boolean) {
@@ -71,8 +71,7 @@ class FileTvItemAdapter(private val eventsHandler: IEventsHandler<MediaLibraryIt
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             container.foreground = if (hasFocus) (android.graphics.drawable.GradientDrawable().apply {
                 val d = container.resources.displayMetrics.density
-                val green = androidx.core.content.ContextCompat.getColor(container.context, org.videolan.resources.R.color.dan_green)
-                setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(green, 51))   // 20% din 255 (transparenta 80%)
+                setColor(0x26FFFFFF)   // alb, 15% opac
                 cornerRadius = 3f * d   // raza cardului (tv_card_background, 3 dp)
             }) else null   // obiect propriu pe fiecare card (grila si lista au marimi diferite)
         }

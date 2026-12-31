@@ -55,7 +55,7 @@ class PreferencesGlesQuality : BasePreferenceFragment(), SharedPreferences.OnSha
         val cardH = HistoryRowMetrics.cardHeightPx(activity)
         val w = minOf(cardW, cardH * 16 / 9)
         val h = minOf(cardH, cardW * 9 / 16)
-        val pct = pref.getInt("dan_gles_pip_pct", 70)
+        val pct = pref.getInt("dan_gles_pip_pct", 99)
         findPreference<SeekBarPreference>("dan_gles_pip_pct")?.summary =
                 "4K: ${scaled(w, pct) * 25 / 10}×${scaled(h, pct) * 25 / 10}"
         val low = pref.getInt("dan_gles_pip_low_pct", 90)

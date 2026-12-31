@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modul OPTIONAL, implicit oprit. Citeste README.md din folderul modulului. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <!-- Dan (2026-11-22): aflarea aplicatiei de TV a sistemului (canale / HDMI) - DanPipAccessibilityService -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="vnd.android.cursor.item/channel" />
+        </intent>
+    </queries>
+
+    <application>
+        <!-- Dan (2026-09-20): dublu-BACK deschide meniul ferestrei PIP si in afara aplicatiei.
+             Apare in Setari -> Accesibilitate cu numele de mai jos; utilizatorul il activeaza
+             manual (scurtatura exista in meniul ferestrei PIP). Vezi DanPipAccessibilityService. -->
+        <service
+                android:name="org.videolan.vlc.DanPipAccessibilityService"
+                android:exported="true"
+                android:label="@string/dan_pip_accessibility_label"
+                android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.accessibilityservice"
+                    android:resource="@xml/dan_pip_accessibility_service" />
+        </service>
+    </application>
+
+</manifest>

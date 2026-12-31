@@ -937,6 +937,8 @@ bool MediaLibrary::isSubtitleExtensionSupported(const char* ext) const
 
 void MediaLibrary::removeOldEntities( MediaLibraryPtr ml )
 {
+    // Dan (2026-12-28): first limit the history, the cleanups below never touch what is in it.
+    Media::trimHistory( ml );
     // Approximate 6 months for old device precision.
     Device::removeOldDevices( ml, std::chrono::seconds{ 3600 * 24 * 30 * 6 } );
     Media::removeOldMedia( ml, std::chrono::seconds{ 3600 * 24 * 30 * 6 } );

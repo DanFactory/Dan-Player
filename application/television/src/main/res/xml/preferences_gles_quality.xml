@@ -13,7 +13,7 @@
     <SeekBarPreference
             app:singleLineTitle="false"
             android:dependency="dan_gles_light"
-            android:defaultValue="70"
+            android:defaultValue="99"
             app:min="10"
             android:max="100"
             app:seekBarIncrement="1"

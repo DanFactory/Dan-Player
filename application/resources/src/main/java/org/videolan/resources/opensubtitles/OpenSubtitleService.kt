@@ -14,8 +14,6 @@ import okhttp3.logging.HttpLoggingInterceptor
 import org.videolan.resources.AppContextProvider
 import org.videolan.resources.BuildConfig
 import org.videolan.resources.util.ConnectivityInterceptor
-import org.videolan.tools.forbiddenChars
-import org.videolan.tools.substrlng
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.Date
@@ -23,7 +21,7 @@ import java.util.concurrent.TimeUnit
 
 
 private const val BASE_URL = "https://api.opensubtitles.com/api/v1/"
-const val USER_AGENT = "VLSub v0.9"
+const val USER_AGENT = "Dan Player v1.1"   // Dan (2026-12-28), V1.1 beta
 private const val DEBUG = false
 
 private fun buildClient() = Retrofit.Builder()
@@ -41,7 +39,8 @@ private fun buildClient() = Retrofit.Builder()
     .build()
     .create(IOpenSubtitleService::class.java)
 
-fun getOSK() = "${BuildConfig.VLC_OPEN_SUBTITLES_API_KEY}${(-47).forbiddenChars()}Y"
+// Dan (2026-12-28), V1.1 beta: cheia Dan Player, trimisa exact cum e (din gradle.properties al utilizatorului, nu din proiect)
+fun getOSK() = BuildConfig.VLC_OPEN_SUBTITLES_API_KEY
 
 private fun getOkHttpClient(): OkHttpClient {
     val builder = OkHttpClient.Builder()
@@ -73,7 +72,7 @@ private class UserAgentInterceptor(val userAgent: String): Interceptor {
         val request: Request = chain.request()
         val requestBuilder = request.newBuilder()
             .header("User-Agent", userAgent)
-            .header("Api-Key", getOSK().substrlng(55))
+            .header("Api-Key", getOSK())
             .header("Accept", "application/json")
         if (OpenSubtitleClient.authorizationToken.isNotEmpty())requestBuilder.header("Authorization", OpenSubtitleClient.authorizationToken)
         return chain.proceed(requestBuilder.build())

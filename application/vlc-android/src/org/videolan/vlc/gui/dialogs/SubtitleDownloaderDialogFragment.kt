@@ -196,6 +196,10 @@ class SubtitleDownloaderDialogFragment : VLCBottomSheetDialogFragment() {
             viewModel.observableInEditMode.set(false)
         }
 
+        // Dan (2026-12-28): "Ignora anul"
+        binding.ignoreYear.isChecked = viewModel.ignoreYear
+        binding.ignoreYear.setOnCheckedChangeListener { _, isChecked -> viewModel.ignoreYear = isChecked }
+
         binding.resetButton.setOnClickListener {
             viewModel.observableInEditMode.set(false)
             viewModel.search(true)

@@ -1,4 +1,4 @@
-# Dan Player V1: ce am adăugat și ce am reparat
+# Dan Player V1.60: ce am adăugat și ce am reparat
 
 Bazat pe VLC pentru Android 3.7.1.
 
@@ -46,8 +46,12 @@ Bazat pe VLC pentru Android 3.7.1.
 - Treci pe tot ecranul și înapoi fără ca filmul să pornească din nou (opțiunea „Suprafață”).
 
 **11. O controlezi și din afara playerului**
-- Apeși HOME sau MUTE, după cum alegi, și se deschide meniul ferestrei.
-- Opțional, se poate controla și printr-un serviciu de accesibilitate, pe care îl pornești tu.
+- **VOLUME x2 adaptiv**: apeși rapid de 2 ori pe volum, plus sau minus, peste orice aplicație, și se deschide meniul ferestrei. Ieși din el cu BACK.
+- **VOLUME+VOLUME-**: apeși rapid o dată plus și o dată minus, în orice ordine, și se deschide meniul. Volumul rămâne cum era.
+- **VOLUME x1**: apeși o singură dată pe volum, cu o mică pauză înainte și după. Apăsările rapide sau una după alta doar reglează volumul.
+- La VOLUME x2 poți regla volumul liniștit: dacă apeși repede de mai mult de 2 ori sau ții tasta apăsată, meniul nu apare.
+- Dacă telecomanda trimite volumul direct la televizor (CEC sau infraroșu), box-ul nu vede volumul schimbându-se. Atunci alegi HOME.
+- Alegi tasta în Setări avansate → Mod fundal/PIP → Control PIP extern: Card sistem, VOLUME x2, VOLUME+VOLUME-, VOLUME x1, MUTE sau HOME. De la instalare e pornită VOLUME+VOLUME- pe televizoare și HOME pe box-uri; pe Android TV clasic, Card sistem: filmul se deschide din cardul de redare al sistemului. Tot acolo oprești de tot PIP-ul în afara playerului sau alegi „Ieșire extern în fundal”: la ieșirea din program rămâne doar sunetul, iar MUTE sau tasta de volum aleasă aduce fereastra înapoi. Cu „Bara fundal” bifată (așa e de la instalare pe Google TV; pe Android TV clasic o bifezi tu), sus rămâne o bară, iar tasta aleasă deschide sub ea butoanele redării din fundal; butonul de ecran întreg aduce fereastra. Când te întorci în program, fereastra revine singură. Pe Home, butonul „PIP extern”, dinaintea lui „PIP”, alege direct Fundal (doar sunetul) sau Complet (fereastra întreagă), iar Control deschide pagina de setări. La prima deschidere după instalare, o fereastră te întreabă ce variantă vrei.
 
 **12. Meniu în fereastra mică**
 - Stop, Pauză / Redare, Înainte, Înapoi. Schimbi filmul sau piesa din listă fără să ieși din PIP.
@@ -96,7 +100,7 @@ Bazat pe VLC pentru Android 3.7.1.
 **24. Reglaje de imagine în timpul filmului**
 - Luminozitate, contrast, saturație și nuanță. Vezi rezultatul imediat.
 - Merg la filmele de cel mult 1080p, pe HW și pe SW. Filmele mai mari rămân neatinse, dacă nu pornești bifa de mai jos.
-- Bifa **„Activează până la 4K (cu downscaling la 1080p pe majoritatea boxurilor, 4K pe Shield)”**, separată pe HW și pe SW: reglajele și claritatea merg și la filmele mai mari de 1080p. Glisorul „Rezoluția maximă” de sub bifă spune până unde: de la 1080p la 2160p. Imaginea iese la 1080p, iar pe Shield la 4K. Implicit e oprită. Pe SW cere un procesor puternic.
+- Bifa **„Activează până la 4K (cu downscaling la 1080p pe majoritatea boxurilor, 4K pe Shield)”**, separată pe HW și pe SW: reglajele și claritatea merg și la filmele mai mari de 1080p. Glisorul „Rezoluția maximă” de sub bifă spune până unde: de la 1080p la 2160p; pornește de la 1080p, deci îl muți mai sus pentru filmele mai mari. Imaginea iese la 1080p, iar pe Shield la 4K. Implicit e oprită. Pe SW cere un procesor puternic.
 - Este o limitare de firmware impusă de producători; pe televizoarele 4K de până la 50 de inci, diferența de downscaling este greu de sesizat, iar pe viitor, când TV box-urile vor deveni la fel de puternice ca Shield, funcția va putea fi, probabil, folosită din plin.
 - Filmele HDR nu sunt atinse cât timp sunt redate ca HDR.
 

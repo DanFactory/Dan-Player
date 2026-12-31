@@ -54,11 +54,6 @@
     <string name="dan_block_protection_msg">Çökme koruması medyayı durdurdu</string>
     <string name="dan_pip_center_msg_title">Google Launcher\'da PIP mesajı</string>
     <string name="dan_pip_outside_title">Oynatıcı dışında PIP</string>
-    <string name="dan_pip_double_back_hint_enable">geri tuşuna çift basın – %2$s içinde %1$s etkinleştirin</string>
-    <string name="dan_pip_enable_hint">%2$s içinde %1$s etkinleştirin</string>
-    <string name="dan_pip_accessibility_fallback">erişilebilirlik</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Hızlı çift GERİ, sistem arayüzünde veya başka bir uygulamada olsanız bile PIP pencere menüsünü açar</string>
     <string name="direct_network_open">Doğrudan ağ açma</string>
     <string name="direct_network_open_warning">Bir dosya yöneticisi videoyu yerel bir vekil sunucu üzerinden açtığında, mevcut ağ kaynaklarınızdan gerçek ağ konumunu tanımaya çalışın ve bunun yerine doğrudan oynatın. Deneysel.</string>
     <string name="ra_output">Ses çıkışı</string>
@@ -223,4 +218,24 @@
     <string name="dan_color_honey_yellow">Bal sarısı</string>
     <string name="dan_color_cafe_au_lait_beige">Sütlü kahve beji</string>
     <string name="dan_color_cappuccino_brown">Kapuçino kahvesi</string>
+    <string name="dan_subs_ignore_year">Yılı yok say</string>
+    <string name="dan_pip_control_title">Harici PIP kontrolü</string>
+    <string name="dan_pip_one_key_hint">%1$s tuşuna basın</string>
+    <string name="dan_pip_fast_hint">Hızlıca %1$s tuşuna basın</string>
+    <string name="dan_pip_to_background">arka plan</string>
+    <string name="dan_pip_exit_background_title">Oynatıcı dışında arka plana geç</string>
+    <string name="dan_pip_background_bar_title">Arka plan çubuğu</string>
+    <string name="dan_pip_ask_title">Uygulama dışında Picture in Picture</string>
+    <string name="dan_pip_ask_off">Harici PIP devre dışı</string>
+    <string name="dan_pip_ext_title">Harici PIP</string>
+    <string name="dan_pip_ext_full">Tam</string>
+    <string name="dan_pip_ext_control">Kontrol</string>
+    <string name="dan_pip_system_card">Sistem kartı</string>
+    <string name="dan_pip_system_card_hint">Sistem kartından aç</string>
+    <string name="dan_pip_ask_background">Harici PIP arka planda</string>
+    <string name="dan_pip_ask_command">Harici Picture in Picture denetimi:</string>
+    <string name="dan_pip_ask_store">Çift BACK - Google Store sürümü (erişilebilirlik üzerinden)</string>
+    <string name="dan_pip_ask_volume_note">(TV veya kumandası TV için ayarlanmamış kutular için önerilir)</string>
+    <string name="dan_playlist_save_failure">Oynatma listesi kaydedilirken bir sorun oluştu</string>
+    <string name="dan_announce_playback">Oynatmayı sisteme bildir</string>
 </resources>

@@ -145,6 +145,12 @@ internal class MediaSessionCallback(private val playbackService: PlaybackService
             }
             return true
         }
+        // Dan (2026-12-29): "Anunt catre sistem redare" debifat - sistemul crede ca e pauza, deci Play/Pauza din telecomanda ar da mereu "play"; se ia starea adevarata
+        if ((keyEvent.keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || keyEvent.keyCode == KeyEvent.KEYCODE_HEADSETHOOK)
+                && !playbackService.danAnnounces() && playbackService.isPlaying) {
+            if (keyEvent.action == KeyEvent.ACTION_DOWN && keyEvent.repeatCount == 0) playbackService.pause()
+            return true
+        }
         danFromMediaButton = true
         try { return super.onMediaButtonEvent(mediaButtonEvent) } finally { danFromMediaButton = false }
     }
@@ -458,9 +464,19 @@ internal class MediaSessionCallback(private val playbackService: PlaybackService
         // televizorul trece pe alta intrare - dovedit pe Nokia 12.12 03:38. Pauza din aplicatie sau dintr-o tasta media
         // (telecomanda, casti - onMediaButtonEvent) ramane pauza.
         val caller = try { playbackService.mediaSession.currentControllerInfo?.packageName } catch (e: Exception) { null }
-        if (org.videolan.resources.AndroidDevices.isTv && playbackService.isPlayingPopup && !danFromMediaButton
-                && caller == "android") {
-            playbackService.closePopup()
+        // Dan (2026-12-31): la fel si redarea in fundal (Nokia 31.12 18:00:43: ramanea pe pauza si pornea la revenire)
+        if (!danFromMediaButton && caller == "android" && playbackService.danPlaysBehind()) {
+            playbackService.danCloseBehind()
+            return
+        }
+        // Dan (2026-12-31): "Opreste" din cardul de sistem (ecranul clasic Google) trimite PAUZA, de la tvrecommendations (citit in codul lui
+        // de pe Nokia). Cu fereastra PIP deschisa -> pauza SI meniul PIP; la Play din meniu cardul revine singur
+        if (!danFromMediaButton && caller == "com.google.android.tvrecommendations"
+                && playbackService.danPlaysBehind()) {
+            if (playbackService.isPlayingPopup) {
+                playbackService.pause()
+                playbackService.showPopupMenu()
+            } else playbackService.danCloseBehind()   // in fundal (cu sau fara bara): pe pauza cardul dispare si nu mai ai cum ajunge la ea -> oprit de tot
             return
         }
         playbackService.pause()

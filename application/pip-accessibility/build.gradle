@@ -1,0 +1,26 @@
+// Modul OPTIONAL, implicit OPRIT (danPipAccessibility=false in gradle.properties). Citeste README.md din acest folder.
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+}
+
+android {
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        dev {
+            initWith debug
+            matchingFallbacks = ['debug']
+        }
+        vlcBundle {
+            initWith release
+            matchingFallbacks = ['release']
+        }
+    }
+    namespace = 'org.videolan.vlc.pipaccessibility'
+}
+
+dependencies {
+    implementation project(':application:vlc-android')
+}

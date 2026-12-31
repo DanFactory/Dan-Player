@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-29): acelasi cerc ca in ic_popup_pause (31dp in cutia de 48dp) -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="8.5dp">
+    <shape android:shape="oval">
+        <solid android:color="#80202020" />
+    </shape>
+</inset>

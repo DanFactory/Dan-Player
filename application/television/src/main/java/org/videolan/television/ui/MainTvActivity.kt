@@ -135,6 +135,11 @@ class MainTvActivity : BaseTvActivity(), StoragePermissionsDelegate.CustomAction
                 // cine s-a inregistrat ultimul, iar BaseTvActivity isi re-adauga callback-ul la
                 // fiecare onResume, deci al fragmentului putea fi ocolit.
                 if (browseFragment.consumeBackFromPlaylists()) return
+                // Dan (2026-12-29): telefon/tableta - fara meniul de inchidere: BACK iese din program ca HOME, filmul ramane in PIP
+                if (!org.videolan.tools.Settings.device.isTv) {
+                    moveTaskToBack(true)
+                    return
+                }
                 val dialogView = layoutInflater.inflate(R.layout.dialog_home_close, null)
                 val dialog = android.app.AlertDialog.Builder(this@MainTvActivity, org.videolan.vlc.R.style.Theme_VLC_TV_Dialog_Compact)
                     .setView(dialogView)
@@ -144,10 +149,10 @@ class MainTvActivity : BaseTvActivity(), StoragePermissionsDelegate.CustomAction
                     // serviciului, nu a vreunei activitati - supravietuieste prin constructie
                     // inchiderii tuturor activitatilor. Fara acest apel, ramanea orfana la
                     // inchiderea explicita a aplicatiei din acest dialog.
-                    if (org.videolan.vlc.PlaybackService.instance?.isPlayingPopup == true) {
-                        org.videolan.vlc.PlaybackService.instance?.closePopup()
-                    }
-                    finish()
+                    // Dan (2026-12-31): si fara fereastra (filmul in fundal, muzica) redarea se opreste - "Inchide" inchide tot
+                    dialog.dismiss()
+                    org.videolan.vlc.PlaybackService.instance?.closeForStandby()
+                    if (!isFinishing) finish()
                 }
                 // Dan (2026-12-13): fara placa sistemului (rama inchisa cu colturi rotunjite, diferita pe fiecare TV) -
                 // ramane doar butonul. Fundalul ferestrei de dialog transparent; butonul neschimbat.
@@ -159,6 +164,20 @@ class MainTvActivity : BaseTvActivity(), StoragePermissionsDelegate.CustomAction
                 dialogView.findViewById<View>(R.id.dialog_home_close_button).requestFocus()
             }
         })
+    }
+
+    /* Dan (2026-12-29): instalare noua - alegerea pentru PIP in afara programului, o singura data */
+    private var pipAsk: android.app.Dialog? = null
+    override fun onResume() {
+        super.onResume()
+        if (pipAsk == null) pipAsk = DanPipFirstAsk.showIfNeeded(this)
+    }
+
+    override fun onDestroy() {
+        pipAsk?.setOnDismissListener(null)   // inchis de sistem, nu ales -> intrebarea revine
+        pipAsk?.dismiss()
+        pipAsk = null
+        super.onDestroy()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

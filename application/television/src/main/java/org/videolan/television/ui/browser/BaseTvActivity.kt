@@ -238,6 +238,15 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
         // Dan (2026-09-24): vezi appWasInBackground. Se instaleaza o singura data pe proces.
         if (!foregroundHookInstalled) {
             foregroundHookInstalled = true
+            application.registerActivityLifecycleCallbacks(object : android.app.Application.ActivityLifecycleCallbacks {
+                override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: Bundle?) { PlaybackService.instance?.danPopupStaying() }
+                override fun onActivityStarted(activity: android.app.Activity) { PlaybackService.instance?.danPopupStaying() }
+                override fun onActivityResumed(activity: android.app.Activity) { PlaybackService.instance?.danPopupStaying() }
+                override fun onActivityPaused(activity: android.app.Activity) {}
+                override fun onActivityStopped(activity: android.app.Activity) {}
+                override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: Bundle) {}
+                override fun onActivityDestroyed(activity: android.app.Activity) {}
+            })
             androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(
                     androidx.lifecycle.LifecycleEventObserver { _, event ->
                         when (event) {
@@ -293,6 +302,18 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
         currentlyVisible = true
     }
 
+    /* Dan (2026-12-29): iesirea din program (HOME, butonul altei aplicatii) - PIP-ul se stinge odata cu interfata. Android
+     * anunta la fel si cand programul isi deschide singur un ecran; acelea trec prin startActivityForResult -> nu conteaza. */
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        PlaybackService.danOwnLaunchAt = SystemClock.uptimeMillis()
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (!isFinishing) PlaybackService.instance?.danPopupLeaving()
+    }
+
     override fun onStop() {
         currentlyVisible = false
         ExternalMonitor.unsubscribeStorageCb(this)
@@ -306,7 +327,11 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
         if (this.javaClass.name == "org.videolan.television.ui.MainTvActivity")
             PlaybackService.instance?.setPopupHiddenForFocus(false)
         // Dan (2026-12-20): PIP ascuns cat esti in "Fluxuri" / "Adaugare server" - reapare pe orice alt ecran TV
-        if (this !is TVActivity && this !is org.videolan.television.ui.DanColorPaletteActivity) PlaybackService.instance?.setPopupHiddenForMenu(false)
+        // Dan (2026-12-29): telefon/tableta - ascuns la fel si in Setari avansate, Cautare si file manager-ul principal
+        if (!Settings.device.isTv) PlaybackService.danTouchPageHidesPip = danTouchHidesPip()
+        if (!Settings.device.isTv && PlaybackService.danTouchPageHidesPip)
+            PlaybackService.instance?.let { if (it.isPlayingPopup) it.setPopupHiddenForMenu(true) }
+        else if (this !is TVActivity && this !is org.videolan.television.ui.DanColorPaletteActivity) PlaybackService.instance?.setPopupHiddenForMenu(false)
         // Dan - continuarea cascadei de back lung catre Main (vezi onKeyLongPress).
         // Ruleaza la fiecare revenire in prim-plan a oricarui BaseTvActivity, indiferent
         // cum a fost pornit ecranul (startActivity sau startActivityForResult) - repara
@@ -349,6 +374,11 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
         window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener(globalFocusListener)
         PlaybackService.instance?.danPopupPageEntered() // Dan (2026-11-29): fereastra PIP direct la locul paginii
         applyPopupAnchor()
+        // Dan (2026-12-31): inapoi in program dupa "Iesire extern in fundal" -> revine PIP-ul
+        PlaybackService.danPageTakesPip = Settings.device.isTv && this !is TVActivity
+                && this !is org.videolan.television.ui.DanColorPaletteActivity
+                && this !is org.videolan.television.ui.audioplayer.AudioPlayerActivity
+        if (PlaybackService.danPageTakesPip) window.decorView.post { PlaybackService.instance?.danReturnFromBackground() }
     }
 
     /**
@@ -387,6 +417,8 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
             PlaybackService.rememberPopupVideoArea(HistoryRowMetrics.cardWidthPx(this), HistoryRowMetrics.cardHeightPx(this))
             PlaybackService.rememberPopupAnchor(mode, HistoryRowMetrics.cardImageTopPx(this),
                     HistoryRowMetrics.firstCardImageLeftPx(this))
+            // Dan (2026-12-29): telefon/tableta - si aici locul paginii (sub bara de sus), altfel primul PIP iesea nealiniat
+            if (!Settings.device.isTv) danPlaceTouchPopup(mode)
             return
         }
         // Dan (2026-09-20, ajustare): fereastra acopera SELECTIA cardului (mai lata decat cardul)
@@ -424,11 +456,35 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
             }
             return
         }
+        if (!Settings.device.isTv) {
+            // Dan (2026-12-29): telefon/tableta - pagina poate incepe sub barele sistemului: locul primului card = locul paginii + al lui
+            danPlaceTouchPopup(mode)
+            return
+        }
         service.setPopupAnchor(mode, HistoryRowMetrics.cardImageTopPx(this),
                 HistoryRowMetrics.firstCardImageLeftPx(this))
     }
 
+    /** Dan (2026-12-29): DOAR telefon/tableta */
+    private fun danTouchHidesPip() = this is org.videolan.television.ui.preferences.PreferencesActivity ||
+            this is org.videolan.television.ui.SearchActivity || (this is VerticalGridActivity && danIsFileManager())
+
+    private fun danPlaceTouchPopup(mode: Int) {
+        val page = findViewById<View>(android.R.id.content)
+        val place = Runnable {
+            if (isFinishing || isDestroyed) return@Runnable
+            val at = IntArray(2).also { page.getLocationOnScreen(it) }
+            val top = at[1] + HistoryRowMetrics.cardImageTopPx(this)
+            val left = at[0] + HistoryRowMetrics.firstCardImageLeftPx(this)
+            PlaybackService.instance?.setPopupAnchor(mode, top, left) ?: PlaybackService.rememberPopupAnchor(mode, top, left)
+        }
+        if (page.height > 0) place.run() else page.post(place)
+        // la iesirea din player barele sistemului reapar dupa cateva sute de ms si pagina coboara
+        page.postDelayed({ if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) place.run() }, 600)
+    }
+
     override fun onPause() {
+        PlaybackService.danPageTakesPip = false   // Dan (2026-12-31)
         backReDispatchHandler.removeCallbacks(backReDispatchRunnable)
         popupBackCallback.remove()
         window.decorView.viewTreeObserver.removeOnGlobalFocusChangeListener(globalFocusListener)
@@ -499,7 +555,7 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
      * deschisa: prima apasare e tinuta 0,3 s; a doua in acest timp -> meniul PIP (niciuna nu ajunge
      * la ecran); daca nu vine, apasarea e trimisa mai departe NESCHIMBATA (ecranul face ce facea).
      * BACK tinut lung trece ca inainte. Fara PIP: BACK neatins. In afara aplicatiei: serviciul de
-     * accesibilitate (DanPipAccessibilityService) face acelasi lucru.
+     * accesibilitate (DanPipAccessibilityService, modulul optional application/pip-accessibility) face acelasi lucru.
      */
     private val danBackHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var danBackPending: KeyEvent? = null
@@ -543,7 +599,8 @@ abstract class BaseTvActivity : FragmentActivity(), IDialogManager, PopupAnchorP
         if (event.action == KeyEvent.ACTION_DOWN) danLastKeyUptime = android.os.SystemClock.uptimeMillis()
         if (event.keyCode != KeyEvent.KEYCODE_BACK || danBackPassthrough)
             return super.dispatchKeyEvent(event)
-        val pipOpen = PlaybackService.instance?.let { it.isPlayingPopup && !it.danPopupHiddenForMenu } == true   // Dan (2026-12-20): PIP ascuns = ca inchis
+        // Dan (2026-12-29): doar pe TV - pe telefon/tableta PIP-ul are butoanele lui la atingere, BACK nu mai asteapta 0,7 s
+        val pipOpen = Settings.device.isTv && PlaybackService.instance?.let { it.isPlayingPopup && !it.danPopupHiddenForMenu } == true   // Dan (2026-12-20): PIP ascuns = ca inchis
         if (!pipOpen && danBackPending == null && !danBackSwallowUp && !danBackHeld && !danBackMenuOnUp)
             return super.dispatchKeyEvent(event)
         when (event.action) {

@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">La protection contre les plantages a arrêté le média</string>
     <string name="dan_pip_center_msg_title">Message PIP dans Google Launcher</string>
     <string name="dan_pip_outside_title">PIP hors du lecteur</string>
-    <string name="dan_pip_double_back_hint_enable">appuyer deux fois sur Retour – activer %1$s dans %2$s</string>
-    <string name="dan_pip_enable_hint">activer %1$s dans %2$s</string>
-    <string name="dan_pip_accessibility_fallback">accessibilité</string>
-    <string name="dan_pip_accessibility_label">PIP du lecteur Dan</string>
-    <string name="dan_pip_accessibility_description">Un double Retour rapide ouvre le menu de la fenêtre PIP même lorsque vous êtes dans l’interface système ou dans une autre application</string>
     <string name="direct_network_open">Ouverture réseau directe</string>
     <string name="direct_network_open_warning">Lorsqu’un gestionnaire de fichiers ouvre une vidéo via un proxy local, essayer de reconnaître l’emplacement réseau réel (à partir de vos sources réseau existantes) et la lire directement à la place. Expérimental.</string>
     <string name="setari_imagine">Réglages de l’image</string>
@@ -214,4 +209,24 @@
     <string name="dan_color_honey_yellow">Jaune miel</string>
     <string name="dan_color_cafe_au_lait_beige">Beige café au lait</string>
     <string name="dan_color_cappuccino_brown">Marron cappuccino</string>
+    <string name="dan_subs_ignore_year">Ignorer l\'année</string>
+    <string name="dan_pip_control_title">Contrôle PIP externe</string>
+    <string name="dan_pip_one_key_hint">Appuyer sur %1$s</string>
+    <string name="dan_pip_fast_hint">Appuyer rapidement sur %1$s</string>
+    <string name="dan_pip_to_background">arrière-plan</string>
+    <string name="dan_pip_exit_background_title">Sortie en arrière-plan hors du lecteur</string>
+    <string name="dan_pip_background_bar_title">Barre d\'arrière-plan</string>
+    <string name="dan_pip_ask_title">Picture in Picture hors de l\'application</string>
+    <string name="dan_pip_ask_off">PIP externe désactivé</string>
+    <string name="dan_pip_ext_title">PIP externe</string>
+    <string name="dan_pip_ext_full">Complet</string>
+    <string name="dan_pip_ext_control">Contrôle</string>
+    <string name="dan_pip_system_card">Carte système</string>
+    <string name="dan_pip_system_card_hint">Ouvrir depuis la carte système</string>
+    <string name="dan_pip_ask_background">PIP externe en arrière-plan</string>
+    <string name="dan_pip_ask_command">Contrôler le Picture in Picture externe:</string>
+    <string name="dan_pip_ask_store">Double BACK - version Google Store (via l\'accessibilité)</string>
+    <string name="dan_pip_ask_volume_note">(recommandé pour la TV ou les box dont la télécommande n\'est pas réglée pour la TV)</string>
+    <string name="dan_playlist_save_failure">Une erreur s\'est produite lors de l\'enregistrement de la liste de lecture</string>
+    <string name="dan_announce_playback">Annoncer la lecture au système</string>
 </resources>

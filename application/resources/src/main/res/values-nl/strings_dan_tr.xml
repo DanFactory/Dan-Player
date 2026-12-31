@@ -59,11 +59,6 @@
     <string name="dan_block_protection_msg">De crashbeveiliging heeft de media gestopt</string>
     <string name="dan_pip_center_msg_title">PIP-bericht in Google Launcher</string>
     <string name="dan_pip_outside_title">PIP buiten de speler</string>
-    <string name="dan_pip_double_back_hint_enable">dubbel tikken op terug – %1$s inschakelen in %2$s</string>
-    <string name="dan_pip_enable_hint">%1$s inschakelen in %2$s</string>
-    <string name="dan_pip_accessibility_fallback">toegankelijkheid</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Snel dubbel op terug drukken opent het menu van het PIP-venster, ook als u zich in de systeeminterface of in een andere app bevindt</string>
     <string name="direct_network_open">Direct netwerk openen</string>
     <string name="direct_network_open_warning">Wanneer een bestandsbeheerder een video opent via een lokale proxy, probeert deze de echte netwerklocatie te herkennen (uit uw bestaande netwerkbronnen) en speelt deze in plaats daarvan direct af. Experimenteel.</string>
     <string name="ra_output">Audio-uitvoer</string>
@@ -228,4 +223,24 @@
     <string name="dan_color_honey_yellow">Honinggeel</string>
     <string name="dan_color_cafe_au_lait_beige">Koffie verkeerd beige</string>
     <string name="dan_color_cappuccino_brown">Cappuccinobruin</string>
+    <string name="dan_subs_ignore_year">Jaar negeren</string>
+    <string name="dan_pip_control_title">Externe PIP-bediening</string>
+    <string name="dan_pip_one_key_hint">Druk op %1$s</string>
+    <string name="dan_pip_fast_hint">Druk snel op %1$s</string>
+    <string name="dan_pip_to_background">achtergrond</string>
+    <string name="dan_pip_exit_background_title">Buiten de speler naar de achtergrond</string>
+    <string name="dan_pip_background_bar_title">Achtergrondbalk</string>
+    <string name="dan_pip_ask_title">Picture in Picture buiten de app</string>
+    <string name="dan_pip_ask_off">Externe PIP uitgeschakeld</string>
+    <string name="dan_pip_ext_title">Externe PIP</string>
+    <string name="dan_pip_ext_full">Volledig</string>
+    <string name="dan_pip_ext_control">Bediening</string>
+    <string name="dan_pip_system_card">Systeemkaart</string>
+    <string name="dan_pip_system_card_hint">Openen via de systeemkaart</string>
+    <string name="dan_pip_ask_background">Externe PIP op de achtergrond</string>
+    <string name="dan_pip_ask_command">Externe Picture in Picture bedienen:</string>
+    <string name="dan_pip_ask_store">Dubbel BACK - Google Store-versie (via toegankelijkheid)</string>
+    <string name="dan_pip_ask_volume_note">(aanbevolen voor tv of boxen waarvan de afstandsbediening niet voor de tv is ingesteld)</string>
+    <string name="dan_playlist_save_failure">Er ging iets mis bij het opslaan van de afspeellijst</string>
+    <string name="dan_announce_playback">Afspelen melden aan het systeem</string>
 </resources>

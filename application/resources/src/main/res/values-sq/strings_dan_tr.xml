@@ -692,11 +692,6 @@
     <string name="dan_block_protection_msg">Mbrojtja nga rrëzimi e ndaloi median</string>
     <string name="dan_pip_center_msg_title">Mesazhi PIP në Google Launcher</string>
     <string name="dan_pip_outside_title">PIP jashtë luajtësit</string>
-    <string name="dan_pip_double_back_hint_enable">shtyp dy herë mbrapa – aktivizo %1$s në %2$s</string>
-    <string name="dan_pip_enable_hint">aktivizo %1$s në %2$s</string>
-    <string name="dan_pip_accessibility_fallback">qasshmëria</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Dy shtypje të shpejta mbrapa hapin menynë e dritares PIP edhe kur jeni në ndërfaqen e sistemit ose në një aplikacion tjetër</string>
     <string name="persistent_incognito_mode">Modaliteti inkognito i qëndrueshëm</string>
     <string name="persistent_incognito_mode_summary">Mbaj modalitetin inkognito aktiv edhe nëse aplikacioni rinisët</string>
     <string name="display_in_list">Shfaq në listë</string>
@@ -1322,4 +1317,24 @@
     <string name="dan_color_honey_yellow">E verdhë mjalti</string>
     <string name="dan_color_cafe_au_lait_beige">Bezhë kafe me qumësht</string>
     <string name="dan_color_cappuccino_brown">Kafe kapuçino</string>
+    <string name="dan_subs_ignore_year">Shpërfill vitin</string>
+    <string name="dan_pip_control_title">Kontrolli i jashtëm i PIP</string>
+    <string name="dan_pip_one_key_hint">Shtyp %1$s</string>
+    <string name="dan_pip_fast_hint">Shtyp shpejt %1$s</string>
+    <string name="dan_pip_to_background">sfond</string>
+    <string name="dan_pip_exit_background_title">Dil në sfond jashtë luajtësit</string>
+    <string name="dan_pip_background_bar_title">Shiriti i sfondit</string>
+    <string name="dan_pip_ask_title">Picture in Picture jashtë aplikacionit</string>
+    <string name="dan_pip_ask_off">PIP i jashtëm i çaktivizuar</string>
+    <string name="dan_pip_ext_title">PIP i jashtëm</string>
+    <string name="dan_pip_ext_full">I plotë</string>
+    <string name="dan_pip_ext_control">Kontrolli</string>
+    <string name="dan_pip_system_card">Karta e sistemit</string>
+    <string name="dan_pip_system_card_hint">Hape nga karta e sistemit</string>
+    <string name="dan_pip_ask_background">PIP i jashtëm në sfond</string>
+    <string name="dan_pip_ask_command">Kontrollo Picture in Picture të jashtëm:</string>
+    <string name="dan_pip_ask_store">BACK dy herë - versioni Google Store (përmes qasshmërisë)</string>
+    <string name="dan_pip_ask_volume_note">(rekomandohet për TV ose pajisje me telekomandë të pakonfiguruar për TV-në)</string>
+    <string name="dan_playlist_save_failure">Diçka shkoi keq gjatë ruajtjes së listës së luajtjes</string>
+    <string name="dan_announce_playback">Njofto sistemin për luajtjen</string>
 </resources>

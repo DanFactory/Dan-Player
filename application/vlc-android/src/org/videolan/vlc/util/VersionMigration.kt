@@ -100,7 +100,10 @@ object VersionMigration {
             ImageSettingsPresets.applyInstallPresets(settings)
             // Dan (2026-12-20): wallpaper-ul "Dan Player" implicit DOAR la instalare noua (nu la Resetare setari) -
             // pus de Home la prima afisare (DanWallpaper.applyInstallDefault)
-            settings.edit().putBoolean("dan_wallpaper_install_pending", true).apply()
+            settings.edit().putBoolean("dan_wallpaper_install_pending", true)
+                    // Dan (24.12, facut 2026-12-29): tema de la instalare = Karma (tema implicita din cod + rama PIP bicolora + wallpaper-ul Karma)
+                    .putString(org.videolan.tools.KEY_DAN_FRAME_SHAPE, org.videolan.tools.DAN_SHAPE_BICOLOR)
+                    .putBoolean(org.videolan.tools.KEY_DAN_PIP_ASK_PENDING, true).apply()   // Dan (2026-12-29)
         }
 
         migrateSettings(settings)

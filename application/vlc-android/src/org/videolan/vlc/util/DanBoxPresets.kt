@@ -34,10 +34,18 @@ import org.videolan.vlc.R
 object DanBoxPresets {
     private const val TAG = "VLC/DanBoxPresets"
     private const val KEY_DONE = "dan_box_presets_done"
+    private const val KEY_TOUCH_GL_DONE = "dan_touch_gl_auto_done"
     const val KEY_RECOGNIZED = "dan_box_recognized"
 
     fun applyOnFirstInstall(context: Context) {
         val prefs = Settings.getInstance(context)
+        // Dan (2026-12-29): telefon/tableta - OpenGL = "Automat"; o singura data si la instalarile existente, unde valoarea de
+        // box ("Numai SDR") a fost pusa de program
+        if (!org.videolan.resources.AndroidDevices.isTv && !prefs.getBoolean(KEY_TOUCH_GL_DONE, false)) {
+            val e = prefs.edit().putBoolean(KEY_TOUCH_GL_DONE, true)
+            if (prefs.getString(org.videolan.tools.KEY_OPENGL, null) == "2") e.putString(org.videolan.tools.KEY_OPENGL, "-1")
+            e.commit()
+        }
         if (prefs.getBoolean(KEY_DONE, false)) return
         val freshInstall = try {
             val pi = context.packageManager.getPackageInfo(context.packageName, 0)
@@ -66,7 +74,8 @@ object DanBoxPresets {
         if (!prefs.contains(org.videolan.tools.KEY_DAN_VECTOR_HISTORY_CARDS)) editor.putBoolean(org.videolan.tools.KEY_DAN_VECTOR_HISTORY_CARDS, false)
         if (!prefs.contains(org.videolan.tools.KEY_DAN_THUMB_WIDTH)) editor.putInt(org.videolan.tools.KEY_DAN_THUMB_WIDTH, 160)
         // Dan (2026-12-27): universal, la instalare noua si la Reset: OpenGL = "Numai SDR 1080p" ("2"). Instalarile existente raman cum sunt.
-        editor.putString(org.videolan.tools.KEY_OPENGL, "2")
+        // Dan (2026-12-29): pe telefon/tableta = "Automat"
+        editor.putString(org.videolan.tools.KEY_OPENGL, if (org.videolan.resources.AndroidDevices.isTv) "2" else "-1")
         // per box: AMBELE exacte (model + nume intern)
         var recognized = ""
         try {

@@ -59,6 +59,20 @@
                     app:layout_constraintTop_toBottomOf="@+id/sub_download_history"
                     tools:text="@string/powered_opensubtitles" />
 
+            <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/ignore_year"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="8dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="8dp"
+                    android:saveEnabled="false"
+                    android:text="@string/dan_subs_ignore_year"
+                    android:visibility="@{state == state.Download ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/limit" />
+
             <ImageView
                     android:id="@+id/sub_download_history"
                     android:layout_width="wrap_content"
@@ -96,13 +110,13 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="16dp"
                     android:background="@drawable/rounded_corners_line"
                     android:visibility="@{state == state.Download ? View.VISIBLE : View.GONE}"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/limit">
+                    app:layout_constraintTop_toBottomOf="@+id/ignore_year">
 
                 <TextView
                         android:id="@+id/textView38"

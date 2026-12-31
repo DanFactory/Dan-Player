@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">trýst aftur tvær ferðir – virkja %1$s í %2$s</string>
+    <string name="dan_pip_enable_hint">virkja %1$s í %2$s</string>
+    <string name="dan_pip_accessibility_fallback">atgongd</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Skjótt tvey BACK trýst opnar valmyndina hjá PIP-glugganum, eisini tá tú ert í systemsviðmótinum ella í einum øðrum forriti</string>
+</resources>

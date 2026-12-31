@@ -518,4 +518,6 @@
     <string name="dan_reset_settings_confirm_title">Wennez akk iɣewwaṛen</string>
     <string name="dan_reset_settings_confirm">Akk iɣewwaṛen n umeɣri ad uɣalen ɣer wazalen-nsen imezwer. Amazray, tibdarin n tɣuri d tugna n ugilal ad qqimen. Ur yezmir ara ad yettwasefsex.</string>
     <string name="dan_reset_settings_done">Iɣewwaṛen wennzen ɣer wazalen-nsen imezwer</string>
+    <string name="dan_subs_ignore_year">Zgel aseggas</string>
+    <string name="dan_pip_control_title">Asenqed azɣaray n PIP</string>
 </resources>

@@ -22,7 +22,7 @@
             app:singleLineTitle="false"
             android:key="sw_max_res"
             android:title="@string/dan_max_res_title"
-            android:defaultValue="6"
+            android:defaultValue="0"
             app:min="0"
             android:max="6"
             app:seekBarIncrement="1"

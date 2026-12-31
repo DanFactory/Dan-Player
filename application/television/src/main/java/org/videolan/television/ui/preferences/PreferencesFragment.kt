@@ -108,6 +108,11 @@ class PreferencesFragment : BasePreferenceFragment(), SharedPreferences.OnShared
         updateVideoAppSwitchOptions()
         (activity as? PreferencesActivity)?.extraEndPoint?.let { key ->
             view.post {
+                if (key == "dan_pip_control_menu") {   // Dan (2026-12-31): butonul "PIP extern" -> Control; pagina sta in "Mod fundal/PIP"
+                    (activity as? PreferencesActivity)?.extraEndPoint = null
+                    (parentFragment as? LeanbackSettingsFragment)?.startPreferenceFragment(PreferencesPipControl())
+                    return@post
+                }
                 findPreference<Preference>(key)?.let { pref ->
                     if (pref.fragment != null && parentFragment is LeanbackSettingsFragment) {
                         (parentFragment as LeanbackSettingsFragment).onPreferenceStartFragment(this, pref)
@@ -282,6 +287,7 @@ class PreferencesFragment : BasePreferenceFragment(), SharedPreferences.OnShared
             KEY_HARDWARE_ACCELERATION -> {
                 updateCodecControlState()
             }
+            org.videolan.tools.KEY_DAN_ANNOUNCE_PLAYBACK -> org.videolan.vlc.PlaybackService.instance?.danAnnounceChanged()   // Dan (2026-12-29)
             KEY_VIDEO_RANGE_DUMMY -> {
                 // "SDR" -> motorul de conversie HDR->SDR pe calea HW (--dan-tonemap in VLCOptions,
                 // optiune de INSTANTA) -> reface instanta LibVLC. Oglinda meniului PLUS -> HDR.

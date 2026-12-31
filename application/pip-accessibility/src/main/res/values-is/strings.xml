@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">ýttu tvisvar á bak – virkjaðu %1$s í %2$s</string>
+    <string name="dan_pip_enable_hint">virkjaðu %1$s í %2$s</string>
+    <string name="dan_pip_accessibility_fallback">aðgengi</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Tvöföld stutt ýting á BAK opnar valmynd PIP gluggans jafnvel þegar þú ert í kerfisviðmótinu eða í öðru forriti</string>
+</resources>

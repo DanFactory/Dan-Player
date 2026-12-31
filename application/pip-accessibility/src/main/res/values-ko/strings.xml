@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">뒤로 버튼 두 번 누르기 – %2$s에서 %1$s 켜기</string>
+    <string name="dan_pip_enable_hint">%2$s에서 %1$s 켜기</string>
+    <string name="dan_pip_accessibility_fallback">접근성</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">뒤로 버튼을 빠르게 두 번 누르면 시스템 화면이나 다른 앱에 있을 때도 PIP 창 메뉴가 열립니다</string>
+</resources>

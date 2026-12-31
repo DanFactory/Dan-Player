@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">ກົດ back ສອງຄັ້ງ – ເປີດໃຊ້ %1$s ໃນ %2$s</string>
+    <string name="dan_pip_enable_hint">ເປີດໃຊ້ %1$s ໃນ %2$s</string>
+    <string name="dan_pip_accessibility_fallback">ການເຂົ້າເຖິງ</string>
+    <string name="dan_pip_accessibility_label">PIP ຂອງ Dan player</string>
+    <string name="dan_pip_accessibility_description">ກົດ BACK ສອງຄັ້ງຢ່າງວ່ອງໄວເພື່ອເປີດເມນູໜ້າຕ່າງ PIP ເຖິງແມ່ນທ່ານຢູ່ໃນອິນເຕີເຟດລະບົບ ຫຼື ໃນແອັບອື່ນ</string>
+</resources>

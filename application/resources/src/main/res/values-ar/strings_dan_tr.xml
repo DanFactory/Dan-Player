@@ -222,11 +222,6 @@
     <string name="dan_block_protection_msg">أوقفت الحماية من الأعطال تشغيل الوسائط</string>
     <string name="dan_pip_center_msg_title">رسالة PIP في Google Launcher</string>
     <string name="dan_pip_outside_title">PIP خارج المشغّل</string>
-    <string name="dan_pip_double_back_hint_enable">اضغط زر الرجوع مرتين – فعّل %1$s في %2$s</string>
-    <string name="dan_pip_enable_hint">فعّل %1$s في %2$s</string>
-    <string name="dan_pip_accessibility_fallback">إمكانية الوصول</string>
-    <string name="dan_pip_accessibility_label">نافذة PIP لـ Dan player</string>
-    <string name="dan_pip_accessibility_description">الضغط المزدوج السريع على زر الرجوع يفتح قائمة نافذة PIP حتى عندما تكون في واجهة النظام أو في تطبيق آخر</string>
     <string name="persistent_incognito_mode">وضع التصفح المتخفّي الدائم</string>
     <string name="persistent_incognito_mode_summary">أبقِ وضع التصفح المتخفّي مفعّلًا حتى إذا أُعيد تشغيل التطبيق</string>
     <string name="include_logs">أدرِج سجلّاتك</string>
@@ -589,4 +584,24 @@
     <string name="dan_color_honey_yellow">أصفر عسلي</string>
     <string name="dan_color_cafe_au_lait_beige">بيج القهوة بالحليب</string>
     <string name="dan_color_cappuccino_brown">بني كابتشينو</string>
+    <string name="dan_subs_ignore_year">تجاهل السنة</string>
+    <string name="dan_pip_control_title">التحكم الخارجي في PIP</string>
+    <string name="dan_pip_one_key_hint">اضغط %1$s</string>
+    <string name="dan_pip_fast_hint">اضغط بسرعة %1$s</string>
+    <string name="dan_pip_to_background">الخلفية</string>
+    <string name="dan_pip_exit_background_title">الخروج إلى الخلفية خارج المشغّل</string>
+    <string name="dan_pip_background_bar_title">شريط الخلفية</string>
+    <string name="dan_pip_ask_title">Picture in Picture خارج التطبيق</string>
+    <string name="dan_pip_ask_off">PIP الخارجي معطّل</string>
+    <string name="dan_pip_ext_title">PIP خارجي</string>
+    <string name="dan_pip_ext_full">كامل</string>
+    <string name="dan_pip_ext_control">التحكم</string>
+    <string name="dan_pip_system_card">بطاقة النظام</string>
+    <string name="dan_pip_system_card_hint">افتح من بطاقة النظام</string>
+    <string name="dan_pip_ask_background">PIP الخارجي في الخلفية</string>
+    <string name="dan_pip_ask_command">التحكم في Picture in Picture الخارجي:</string>
+    <string name="dan_pip_ask_store">BACK مرتين - إصدار Google Store (عبر إمكانية الوصول)</string>
+    <string name="dan_pip_ask_volume_note">(موصى به للتلفاز أو الأجهزة التي لم يُضبط جهاز تحكمها للتحكم في التلفاز)</string>
+    <string name="dan_playlist_save_failure">حدث خطأ أثناء حفظ قائمة التشغيل</string>
+    <string name="dan_announce_playback">إعلام النظام بالتشغيل</string>
 </resources>

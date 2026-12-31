@@ -226,6 +226,14 @@ public class LibVLC extends VLCObject<ILibVLC.Event> implements ILibVLC {
 
     private native void nativeDanSetGopReplay(boolean on);
 
+    /** Dan (2026-12-30): TV, "fundal" din meniul PIP - vezi es_out.c "DAN GOP". Pus INAINTE de oprirea pistei video. */
+    public void danSetGopBg(boolean on) {
+        if (isReleased()) return;
+        nativeDanSetGopBg(on);
+    }
+
+    private native void nativeDanSetGopBg(boolean on);
+
     /** Dan (2026-12-06): optiunea HDR "709" - filmul in PIP (true) / pe ecran intreg (false): prioritatea firului video. */
     public void danSet709Pip(boolean on) {
         if (isReleased()) return;
@@ -255,6 +263,14 @@ public class LibVLC extends VLCObject<ILibVLC.Event> implements ILibVLC {
     }
 
     private native int nativeDanGetVoutGen();
+
+    /** Dan (2026-12-29): film dovedit SDR peste 1080p, desenat acum prin GLES cu modulul de imagine. */
+    public boolean danIsGlesSdrBig() {
+        if (isReleased()) return false;
+        return nativeDanIsGlesSdrBig();
+    }
+
+    private native boolean nativeDanIsGlesSdrBig();
 
     private native boolean nativeDanFetchToFile(String url, String destPath, long maxBytes);
 

@@ -1,4 +1,16 @@
 /*****************************************************************************
+ *  1. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  2. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  3. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  4. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  5. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  6. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  7. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  8. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *  9. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ * 10. REGULA DAN: FILMUL CARE NU E HDR ESTE SDR. PUNCT. SDR NU INTRA NICIODATA PE OPEN GL PIP.
+ *****************************************************************************/
+/*****************************************************************************
  * dan_hdr.h: Dan Player Universal - stare HDR unica a redarii curente
  *****************************************************************************
  * Copyright (C) 2026 Daniel Iorga
@@ -43,8 +55,8 @@
 
 /* Dan Player Universal (2026-11-22) - 1B: filmele SIGUR SDR ocolesc conversia (gles2) pe
  * setarile SDR/SDRD/SDRD2 cu "Setari imagine HW" oprit (--dan-tonemap-only).
- * DAN_SRC_SDR_VAR: 1 = continut SIGUR SDR (parametrii fluxului cititi si fara PQ/HLG/BT.2020,
- *   sau codec care nu poate purta HDR); 0 = HDR sau nesigur (-> gles2, ca inainte).
+ * DAN_SRC_SDR_VAR: 0 = HDR (scris in container / flux / raportat de decodor); 1 = SDR, adica orice altceva
+ *   (Dan 2026-12-30). Se citeste prin dan_film_is_sdr().
  *   Publicat de mediacodec.c la deschidere, INAINTE de crearea afisarii; citit de
  *   opengl/display.c (Layer 1). */
 #define DAN_SRC_SDR_VAR "dan-src-sdr"
@@ -145,6 +157,22 @@ static inline bool
 dan_hdr_kind_tonemappable(int kind)
 {
     return kind == DAN_HDR_HLG || kind == DAN_HDR_PQ;
+}
+
+/* Dan (2026-12-30) - SINGURA intrebare "e HDR?" pentru toate motoarele: HDR = scris undeva (container, flux, decodor):
+ * PQ, HLG sau BT.2020 fara alt transfer declarat. Nimic scris = SDR. Codecul nu are nicio legatura. Nu exista "posibil". */
+static inline bool
+dan_color_is_hdr(video_transfer_func_t transfer, video_color_primaries_t primaries)
+{
+    return transfer == TRANSFER_FUNC_SMPTE_ST2084 || transfer == TRANSFER_FUNC_HLG
+        || (transfer == TRANSFER_FUNC_UNDEF && primaries == COLOR_PRIMARIES_BT2020);
+}
+
+/* Filmul curent (cadre HW) e SDR? DAN_SRC_SDR_VAR e scris de decodor la fiecare film; lipsa = nicio informatie = SDR. */
+static inline bool
+dan_film_is_sdr(vlc_object_t *p_lib)
+{
+    return dan_var_get_int(p_lib, DAN_SRC_SDR_VAR, 1) == 1;
 }
 
 #endif /* DAN_HDR_H */

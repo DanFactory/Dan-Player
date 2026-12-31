@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">tryk to gange tilbage – aktiver %1$s i %2$s</string>
+    <string name="dan_pip_enable_hint">aktiver %1$s i %2$s</string>
+    <string name="dan_pip_accessibility_fallback">tilgængelighed</string>
+    <string name="dan_pip_accessibility_label">Dan player PIP</string>
+    <string name="dan_pip_accessibility_description">Et hurtigt dobbelt tryk på TILBAGE åbner PIP-vinduets menu, også når du er i systemgrænsefladen eller i en anden app</string>
+</resources>

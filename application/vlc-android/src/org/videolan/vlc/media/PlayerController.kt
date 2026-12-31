@@ -471,6 +471,13 @@ class PlayerController(val context: Context) : IVLCVout.Callback, MediaPlayer.Ev
             if (mediaplayer.isReleased || !mediaplayer.hasMedia()) return
             if (isManualAR) return
 
+            // Dan (2026-12-30): film filmat in picioare = declarat 1920x1080 + nota "roteste-l". Calculul de mai jos nu stie de nota
+            // si cerea 16:9: pe HW imaginea vine gata rotita (1080x1920) si se intindea in PIP (in full cererea e stearsa la
+            // reasezare). Rotit la 90 / 270: nu se cere nimic, motorul stie forma si pe HW, si pe SW.
+            val danOrientation = mediaplayer.currentVideoTrack?.orientation
+            if (danOrientation == org.videolan.libvlc.interfaces.IMedia.VideoTrack.Orientation.LeftBottom
+                    || danOrientation == org.videolan.libvlc.interfaces.IMedia.VideoTrack.Orientation.RightTop) return
+
             val arMode = settings.getString(KEY_AR_MODE, "4") ?: "4"
 
             val track = mediaplayer.getSelectedVideoTrack()

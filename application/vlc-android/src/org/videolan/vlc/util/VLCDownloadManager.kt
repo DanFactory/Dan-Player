@@ -107,6 +107,10 @@ object VLCDownloadManager: BroadcastReceiver(), DefaultLifecycleObserver {
                         movieReleaseName,
                         hearingImpaired
                     )
+                    // Dan (2026-12-28): film incognito - nu are card niciodata, subtitrarea se sterge la urmatoarea pornire
+                    if (org.videolan.tools.Settings.getInstance(context).getBoolean(org.videolan.tools.KEY_INCOGNITO, false)
+                            || org.videolan.vlc.PlaybackService.instance?.playlistManager?.isIncognitoTrack() == true)
+                        DanSubtitleCleanup.mediaLeft(mediaUri.path, sweepNow = false)
                 }
                 else {
                     Log.e(TAG, "downloadSuccessful: Bad subtitle extension: $fileExtention")

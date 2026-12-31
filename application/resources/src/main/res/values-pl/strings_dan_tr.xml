@@ -331,11 +331,6 @@
     <string name="dan_block_protection_msg">Ochrona przed awarią zatrzymała multimedia</string>
     <string name="dan_pip_center_msg_title">Komunikat PIP w Google Launcher</string>
     <string name="dan_pip_outside_title">PIP poza odtwarzaczem</string>
-    <string name="dan_pip_double_back_hint_enable">dwukrotnie naciśnij Wstecz – włącz %1$s w %2$s</string>
-    <string name="dan_pip_enable_hint">włącz %1$s w %2$s</string>
-    <string name="dan_pip_accessibility_fallback">dostępność</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Szybkie dwukrotne naciśnięcie Wstecz otwiera menu okna PIP, nawet gdy jesteś w interfejsie systemowym lub w innej aplikacji</string>
     <string name="persistent_incognito_mode">Trwały tryb incognito</string>
     <string name="persistent_incognito_mode_summary">Zachowaj tryb incognito włączony, nawet gdy aplikacja zostanie uruchomiona ponownie</string>
     <string name="include_logs">Dołącz dzienniki</string>
@@ -734,4 +729,24 @@
     <string name="dan_color_honey_yellow">Miodowa żółć</string>
     <string name="dan_color_cafe_au_lait_beige">Beż kawy z mlekiem</string>
     <string name="dan_color_cappuccino_brown">Brąz cappuccino</string>
+    <string name="dan_subs_ignore_year">Ignoruj rok</string>
+    <string name="dan_pip_control_title">Zewnętrzne sterowanie PIP</string>
+    <string name="dan_pip_one_key_hint">Naciśnij %1$s</string>
+    <string name="dan_pip_fast_hint">Szybko naciśnij %1$s</string>
+    <string name="dan_pip_to_background">tło</string>
+    <string name="dan_pip_exit_background_title">Wyjście w tło poza odtwarzaczem</string>
+    <string name="dan_pip_background_bar_title">Pasek w tle</string>
+    <string name="dan_pip_ask_title">Picture in Picture poza aplikacją</string>
+    <string name="dan_pip_ask_off">Zewnętrzny PIP wyłączony</string>
+    <string name="dan_pip_ext_title">Zewnętrzny PIP</string>
+    <string name="dan_pip_ext_full">Pełny</string>
+    <string name="dan_pip_ext_control">Sterowanie</string>
+    <string name="dan_pip_system_card">Karta systemowa</string>
+    <string name="dan_pip_system_card_hint">Otwórz z karty systemowej</string>
+    <string name="dan_pip_ask_background">Zewnętrzny PIP w tle</string>
+    <string name="dan_pip_ask_command">Sterowanie zewnętrznym Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Podwójny BACK - wersja Google Store (przez ułatwienia dostępu)</string>
+    <string name="dan_pip_ask_volume_note">(zalecane dla TV lub przystawek, których pilot nie jest ustawiony na TV)</string>
+    <string name="dan_playlist_save_failure">Coś poszło nie tak podczas zapisywania listy odtwarzania</string>
+    <string name="dan_announce_playback">Zgłaszaj odtwarzanie systemowi</string>
 </resources>

@@ -39,7 +39,10 @@ class PreferencesBackgroundPip : BasePreferenceFragment() {
         super.onStart()
         updateVideoAppSwitchOptions()
         findPreference<Preference>(org.videolan.tools.KEY_DAN_PIP_CENTER_MSG)?.isVisible = AndroidDevices.isTv
-        findPreference<Preference>(org.videolan.tools.KEY_DAN_PIP_OUTSIDE)?.isVisible = AndroidDevices.isTv
+        findPreference<Preference>("dan_pip_control_menu")?.let { p ->   // Dan (2026-12-28)
+            p.isVisible = AndroidDevices.isTv
+            p.summary = PreferencesPipControl.summary(p.context)
+        }
         // sub "PIP View" - modul ales (ca in lista principala de pana acum)
         findPreference<Preference>("dan_pip_view_menu")?.let { p ->
             val ctx = p.context
@@ -53,6 +56,10 @@ class PreferencesBackgroundPip : BasePreferenceFragment() {
      *  personalizata e activa; altfel se scot din lista si modul revine la Stop. */
     private fun updateVideoAppSwitchOptions() {
         val pref = findPreference<ListPreference>(KEY_VIDEO_APP_SWITCH) ?: return
+        pref.setOnPreferenceChangeListener { p, value ->   // Dan (2026-12-31): "Fundal" -> si PIP extern trece pe Fundal (ca la butonul PIP)
+            if (value == "1") Settings.getInstance(p.context).edit().putBoolean(org.videolan.tools.KEY_DAN_PIP_EXIT_BACKGROUND, true).apply()
+            true
+        }
         val forceLegacy = Settings.getInstance(preferenceManager.context).getBoolean(POPUP_FORCE_LEGACY, true)
         if (AndroidDevices.hasPiP || forceLegacy) return
         val pipValues = setOf("2", "4", "5", "6")
@@ -65,6 +72,10 @@ class PreferencesBackgroundPip : BasePreferenceFragment() {
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         if (preference.key == "dan_pip_view_menu") {
             (parentFragment as LeanbackSettingsFragment).startPreferenceFragment(PreferencesPipView())
+            return true
+        }
+        if (preference.key == "dan_pip_control_menu") {
+            (parentFragment as LeanbackSettingsFragment).startPreferenceFragment(PreferencesPipControl())
             return true
         }
         return super.onPreferenceTreeClick(preference)

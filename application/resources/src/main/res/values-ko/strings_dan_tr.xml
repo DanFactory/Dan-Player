@@ -53,11 +53,6 @@
     <string name="dan_block_protection_msg">충돌 방지 기능이 미디어를 중지했습니다</string>
     <string name="dan_pip_center_msg_title">Google Launcher의 PIP 메시지</string>
     <string name="dan_pip_outside_title">플레이어 밖에서 PIP</string>
-    <string name="dan_pip_double_back_hint_enable">뒤로 버튼 두 번 누르기 – %2$s에서 %1$s 켜기</string>
-    <string name="dan_pip_enable_hint">%2$s에서 %1$s 켜기</string>
-    <string name="dan_pip_accessibility_fallback">접근성</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">뒤로 버튼을 빠르게 두 번 누르면 시스템 화면이나 다른 앱에 있을 때도 PIP 창 메뉴가 열립니다</string>
     <string name="direct_network_open">네트워크 직접 열기</string>
     <string name="direct_network_open_warning">파일 관리자가 로컬 프록시를 통해 동영상을 열면, 기존 네트워크 소스에서 실제 네트워크 위치를 인식해 대신 직접 재생합니다. 실험적 기능입니다.</string>
     <string name="remove_wallpaper">배경화면 삭제</string>
@@ -216,4 +211,24 @@
     <string name="dan_color_honey_yellow">꿀 노랑</string>
     <string name="dan_color_cafe_au_lait_beige">카페라테 베이지</string>
     <string name="dan_color_cappuccino_brown">카푸치노 갈색</string>
+    <string name="dan_subs_ignore_year">연도 무시</string>
+    <string name="dan_pip_control_title">외부 PIP 제어</string>
+    <string name="dan_pip_one_key_hint">%1$s 누르기</string>
+    <string name="dan_pip_fast_hint">빠르게 %1$s 누르기</string>
+    <string name="dan_pip_to_background">백그라운드</string>
+    <string name="dan_pip_exit_background_title">플레이어 밖에서는 백그라운드로 전환</string>
+    <string name="dan_pip_background_bar_title">백그라운드 표시줄</string>
+    <string name="dan_pip_ask_title">앱 밖에서 Picture in Picture</string>
+    <string name="dan_pip_ask_off">외부 PIP 사용 안 함</string>
+    <string name="dan_pip_ext_title">외부 PIP</string>
+    <string name="dan_pip_ext_full">전체</string>
+    <string name="dan_pip_ext_control">제어</string>
+    <string name="dan_pip_system_card">시스템 카드</string>
+    <string name="dan_pip_system_card_hint">시스템 카드에서 열기</string>
+    <string name="dan_pip_ask_background">외부 PIP 백그라운드로</string>
+    <string name="dan_pip_ask_command">외부 Picture in Picture 제어:</string>
+    <string name="dan_pip_ask_store">BACK 두 번 - Google Store 버전 (접근성 사용)</string>
+    <string name="dan_pip_ask_volume_note">(TV 또는 리모컨이 TV용으로 설정되지 않은 박스에 권장)</string>
+    <string name="dan_playlist_save_failure">재생목록을 저장하는 중 문제가 발생했습니다</string>
+    <string name="dan_announce_playback">시스템에 재생 알리기</string>
 </resources>

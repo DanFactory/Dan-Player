@@ -316,15 +316,15 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
                         pause()
                     // Dan (2026-12-12): pe TV / box, televizorul a trecut pe alta intrare HDMI si box-ul NU a intrat in
                     // standby (cel care intra, ex. Shield, inchide deja la ecran stins - closeForStandby) -> singurul semnal
-                    // e iesirea audio HDMI disparuta. Cu PIP deschis -> PIP inchis (ca la X). Verificat dupa 1,5 s (ruta audio
+                    // e iesirea audio HDMI disparuta. Cu PIP deschis (din 31.12 si in fundal) -> inchis (ca la X). Verificat dupa 1,5 s (ruta audio
                     // se schimba dupa semnal); daca HDMI e inca acolo (ex. s-au scos doar castile BT) -> ramane pauza.
-                    if (org.videolan.resources.AndroidDevices.isTv && isPlayingPopup) android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    if (danPlaysBehind()) android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
                         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
                         val hdmi = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any {
                             it.type == android.media.AudioDeviceInfo.TYPE_HDMI || it.type == android.media.AudioDeviceInfo.TYPE_HDMI_ARC
                                     || (android.os.Build.VERSION.SDK_INT >= 31 && it.type == android.media.AudioDeviceInfo.TYPE_HDMI_EARC)
                         }
-                        if (!hdmi && isPlayingPopup) closePopup()
+                        if (!hdmi && danPlaysBehind()) danCloseBehind()
                     }, 1500)
                 }
                 Intent.ACTION_HEADSET_PLUG -> if (detectHeadset && state != 0) {
@@ -348,6 +348,9 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         // Dan (2026-12-26): la pornirea fiecarui film - ca "Fara tranzitie"; bifa se aplica dupa ce filmul a mers cateva secunde
         if (event.type == MediaPlayer.Event.Opening) org.videolan.vlc.gui.video.PopupManager.danOpeningStart(this)
         else if (event.type == MediaPlayer.Event.TimeChanged) org.videolan.vlc.gui.video.PopupManager.danOpeningTime(this, event.timeChanged)
+        // Dan (2026-12-30): "fundal" s-a terminat - imaginea a revenit sau e alt film
+        if (danFundalKept && (event.type == MediaPlayer.Event.Vout && event.voutCount > 0 || event.type == MediaPlayer.Event.Opening
+                || event.type == MediaPlayer.Event.Stopped || event.type == MediaPlayer.Event.EndReached)) danKeepFundal(false)
         if (danReturnJumpAt > 0L && event.type == MediaPlayer.Event.Vout) {
             val dt = android.os.SystemClock.elapsedRealtime() - danReturnJumpAt
             if (dt >= 5000L) danReturnJumpAt = 0L
@@ -366,6 +369,13 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
                 org.videolan.vlc.util.DanMediaOpen.onPlaying()   // Dan (2026-12-25): wallpaper - inca 3 s fara reguli de oprire
                 danRememberVideoHdr()   // Dan (2026-12-13)
                 executeUpdate(true)
+                danBar?.updatePlayIcon()
+                if (danBringOnPlay) {   // Dan (2026-12-31)
+                    danBringOnPlay = false
+                    android.os.Handler(android.os.Looper.getMainLooper()).post { danRestoreFromBackground() }
+                }
+                if (danReturnWithPip) android.os.Handler(android.os.Looper.getMainLooper()).post { danReturnFromBackground() }   // Dan (2026-12-31)
+                if (AndroidDevices.isTv && (isPlayingPopup || playlistManager.danPipMinimized)) onNewPlayback()   // Dan (2026-12-30): "Deschide" din panoul sistemului = filmul de acum
                 lastTime = getTime()
                 audioFocusHelper.changeAudioFocus(true)
                 if (!wakeLock.isHeld) wakeLock.acquire()
@@ -380,6 +390,7 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
             MediaPlayer.Event.Paused -> {
                 if (BuildConfig.DEBUG) Log.i(TAG, "MediaPlayer.Event.Paused")
                 executeUpdate(true)
+                danBar?.updatePlayIcon()   // Dan (2026-12-31)
                 showNotification()
                 if (wakeLock.isHeld) wakeLock.release()
             }
@@ -418,8 +429,30 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     val sessionPendingIntent: PendingIntent
         get() {
             return when {
-                playlistManager.player.isVideoPlaying() -> {//PIP
+                // Dan (2026-12-29): telefon/tableta, film care merge doar cu sunetul -> ecranul e deschis DIRECT din notificare
+                // (Android 12+ nu lasa un ecran sa porneasca dintr-un broadcast de notificare)
+                danFilmAsSound() -> {
+                    val notificationIntent = Intent(this, StartActivity::class.java).setAction(DAN_ACTION_RESUME_FILM)
+                    PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                }
+                // Dan (2026-12-30): TV, "fundal" din meniul PIP -> tot un ecran deschis direct (nu o comanda, vezi mai jos)
+                AndroidDevices.isTv && playlistManager.danPipMinimized -> {
+                    val notificationIntent = Intent(this, StartActivity::class.java).setAction(DAN_ACTION_RESUME_FILM)
+                    PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                }
+                // telefon/tableta: muzica in lista ascunsa din PIP -> doar programul
+                !AndroidDevices.isTv && playlistManager.videoBackground && !canSwitchToVideo() ->
+                    PendingIntent.getActivity(this, 0, Intent(this, StartActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                // Dan (2026-12-30): TV, film in fereastra PIP -> mereu ecranul de film. La reluarea / schimbarea piesei fereastra e o
+                // clipa fara imagine, iar "Deschide" din panoul sistemului primea o comanda in locul ecranului si deschidea aplicatia.
+                // Dan (2026-12-30): melodia din PIP NU (suprafata ferestrei e legata si la muzica) - ea merge in playerul audio, mai jos
+                !danTvSong() && (playlistManager.player.isVideoPlaying() || danTvPopupFilm()) -> {//PIP
                     val notificationIntent = Intent(this, VideoPlayerActivity::class.java).apply { putExtra(VideoPlayerActivity.FROM_EXTERNAL, true) }
+                    PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                }
+                // Dan (2026-12-30): TV, orice altceva (muzica, film doar cu sunet) -> tot ecran intreg (danOpenFullScreen)
+                AndroidDevices.isTv -> {
+                    val notificationIntent = Intent(this, StartActivity::class.java).setAction(DAN_ACTION_RESUME_FILM)
                     PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 }
                 playlistManager.videoBackground || canSwitchToVideo() && !currentMediaHasFlag(MediaWrapper.MEDIA_FORCE_AUDIO) -> {//resume video playback
@@ -433,6 +466,12 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
                 }
             }
         }
+
+    /** Dan (2026-12-30): DOAR TV - piesa curenta e o melodie (stiuta ca sunet si fara pista video). */
+    fun danTvSong() = AndroidDevices.isTv && currentMediaWrapper?.type == MediaWrapper.TYPE_AUDIO && videoTracksCount == 0
+
+    private fun danTvPopupFilm() = AndroidDevices.isTv && isPlayingPopup && !currentMediaHasFlag(MediaWrapper.MEDIA_FORCE_AUDIO)
+            && (currentMediaWrapper?.type == MediaWrapper.TYPE_VIDEO || canSwitchToVideo())
 
     @Volatile
     private var isForeground = false
@@ -516,9 +555,36 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     @MainThread
     fun danResumeVideoFromBackground(): Boolean {
         val mw = currentMediaWrapper ?: return false
-        if (mw.type != MediaWrapper.TYPE_VIDEO || hasVideoToShow) return false
+        if (hasVideoToShow) return false
+        // Dan (2026-12-29): telefon/tableta - si streamurile cu imagine ascunse cu linia din PIP
+        if (mw.type != MediaWrapper.TYPE_VIDEO && (!playlistManager.danPipMinimized || !canSwitchToVideo())) return false
         mw.removeFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
         return switchToVideo()
+    }
+
+    /** Dan (2026-12-30): DOAR TV, "Deschide" din panoul sistemului -> MEREU ecran intreg, indiferent de stare (PIP, "fundal",
+     *  pauza, film sau muzica). false = nu se reda nimic (programul porneste ca de obicei).
+     *  [outside] = ai venit din afara programului: BACK te duce inapoi acolo, nu in Home-ul Dan Player. */
+    @MainThread
+    fun danOpenFullScreen(outside: Boolean = !org.videolan.tools.isAppStarted()): Boolean {
+        if (!AndroidDevices.isTv || !hasMedia()) return false
+        if (isPlayingPopup && hasVideoToShow) {
+            danExpandPopup()   // isi retine singur de unde ai venit
+            return true
+        }
+        if (danResumeVideoFromBackground()) {
+            markPlayerOrigin(outside)   // citit de player la creare, dupa ce se termina apelul de aici
+            return true
+        }
+        val screen = if (hasVideoToShow) Intent(this, VideoPlayerActivity::class.java)
+        else {
+            closePopupForAudioPlayer()
+            Intent().setClassName(this, org.videolan.resources.TV_AUDIOPLAYER_ACTIVITY)
+                    .putExtra(org.videolan.resources.EXTRA_DAN_FROM_OUTSIDE, outside)
+        }
+        danOwnLaunchAt = android.os.SystemClock.uptimeMillis()   // nu e iesire din program
+        startActivity(screen.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        return true
     }
 
     val album: String?
@@ -1016,6 +1082,7 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         serviceFlow.value = null
         dispatcher.onServicePreSuperOnDestroy()
         PlaylistManager.playingState.value = false
+        danStopBackgroundKeys()   // Dan (2026-12-31): bara de fundal nu ramane pe ecran
         super.onDestroy()
         browserCallback.removeCallbacks()
         if (!settings.getBoolean(AUDIO_RESUME_PLAYBACK, true)) (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancel(NotificationIds.PLAYBACK.id)
@@ -1137,7 +1204,8 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     private fun showNotificationInternal() {
-        if (!AndroidDevices.isAndroidTv && Settings.showTvUi) return
+        // Dan (2026-12-29): telefon/tableta au notificarea de redare; box-urile fara Android TV raman ca inainte
+        if (!AndroidDevices.isAndroidTv && AndroidDevices.isTv && Settings.showTvUi) return
         if (isPlayingPopup || !hasRenderer() && isVideoPlaying) {
             hideNotificationInternal(true)
             return
@@ -1274,7 +1342,7 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         }
     }
 
-    /** Dan (2026-11-22): folosit si de DanPipAccessibilityService la iesirea pe canale TV / HDMI. */
+    /** Dan (2026-11-22): folosit si de DanPipAccessibilityService (modulul optional application/pip-accessibility) la iesirea pe canale TV / HDMI. */
     fun closeForStandby() {
         if (isPlayingPopup) closePopup()
         else if (hasMedia()) stop()
@@ -1413,6 +1481,12 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         if (this@PlaybackService::mediaSession.isInitialized) mediaSession.setMetadata(bob)
     }
 
+    /** Dan (2026-12-29): bifa "Anunt catre sistem redare" (doar TV; in rest se anunta mereu). */
+    fun danAnnounces() = !AndroidDevices.isAndroidTv || settings.getBoolean(org.videolan.tools.KEY_DAN_ANNOUNCE_PLAYBACK, true)
+
+    /** Bifa schimbata in timpul redarii: anuntul se reface pe loc. */
+    fun danAnnounceChanged() = publishState()
+
     private fun publishState(position: Long? = null) {
         if (!this::mediaSession.isInitialized) return
         if (AndroidDevices.isAndroidTv) scheduler.cancelAction(END_MEDIASESSION)
@@ -1438,7 +1512,9 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
                 }
             }
         }
-        pscb.setState(state, time, if (isPaused) 0f else playlistManager.player.getRate())
+        // Dan (2026-12-29): "Anunt catre sistem redare" debifat -> sistemul primeste "pauza" cat filmul merge (redarea neatinsa); starea adevarata ramane [state]
+        if (state == PlaybackStateCompat.STATE_PLAYING && !danAnnounces()) pscb.setState(PlaybackStateCompat.STATE_PAUSED, time, 0f)
+        else pscb.setState(state, time, if (isPaused) 0f else playlistManager.player.getRate())
         pscb.setActiveQueueItemId(playlistManager.currentIndex.toLong())
         val repeatType = PlaylistManager.repeating.value
         val podcastMode = isPodcastMode
@@ -1901,6 +1977,7 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         playlistManager.saveMediaMeta()
         showWithoutParse(index, true)
         showPopup()
+        popupManager?.danSoundCoverFromFull()   // Dan (2026-12-30): telefon/tableta
     }
 
     /** Dan (2026-12-01): PIP View "separat" - fereastra inchisa si filmul redeschis DIRECT in PIP (ca din playlist). */
@@ -1918,6 +1995,190 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         PopupManager.danKeepOldWindow = true   // Dan (2026-12-06): fereastra veche (neagra) ramane pana se deseneaza cea noua
         removePopup()
         showPopupOverCurrent()
+    }
+
+    /** Dan (2026-12-29): telefon/tableta - film (sau stream cu imagine) care merge acum doar cu sunetul. */
+    private fun danFilmAsSound(): Boolean {
+        if (AndroidDevices.isTv || playlistManager.player.isVideoPlaying()) return false
+        val mw = playlistManager.getCurrentMedia() ?: return false
+        return if (mw.type == MediaWrapper.TYPE_VIDEO) playlistManager.videoBackground || !mw.hasFlag(MediaWrapper.MEDIA_FORCE_AUDIO)
+        else playlistManager.danPipMinimized && canSwitchToVideo()
+    }
+
+    private var danKeepForeground = false
+
+    /** Dan (2026-12-29): PIP-ul isi scoate notificarea. true = NU o opri (linia din PIP: notificarea de redare ii ia locul). */
+    fun danPopupForegroundEnds(): Boolean {
+        if (AndroidDevices.isTv && !danKeepForeground) return false   // Dan (2026-12-30): TV doar la "fundal" din meniu
+        isForeground = danKeepForeground
+        return danKeepForeground
+    }
+
+    /** Dan (2026-12-30): DOAR TV, "fundal" - motorul pastreaza filmul (comprimat) de la ultimul cadru-cheie; la revenire
+     *  sunetul nu se taie (fara salt pe loc) si imaginea porneste de acolo. */
+    var danFundalKept = false
+        private set
+
+    private fun danKeepFundal(on: Boolean) {
+        danFundalKept = on
+        val player = mediaplayer
+        player.danNoJumpOnReturn = on
+        (player.libVLC as? org.videolan.libvlc.LibVLC)?.danSetGopBg(on)
+    }
+
+    /** codecurile la care motorul recunoaste cadrul-cheie (es_out.c DanGopIsKey); celelalte -> saltul pe loc, ca inainte */
+    private fun danFundalCodec(): Boolean {
+        val codec = (mediaplayer.currentVideoTrack as? IMedia.VideoTrack)?.codec ?: return false
+        return listOf("H264", "HEVC", "AV1", "VP9", "MPEG-1/2").any { codec.contains(it, true) }
+    }
+
+    /**
+     * Dan (2026-12-29): DOAR telefon/tableta - linia din dreapta sus a ferestrei PIP: fereastra dispare, imaginea se opreste,
+     * sunetul continua (ca modul Fundal). Si piesele urmatoare merg doar cu sunet, pana la revenirea din "Acum se reda" /
+     * notificare.
+     * Dan (2026-12-30): si pe TV, butonul "fundal" din meniul PIP - aceeasi stare ca modul Fundal de la BACK din player.
+     */
+    @MainThread
+    fun danMinimizePopup() {
+        if (!isPlayingPopup) return
+        val mw = currentMediaWrapper ?: return
+        val film = mw.type == MediaWrapper.TYPE_VIDEO || canSwitchToVideo()
+        playlistManager.danMinimizePip()
+        if (film) {
+            if (AndroidDevices.isTv && isPlaying && danFundalCodec()) danKeepFundal(true)   // inainte de oprirea pistei video
+            mw.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
+            // inainte de inchiderea ferestrei: altfel PIP SDR reporneste imaginea la iesire
+            playlistManager.setVideoTrackEnabled(false)
+        }
+        val keys = popupManager
+        danKeepForeground = true
+        removePopup()
+        danKeepForeground = false
+        if (AndroidDevices.isTv && keys != null) danStartBackgroundKeys(keys)
+        danReturnJumpAt = 0L
+        if (film) showWithoutParse(currentMediaPosition)
+        else showNotification()
+        onNewPlayback()
+    }
+
+    /** Dan (2026-12-31): "Iesire extern in fundal" - iesirea din program de pe ecranul intreg: aceeasi stare ca butonul "fundal",
+     *  direct, fara sa apara fereastra PIP. [returnWithPip] = la intoarcerea in program revine PIP-ul; modul "Fundal" (Mod fundal/PIP)
+     *  ramane pe sunet, ca pana acum. */
+    @MainThread
+    fun danFullToBackground(returnWithPip: Boolean) {
+        if (isPlayingPopup) return
+        val mw = currentMediaWrapper ?: return
+        playlistManager.saveMediaMeta()
+        playlistManager.danMinimizePip()
+        if (isPlaying && danFundalCodec()) danKeepFundal(true)   // inainte de oprirea pistei video
+        mw.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
+        playlistManager.setVideoTrackEnabled(false)
+        mediaplayer.detachViews()
+        danStartBackgroundKeys(popupManager ?: PopupManager(this))
+        danReturnWithPip = returnWithPip
+        danReturnJumpAt = 0L
+        showWithoutParse(currentMediaPosition)
+        onNewPlayback()
+    }
+
+    /* Dan (2026-12-30): TV, "fundal" - tasta aleasa in "Control PIP extern" (MUTE / VOLUME) aduce PIP-ul inapoi, din afara
+     * programului. Vezi PopupManager.danListenInBackground. */
+    private var danBackgroundKeys: PopupManager? = null
+    /** Dan (2026-12-31): sunetul singur vine din bifa "Iesire extern in fundal" -> la intoarcerea in program revine PIP-ul.
+     *  Dupa butonul "fundal" nu (ramane pe sunet). */
+    private var danReturnWithPip = false
+    private val danBackgroundKeysObserver = LifecycleEventObserver { _, event ->
+        if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_START) {
+            danBackgroundKeys?.danForegroundChanged()
+            danPostBar()
+        }
+    }
+
+    /* Dan (2026-12-31): banda PIP ramane sus cat redarea merge in fundal in afara programului (DanBackgroundBar). */
+    private var danBar: org.videolan.vlc.gui.video.DanBackgroundBar? = null
+    private var danBringOnPlay = false
+    val danBarMenuOpen: Boolean
+        get() = danBar?.menuOpen == true
+
+    /** true = butoanele barei s-au deschis; false = fara bara (nu e Google TV) */
+    fun danOpenBarMenu(): Boolean {
+        val bar = danBar ?: return false
+        bar.openMenu()
+        return true
+    }
+
+    fun danCloseBarMenu() { danBar?.closeMenu() }
+
+    private fun danPostBar() { android.os.Handler(android.os.Looper.getMainLooper()).post { danUpdateBar() } }
+
+    private fun danUpdateBar() {
+        val keys = danBackgroundKeys
+        val wanted = keys != null && AndroidDevices.isTv && !danNoPipOutside()
+                && org.videolan.vlc.gui.video.DanBackgroundBar.enabled(this)
+                && !ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                && org.videolan.vlc.util.Permissions.canDrawOverlays(this) && keys.danBarHint() != null
+        if (wanted == (danBar != null)) return
+        if (!wanted) {
+            danRemoveBar()
+            return
+        }
+        val width = if (lastBoxWidthPx > 0) lastBoxWidthPx + 2 * PopupLayout.FRAME_SIDE else resources.getDimensionPixelSize(R.dimen.video_pip_width)
+        org.videolan.vlc.gui.video.DanBackgroundBar(this, keys!!, width).let { if (it.show()) danBar = it }
+    }
+
+    private fun danRemoveBar() {
+        val bar = danBar ?: return
+        if (bar.menuOpen) danBackgroundKeys?.hideMenu()   // sunetul oprit de MUTE revine
+        danBar = null
+        bar.remove()
+    }
+
+    /** Butonul de ecran complet din bara: prima apasare aduce doar PIP-ul. Pe pauza: porneste redarea si PIP-ul vine odata cu ea. */
+    fun danBringPipFromBar() {
+        if (isPlaying) danRestoreFromBackground()
+        else {
+            danBringOnPlay = true
+            play()
+        }
+    }
+
+    private fun danStartBackgroundKeys(keys: PopupManager) {
+        danStopBackgroundKeys()
+        danBackgroundKeys = keys
+        keys.danListenInBackground()
+        ProcessLifecycleOwner.get().lifecycle.addObserver(danBackgroundKeysObserver)
+        danPostBar()
+    }
+
+    /** "fundal" s-a terminat, oricum (film nou, oprire, ecran intreg, PIP revenit) - chemat si de PlaylistManager. */
+    fun danStopBackgroundKeys() {
+        danReturnWithPip = false
+        danBringOnPlay = false
+        danRemoveBar()
+        val keys = danBackgroundKeys ?: return
+        danBackgroundKeys = null
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(danBackgroundKeysObserver)
+        keys.danStopListeningInBackground()
+    }
+
+    @MainThread
+    fun danRestoreFromBackground() { if (!danNoPipOutside()) danBringPopupBack(true) }
+
+    /** Dan (2026-12-31): inapoi in program dupa "Iesire extern in fundal" -> PIP-ul revine, la locul ecranului din fata. Film pus pe
+     *  pauza cat erai afara: revine cand porneste iar (Event.Playing). */
+    @MainThread
+    fun danReturnFromBackground() { if (danReturnWithPip && danPageTakesPip) danBringPopupBack(false) }
+
+    private fun danBringPopupBack(outside: Boolean) {
+        if (isPlayingPopup || !playlistManager.danPipMinimized || !hasMedia() || !isPlaying || isVideoPlaying) return
+        if (!org.videolan.vlc.util.Permissions.canDrawOverlays(this)) return
+        val film = currentMediaWrapper?.type == MediaWrapper.TYPE_VIDEO || canSwitchToVideo()
+        playlistManager.danEndMinimized()   // opreste si ascultarea tastelor
+        if (outside) rememberPopupAnchor(PopupLayout.ANCHOR_BOTTOM_RIGHT, 0)
+        showPopupOverCurrent()
+        if (outside) popupManager?.danLeaveToCorner()
+        if (!film) popupManager?.updateAudioCover()
+        onNewPlayback()
     }
 
     @MainThread
@@ -1949,6 +2210,21 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     @MainThread
     fun closePopup() {
         popupManager?.close()
+    }
+
+    /** Dan (2026-12-31): TV / box, se reda "in spate": fereastra PIP, "fundal" (cu sau fara bara) sau orice sunet cu programul iesit din
+     *  fata. Ecranul intreg si playerul audio deschis nu intra aici. */
+    fun danPlaysBehind(): Boolean = AndroidDevices.isTv && (isPlayingPopup || hasMedia() && !isVideoPlaying
+            && (playlistManager.danPipMinimized || !ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)))
+
+    /** Dan (2026-12-31): alt video / alta muzica a pornit in sistem sau televizorul a trecut pe alta intrare -> redarea din spate se
+     *  INCHIDE, ca la X (pozitia salvata), nu ramane pe pauza. */
+    @MainThread
+    fun danCloseBehind() {
+        val keys = danBackgroundKeys
+        if (isPlayingPopup) closePopup()
+        else if (keys != null) keys.danBarStop()
+        else stop()
     }
 
     /** Dan (2026-12-12): filmul din fereastra PIP pe ecran intreg (ca butonul de extindere). */
@@ -1992,6 +2268,21 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
      * History (calculata de apelant, care are resursele randului).
      * Pe telefon/tableta se aplica doar prima data - vezi PopupLayout.setAnchor().
      */
+    /** Dan (2026-12-29): iesire din program - PIP-ul se stinge odata cu interfata (vezi PopupLayout.danLeaving). Android
+     *  anunta la fel si cand programul isi porneste singur un ecran (danOwnLaunchAt) -> nu conteaza. */
+    @MainThread
+    fun danPopupLeaving() {
+        if (!isPlayingPopup || danNoPipOutside()) return
+        if (android.os.SystemClock.uptimeMillis() - danOwnLaunchAt < 1500L) return
+        (popupManager?.danRoot() as? org.videolan.vlc.gui.view.PopupLayout)?.danLeaving(DAN_LEAVE_DELAY_MS)
+    }
+
+    /** Un ecran al nostru a aparut: nu era iesire. */
+    @MainThread
+    fun danPopupStaying() {
+        (popupManager?.danRoot() as? org.videolan.vlc.gui.view.PopupLayout)?.danCancelLeaving()
+    }
+
     /** Dan (2026-11-29): pagina noua in fata - fereastra PIP sare direct la locul ei (vezi PopupLayout.danPageEntered). */
     @MainThread
     fun danPopupPageEntered() {
@@ -2066,10 +2357,28 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     fun danNoPipOutside(): Boolean = AndroidDevices.isTv && settings.getBoolean(org.videolan.tools.POPUP_FORCE_LEGACY, true)
             && !settings.getBoolean(org.videolan.tools.KEY_DAN_PIP_OUTSIDE, true)
 
+    /** Dan (2026-12-31): bifa "Iesire extern in fundal" (TV / box, PIP-ul propriu, "PIP in afara playerului" pornit).
+     *  Filmul deschis DIN ALTA aplicatie nu intra aici: acolo PIP-ul se cere din meniul playerului. */
+    fun danExitToBackground(): Boolean = settings.getBoolean(org.videolan.tools.KEY_DAN_PIP_EXIT_BACKGROUND, false) && danFundalWithKeys()
+
+    /** Dan (2026-12-31): filmul trecut in fundal poate avea bara si tasta din "Control PIP extern" (si modul "Fundal"). */
+    fun danFundalWithKeys(): Boolean = AndroidDevices.isTv && settings.getBoolean(org.videolan.tools.POPUP_FORCE_LEGACY, true)
+            && settings.getBoolean(org.videolan.tools.KEY_DAN_PIP_OUTSIDE, true)
+            && currentMediaWrapper?.let { it.hasFlag(MediaWrapper.MEDIA_DIRECT_NETWORK_OPEN)
+                    || it.hasFlag(MediaWrapper.MEDIA_EXTERNAL_FALLBACK_OPEN) } == false
+
     // Dan (2026-09-20) - vezi showPopup()
     private val popupBackgroundObserver = LifecycleEventObserver { _, event ->
-        if (event == Lifecycle.Event.ON_STOP && !danClosePopupOutside()) {
+        if (event == Lifecycle.Event.ON_STOP && danExitToBackground())   // Dan (2026-12-31)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                if (!isPlayingPopup || ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@post
+                popupManager?.hideMenu()
+                danMinimizePopup()
+                danReturnWithPip = danBackgroundKeys != null
+            }
+        else if (event == Lifecycle.Event.ON_STOP && !danClosePopupOutside()) {
             rememberPopupAnchor(PopupLayout.ANCHOR_BOTTOM_RIGHT, 0)
+            if (!AndroidDevices.isTv) setPopupHiddenForMenu(false)   // Dan (2026-12-29): in afara programului se vede mereu
             popupManager?.danLeaveToCorner()   // Dan (2026-12-26): dintr-o data, fara alunecare
         }
         // Dan (2026-12-25): mesajul de sub PIP - "apasa HOME" doar in afara playerului (dupa ce starea s-a schimbat)
@@ -2150,8 +2459,12 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     /** Inainte de deschiderea playerului audio: inchide fereastra, daca e deschisa, si tine minte. */
     @MainThread
     fun closePopupForAudioPlayer() {
-        if (!isPlayingPopup) return
-        removePopup()
+        if (AndroidDevices.isTv && !isPlayingPopup && playlistManager.danPipMinimized)
+            playlistManager.danEndMinimized()   // Dan (2026-12-30): piesa audio din "fundal" -> la iesirea din playerul audio revine PIP-ul
+        else {
+            if (!isPlayingPopup) return
+            removePopup()
+        }
         popupClosedForAudioPlayer = true
         // Home de pe telecomanda: semnalul de iesire REALA a aplicatiei in fundal (acelasi ca la
         // fereastra, popupBackgroundObserver) - nu si deschiderea unui alt ecran al aplicatiei.
@@ -2174,6 +2487,12 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
         ProcessLifecycleOwner.get().lifecycle.removeObserver(audioPlayerBackgroundObserver)
         if (leaving && danNoPipOutside()) return   // Dan (2026-12-25): muzica merge mai departe, fara fereastra
         if (isPlayingPopup || !hasMedia() || !isPlaying || isVideoPlaying) return
+        if (leaving && danExitToBackground()) {   // Dan (2026-12-31): doar sunetul, fara fereastra; tasta aleasa o aduce
+            playlistManager.danMinimizePip()
+            danStartBackgroundKeys(popupManager ?: PopupManager(this))
+            danReturnWithPip = true
+            return
+        }
         if (!org.videolan.vlc.util.Permissions.canDrawOverlays(this)) return
         showPopupOverCurrent()
         // Poza piesei se pune de obicei la Event.Playing; aici piesa se reda deja, deci evenimentul
@@ -2474,6 +2793,16 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     }
 
     companion object {
+        /** Dan (2026-12-29): telefon/tableta - ecranul din fata ascunde PIP-ul (pus de BaseTvActivity.onResume; pe TV mereu false) */
+        var danTouchPageHidesPip = false
+        /** Dan (2026-12-29): notificarea de redare pe telefon/tableta -> filmul revine cu imagine (StartActivity) */
+        const val DAN_ACTION_RESUME_FILM = "dan.resume.film"
+        /** Dan (2026-12-29): de la HOME pana se stinge PIP-ul - cat dispare interfata (vezi PopupLayout.danLeaving) */
+        private const val DAN_LEAVE_DELAY_MS = 450L
+        /** Ultima pornire a unui ecran al programului (uptimeMillis) */
+        @Volatile var danOwnLaunchAt = 0L
+        /** Dan (2026-12-31): in fata e un ecran TV al nostru pe care sta PIP-ul (pus de BaseTvActivity) */
+        @Volatile var danPageTakesPip = false
         /** Dan (2026-11-21): boxul TV a intrat in standby - ecranele TV se inchid (BaseTvActivity). */
         const val ACTION_DAN_CLOSE_APP = "org.videolan.vlc.DAN_CLOSE_APP"
         val serviceFlow = MutableStateFlow<PlaybackService?>(null)

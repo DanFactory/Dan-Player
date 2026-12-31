@@ -169,7 +169,7 @@ class PreferencesImageHw : BasePreferenceFragment(), SharedPreferences.OnSharedP
         ImageSettingsPresets.resetHwImage(sp)
         findPreference<CheckBoxPreference>("hw_image_engine")?.isChecked = false
         findPreference<CheckBoxPreference>("hw_force_4k")?.isChecked = false
-        findPreference<SeekBarPreference>("hw_max_res")?.value = org.videolan.tools.DAN_MAX_RES.lastIndex
+        findPreference<SeekBarPreference>("hw_max_res")?.value = 0
         danAppliedRes = 1080
         findPreference<SeekBarPreference>("hw_image_brightness")?.value = 100
         findPreference<SeekBarPreference>("hw_image_contrast")?.value = 100

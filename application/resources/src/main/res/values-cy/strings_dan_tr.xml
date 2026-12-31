@@ -387,11 +387,6 @@
     <string name="dan_block_protection_msg">Mae’r diogelwch rhag chwalu wedi atal y cyfrwng</string>
     <string name="dan_pip_center_msg_title">Neges PIP yn Google Launcher</string>
     <string name="dan_pip_outside_title">PIP y tu allan i\'r chwaraewr</string>
-    <string name="dan_pip_double_back_hint_enable">pwyso BACK ddwywaith – galluogi %1$s yn %2$s</string>
-    <string name="dan_pip_enable_hint">galluogi %1$s yn %2$s</string>
-    <string name="dan_pip_accessibility_fallback">hygyrchedd</string>
-    <string name="dan_pip_accessibility_label">PIP Dan player</string>
-    <string name="dan_pip_accessibility_description">Mae pwyso BACK ddwywaith yn gyflym yn agor dewislen ffenestr PIP hyd yn oed pan wyt yn rhyngwyneb y system neu mewn ap arall</string>
     <string name="persistent_incognito_mode">Modd incognito parhaol</string>
     <string name="persistent_incognito_mode_summary">Cadw\'r modd incognito wedi\'i alluogi hyd yn oed os ailgychwynnir yr ap</string>
     <string name="include_logs">Cynnwys dy logiau</string>
@@ -890,4 +885,24 @@
     <string name="dan_color_honey_yellow">Melyn mêl</string>
     <string name="dan_color_cafe_au_lait_beige">Llwydfelyn coffi llaeth</string>
     <string name="dan_color_cappuccino_brown">Brown cappuccino</string>
+    <string name="dan_subs_ignore_year">Anwybyddu\'r flwyddyn</string>
+    <string name="dan_pip_control_title">Rheolaeth PIP allanol</string>
+    <string name="dan_pip_one_key_hint">Pwyso %1$s</string>
+    <string name="dan_pip_fast_hint">Pwyso\'n gyflym %1$s</string>
+    <string name="dan_pip_to_background">cefndir</string>
+    <string name="dan_pip_exit_background_title">Gadael i\'r cefndir y tu allan i\'r chwaraewr</string>
+    <string name="dan_pip_background_bar_title">Bar cefndir</string>
+    <string name="dan_pip_ask_title">Picture in Picture y tu allan i\'r ap</string>
+    <string name="dan_pip_ask_off">PIP allanol wedi\'i analluogi</string>
+    <string name="dan_pip_ext_title">PIP allanol</string>
+    <string name="dan_pip_ext_full">Llawn</string>
+    <string name="dan_pip_ext_control">Rheoli</string>
+    <string name="dan_pip_system_card">Cerdyn y system</string>
+    <string name="dan_pip_system_card_hint">Agor o gerdyn y system</string>
+    <string name="dan_pip_ask_background">PIP allanol yn y cefndir</string>
+    <string name="dan_pip_ask_command">Rheoli Picture in Picture allanol:</string>
+    <string name="dan_pip_ask_store">BACK dwbl - fersiwn Google Store (drwy hygyrchedd)</string>
+    <string name="dan_pip_ask_volume_note">(argymhellir ar gyfer teledu neu flychau nad yw eu teclyn wedi\'i osod ar gyfer y teledu)</string>
+    <string name="dan_playlist_save_failure">Aeth rhywbeth o\'i le wrth gadw\'r rhestr chwarae</string>
+    <string name="dan_announce_playback">Cyhoeddi\'r chwarae i\'r system</string>
 </resources>

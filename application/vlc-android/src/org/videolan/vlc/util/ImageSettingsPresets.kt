@@ -30,7 +30,7 @@ object ImageSettingsPresets {
      *  tarie generala 0, MPEG-4 = 2, MPEG-1/2 = 2, algoritm "sigma". */
     fun resetSwImage(sp: SharedPreferences) = sp.edit {
         putBoolean("sw_force_4k", false)
-        putInt("sw_max_res", org.videolan.tools.DAN_MAX_RES.lastIndex)
+        putInt("sw_max_res", 0)
         putBoolean("video_filter_adjust", false)
         putInt("image_adjust_brightness", 100)
         putInt("image_adjust_contrast", 100)
@@ -79,7 +79,7 @@ object ImageSettingsPresets {
     fun resetHwImage(sp: SharedPreferences) = sp.edit {
         putBoolean("hw_image_engine", false)
         putBoolean("hw_force_4k", false)
-        putInt("hw_max_res", org.videolan.tools.DAN_MAX_RES.lastIndex)
+        putInt("hw_max_res", 0)
         putInt("hw_image_brightness", 100)
         putInt("hw_image_contrast", 100)
         putInt("hw_image_saturation", 100)

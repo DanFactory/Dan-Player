@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dan (2026-12-28): "Control PIP extern" - optiunile se adauga din cod (PreferencesPipControl) -->
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+                                      xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Dan (2026-12-29): mutata aici din "Mod fundal/PIP"; aceeasi cheie -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="dan_pip_outside_player"
+            android:title="@string/dan_pip_outside_title"/>
+    <!-- Dan (2026-12-31): la iesirea din program ramane doar sunetul; tasta de mai jos readuce PIP-ul -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:defaultValue="false"
+            android:key="dan_pip_exit_background"
+            android:title="@string/dan_pip_exit_background_title"/>
+    <!-- Dan (2026-12-31): banda de sus cat redarea merge in fundal in afara programului; implicitul depinde de box (PreferencesPipControl) -->
+    <CheckBoxPreference
+            app:singleLineTitle="false"
+            android:key="dan_pip_bar"
+            android:title="@string/dan_pip_background_bar_title"/>
+</androidx.preference.PreferenceScreen>

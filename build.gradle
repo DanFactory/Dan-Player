@@ -45,7 +45,7 @@ ext {
     appId = "ro.dan.player"  // Dan (2026-12-16): ID propriu (fost org.videolan.danplayer) - nu se mai schimba dupa publicarea in Google Play
     versionCode = 3070100
     vlcMajorVersion = project.hasProperty('forceVlc4') && project.getProperty('forceVlc4') ? 4 : 3
-    danVersionName = 'V1'   // Dan (2026-12-26): versiunea Dan player (Android, Google Play, numele APK-ului); versionName de mai jos = versiunea VLC de baza
+    danVersionName = 'V1.60'   // Dan (2026-12-26): versiunea Dan player (Android, Google Play, numele APK-ului); versionName de mai jos = versiunea VLC de baza
     versionName = vlcMajorVersion == 3 ? '3.7.1' : '4.0.0-preview - ' + versionCode
     remoteAccessVersion = '0.17.0'
     libvlcVersion = vlcMajorVersion == 3 ? '3.7.0' :'4.0.0-eap24'

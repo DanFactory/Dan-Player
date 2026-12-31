@@ -59,11 +59,6 @@
     <string name="dan_block_protection_msg">Η προστασία από κατάρρευση σταμάτησε το πολυμέσο</string>
     <string name="dan_pip_center_msg_title">Μήνυμα PIP στο Google Launcher</string>
     <string name="dan_pip_outside_title">PIP εκτός της εφαρμογής αναπαραγωγής</string>
-    <string name="dan_pip_double_back_hint_enable">πατήστε δύο φορές πίσω – ενεργοποιήστε το %1$s στο %2$s</string>
-    <string name="dan_pip_enable_hint">ενεργοποιήστε το %1$s στο %2$s</string>
-    <string name="dan_pip_accessibility_fallback">προσβασιμότητα</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Το γρήγορο διπλό πάτημα του ΠΙΣΩ ανοίγει το μενού του παραθύρου PIP ακόμη και όταν βρίσκεστε στο περιβάλλον του συστήματος ή σε άλλη εφαρμογή</string>
     <string name="direct_network_open">Άμεσο άνοιγμα δικτύου</string>
     <string name="direct_network_open_warning">Όταν ένας διαχειριστής αρχείων ανοίγει βίντεο μέσω τοπικού διαμεσολαβητή, επιχειρείται η αναγνώριση της πραγματικής θέσης δικτύου (από τις υπάρχουσες πηγές δικτύου σας) και η άμεση αναπαραγωγή του. Πειραματικό.</string>
     <string name="ra_output">Έξοδος ήχου</string>
@@ -228,4 +223,24 @@
     <string name="dan_color_honey_yellow">Κίτρινο του μελιού</string>
     <string name="dan_color_cafe_au_lait_beige">Μπεζ καφέ με γάλα</string>
     <string name="dan_color_cappuccino_brown">Καφέ καπουτσίνο</string>
+    <string name="dan_subs_ignore_year">Παράβλεψη έτους</string>
+    <string name="dan_pip_control_title">Εξωτερικός έλεγχος PIP</string>
+    <string name="dan_pip_one_key_hint">Πατήστε %1$s</string>
+    <string name="dan_pip_fast_hint">Πατήστε γρήγορα %1$s</string>
+    <string name="dan_pip_to_background">παρασκήνιο</string>
+    <string name="dan_pip_exit_background_title">Έξοδος στο παρασκήνιο εκτός της εφαρμογής αναπαραγωγής</string>
+    <string name="dan_pip_background_bar_title">Γραμμή παρασκηνίου</string>
+    <string name="dan_pip_ask_title">Picture in Picture εκτός της εφαρμογής</string>
+    <string name="dan_pip_ask_off">Εξωτερικό PIP απενεργοποιημένο</string>
+    <string name="dan_pip_ext_title">Εξωτερικό PIP</string>
+    <string name="dan_pip_ext_full">Πλήρες</string>
+    <string name="dan_pip_ext_control">Έλεγχος</string>
+    <string name="dan_pip_system_card">Κάρτα συστήματος</string>
+    <string name="dan_pip_system_card_hint">Άνοιγμα από την κάρτα συστήματος</string>
+    <string name="dan_pip_ask_background">Εξωτερικό PIP στο παρασκήνιο</string>
+    <string name="dan_pip_ask_command">Έλεγχος εξωτερικού Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Διπλό BACK - έκδοση Google Store (μέσω προσβασιμότητας)</string>
+    <string name="dan_pip_ask_volume_note">(συνιστάται για TV ή συσκευές με τηλεχειριστήριο που δεν έχει ρυθμιστεί για την TV)</string>
+    <string name="dan_playlist_save_failure">Κάτι πήγε στραβά κατά την αποθήκευση της λίστας αναπαραγωγής</string>
+    <string name="dan_announce_playback">Ανακοίνωση αναπαραγωγής στο σύστημα</string>
 </resources>

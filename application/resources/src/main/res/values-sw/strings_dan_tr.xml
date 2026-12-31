@@ -234,11 +234,6 @@
     <string name="dan_block_protection_msg">Ulinzi dhidi ya hitilafu umesimamisha media</string>
     <string name="dan_pip_center_msg_title">Ujumbe wa PIP kwenye Google Launcher</string>
     <string name="dan_pip_outside_title">PIP nje ya kichezaji</string>
-    <string name="dan_pip_double_back_hint_enable">bonyeza mara mbili kitufe cha nyuma – washa %1$s katika %2$s</string>
-    <string name="dan_pip_enable_hint">washa %1$s katika %2$s</string>
-    <string name="dan_pip_accessibility_fallback">ufikivu</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Kubonyeza mara mbili kitufe cha nyuma haraka kunafungua menyu ya dirisha la PIP hata ukiwa kwenye kiolesura cha mfumo au kwenye programu nyingine</string>
     <string name="persistent_incognito_mode">Hali ya incognito ya kudumu</string>
     <string name="persistent_incognito_mode_summary">Endelea kuweka hali ya incognito hata programu ikianzishwa upya</string>
     <string name="include_logs">Jumuisha kumbukumbu zako</string>
@@ -581,4 +576,24 @@
     <string name="dan_color_honey_yellow">Njano ya asali</string>
     <string name="dan_color_cafe_au_lait_beige">Hudhurungi ya kahawa na maziwa</string>
     <string name="dan_color_cappuccino_brown">Kahawia ya kapuchino</string>
+    <string name="dan_subs_ignore_year">Puuza mwaka</string>
+    <string name="dan_pip_control_title">Udhibiti wa nje wa PIP</string>
+    <string name="dan_pip_one_key_hint">Bonyeza %1$s</string>
+    <string name="dan_pip_fast_hint">Bonyeza haraka %1$s</string>
+    <string name="dan_pip_to_background">chinichini</string>
+    <string name="dan_pip_exit_background_title">Toka kwenda usuli nje ya kichezaji</string>
+    <string name="dan_pip_background_bar_title">Upau wa usuli</string>
+    <string name="dan_pip_ask_title">Picture in Picture nje ya programu</string>
+    <string name="dan_pip_ask_off">PIP ya nje imezimwa</string>
+    <string name="dan_pip_ext_title">PIP ya nje</string>
+    <string name="dan_pip_ext_full">Kamili</string>
+    <string name="dan_pip_ext_control">Udhibiti</string>
+    <string name="dan_pip_system_card">Kadi ya mfumo</string>
+    <string name="dan_pip_system_card_hint">Fungua kutoka kadi ya mfumo</string>
+    <string name="dan_pip_ask_background">PIP ya nje kwenye usuli</string>
+    <string name="dan_pip_ask_command">Dhibiti Picture in Picture ya nje:</string>
+    <string name="dan_pip_ask_store">BACK mara mbili - toleo la Google Store (kupitia ufikivu)</string>
+    <string name="dan_pip_ask_volume_note">(inapendekezwa kwa TV au visanduku ambavyo rimoti yake haijawekwa kwa TV)</string>
+    <string name="dan_playlist_save_failure">Hitilafu imetokea wakati wa kuhifadhi orodha ya kucheza</string>
+    <string name="dan_announce_playback">Tangaza uchezaji kwa mfumo</string>
 </resources>

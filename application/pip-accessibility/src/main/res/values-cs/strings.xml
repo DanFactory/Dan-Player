@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dan_pip_double_back_hint_enable">dvojitě stiskněte zpět – povolte %1$s v %2$s</string>
+    <string name="dan_pip_enable_hint">povolte %1$s v %2$s</string>
+    <string name="dan_pip_accessibility_fallback">přístupnost</string>
+    <string name="dan_pip_accessibility_label">PIP přehrávače Dan</string>
+    <string name="dan_pip_accessibility_description">Rychlé dvojité stisknutí tlačítka zpět otevře nabídku okna PIP, i když jste v systémovém rozhraní nebo v jiné aplikaci</string>
+</resources>

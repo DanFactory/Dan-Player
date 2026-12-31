@@ -16,15 +16,12 @@
 package org.videolan.television.ui.preferences
 
 import androidx.preference.Preference
-import kotlinx.coroutines.launch
-import org.videolan.resources.VLCInstance
 import org.videolan.television.R
-import org.videolan.tools.AppScope
-import org.videolan.vlc.gui.helpers.restartMediaPlayer
+import org.videolan.tools.Settings
 
 /**
  * Dan (2026-12-20): Setari -> "Resetare setari" - confirmarea, in banda de setari (fara fereastra), ca la "Refa miniaturile".
- * La apasare: DanSettingsReset (doar setarile; History, playlisturi, wallpaper neatinse), apoi motorul VLC repornit.
+ * La apasare: DanSettingsReset (doar setarile; History, playlisturi, wallpaper neatinse), apoi programul se inchide si reporneste.
  */
 class PreferencesSettingsReset : BasePreferenceFragment() {
 
@@ -34,10 +31,12 @@ class PreferencesSettingsReset : BasePreferenceFragment() {
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         if (preference.key != KEY_CONFIRM) return super.onPreferenceTreeClick(preference)
-        DanSettingsReset.reset(preferenceManager.context.applicationContext)
-        // setarile motorului (instanta VLC) se aplica pe loc, ca la celelalte setari de acest fel
-        AppScope.launch { VLCInstance.restart(); restartMediaPlayer() }
-        preference.summary = getString(org.videolan.vlc.R.string.dan_reset_settings_done)
+        val ctx = preferenceManager.context.applicationContext
+        DanSettingsReset.reset(ctx)
+        // Dan (2026-12-29): la final programul se inchide si reporneste, ca la butonul din Avansate ("quit_app"): filmul din PIP nu mai
+        // ramane pe motorul vechi. commit() gol = asteapta scrierea pe disc a tot ce a pus Reset-ul, altfel oprirea l-ar pierde.
+        Settings.getInstance(ctx).edit().commit()
+        android.os.Process.killProcess(android.os.Process.myPid())
         return true
     }
 

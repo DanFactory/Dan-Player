@@ -95,11 +95,6 @@
     <string name="dan_block_protection_msg">Захист від збоїв зупинив відтворення</string>
     <string name="dan_pip_center_msg_title">Повідомлення PIP у Google Launcher</string>
     <string name="dan_pip_outside_title">PIP поза програвачем</string>
-    <string name="dan_pip_double_back_hint_enable">двічі натисніть «Назад» – увімкніть %1$s у %2$s</string>
-    <string name="dan_pip_enable_hint">увімкніть %1$s у %2$s</string>
-    <string name="dan_pip_accessibility_fallback">доступність</string>
-    <string name="dan_pip_accessibility_label">Dan player PIP</string>
-    <string name="dan_pip_accessibility_description">Швидке подвійне натискання «Назад» відкриває меню вікна PIP навіть тоді, коли ви в системному інтерфейсі або в іншому застосунку</string>
     <string name="persistent_incognito_mode">Постійний режим інкогніто</string>
     <string name="persistent_incognito_mode_summary">Зберігати режим інкогніто увімкненим, навіть якщо застосунок перезапущено</string>
     <string name="welcome_beta_description_crashes">Якщо ви стикаєтеся з помилкою або аварійним завершенням роботи, відкрийте екран «Про програму» та натисніть «Зворотний зв’язок &gt; Зв’язатися з командою підтримки».</string>
@@ -294,4 +289,24 @@
     <string name="dan_color_honey_yellow">Медово-жовтий</string>
     <string name="dan_color_cafe_au_lait_beige">Бежевий кави з молоком</string>
     <string name="dan_color_cappuccino_brown">Коричневий капучино</string>
+    <string name="dan_subs_ignore_year">Ігнорувати рік</string>
+    <string name="dan_pip_control_title">Зовнішнє керування PIP</string>
+    <string name="dan_pip_one_key_hint">Натисніть %1$s</string>
+    <string name="dan_pip_fast_hint">Швидко натисніть %1$s</string>
+    <string name="dan_pip_to_background">фон</string>
+    <string name="dan_pip_exit_background_title">Вихід у фон поза програвачем</string>
+    <string name="dan_pip_background_bar_title">Панель фону</string>
+    <string name="dan_pip_ask_title">Picture in Picture поза програмою</string>
+    <string name="dan_pip_ask_off">Зовнішній PIP вимкнено</string>
+    <string name="dan_pip_ext_title">Зовнішній PIP</string>
+    <string name="dan_pip_ext_full">Повний</string>
+    <string name="dan_pip_ext_control">Керування</string>
+    <string name="dan_pip_system_card">Системна картка</string>
+    <string name="dan_pip_system_card_hint">Відкрийте через системну картку</string>
+    <string name="dan_pip_ask_background">Зовнішній PIP у фоні</string>
+    <string name="dan_pip_ask_command">Керування зовнішнім Picture in Picture:</string>
+    <string name="dan_pip_ask_store">Подвійний BACK - версія Google Store (через спеціальні можливості)</string>
+    <string name="dan_pip_ask_volume_note">(рекомендовано для ТБ або приставок, пульт яких не налаштований на ТБ)</string>
+    <string name="dan_playlist_save_failure">Не вдалося зберегти список відтворення</string>
+    <string name="dan_announce_playback">Повідомляти систему про відтворення</string>
 </resources>

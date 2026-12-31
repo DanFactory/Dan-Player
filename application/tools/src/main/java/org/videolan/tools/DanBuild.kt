@@ -21,5 +21,5 @@ package org.videolan.tools
  * Singurul loc unde se schimba.
  */
 object DanBuild {
-    const val NUMBER = "V1"
+    const val NUMBER = "V1.60"
 }
